@@ -29,6 +29,17 @@ theorem integral_nnDist_eq (k : ℕ) (i : Fin (k + 1)) (φ : ℝ → ℝ) (hφ :
     ∫ x, φ (nnDist x i) ∂(unitSquarePi (k + 1)) = ∫ p, φ (nnDistTo p.1 p.2) ∂(nnLaw k) := by
   sorry
 
+/-- `d_i` is integrable for `unitSquarePi (k+1)` (measurable, `≤ √2` a.e.); needed to split
+integrals in P2(ii), P2(iv), T2. -/
+theorem integrable_nnDist (k : ℕ) (i : Fin (k + 1)) :
+    Integrable (fun x : Fin (k + 1) → Pt => nnDist x i) (unitSquarePi (k + 1)) := by
+  sorry
+
+/-- `d_i²` is integrable for `unitSquarePi (k+1)`. -/
+theorem integrable_nnDist_sq (k : ℕ) (i : Fin (k + 1)) :
+    Integrable (fun x : Fin (k + 1) → Pt => nnDist x i ^ 2) (unitSquarePi (k + 1)) := by
+  sorry
+
 /-- **P1 (NN tail, second moment).** `E d(z; x₁…x_k)² ≤ C/k` for `k ≥ 1`, absolute constant `C`
 (M4: `C = C_d²`).  -/
 theorem integral_nnDistTo_sq_le : ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 1 ≤ k →

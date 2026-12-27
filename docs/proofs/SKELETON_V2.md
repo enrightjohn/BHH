@@ -5,11 +5,11 @@ Points are `Pt = ℝ×ℝ` + `euclidDist` (Defs), not `EuclideanSpace`; `Ω : Ty
 
 | module | frozen target theorems (sorry unless "PROVED") | depends on | size (Lean lines) |
 |---|---|---|---|
-| TourGeom | G1 `euclidTourLength_comp_le`; G2 `euclidTourLength_le_succAbove_add`; G3 `euclidTourLength_append_le`; G5 `sum_nnDist_le_euclidTourLength`; `euclidTourLength_smul/_translate`; `euclidTourLengthOn_comp_equiv/_fin`; `measurable_euclidTourLength`, `measurable_nnDistTo`, `euclidTourLength_le_mul_sqrt_two`; optional prior-art `euclidTourLength_unitSquare_le` (4sqrt n+4). PROVED: `_fin_zero/_one/_two`, `nnDist_zero/_last`, `nnDistTo_le`, `euclidTourLength_succAbove_le` | Defs | 700 |
+| TourGeom | G1 `euclidTourLength_comp_le`; G2 `euclidTourLength_le_succAbove_add`; G3 `euclidTourLength_append_le`; G5 `sum_nnDist_le_euclidTourLength`; `euclidTourLength_smul/_translate`; `euclidTourLengthOn_comp_equiv/_fin/_smul/_translate/_sum_le`; `memLp_euclidTourLength`; `measurable_euclidTourLength`, `measurable_nnDistTo`, `euclidTourLength_le_mul_sqrt_two`; REQUIRED prior-art `euclidTourLength_unitSquare_le` (4sqrt n+4; Main's `beta <= 4` and `expectedTourLength_le_strip` depend on it). PROVED: `_fin_zero/_one/_two`, `nnDist_zero/_last`, `nnDistTo_le`, `euclidTourLength_succAbove_le` | Defs | 700 |
 | CellSubadd | G4 `euclidTourLength_cells_le` (const `cellSubaddConst = 2(1+sqrt2)`) | TourGeom | 400 |
-| NNTail | P1 `integral_nnDistTo_sq_le`, `integral_nnDistTo_le`, lower `integral_nnDistTo_ge`, exchangeability `integral_nnDist_eq` | TourGeom | 500 |
+| NNTail | P1 `integral_nnDistTo_sq_le`, `integral_nnDistTo_le`, lower `integral_nnDistTo_ge`, exchangeability `integral_nnDist_eq`, `integrable_nnDist`, `integrable_nnDist_sq` | TourGeom | 500 |
 | Growth | P2 `expectedTourLength_succ_ge` (i), `_succ_le` (ii), `_ge` (iv), aux `integrable_euclidTourLength`, `unitSquarePi_map_comp`, `expectedTourLength_le_strip`. PROVED from them: `_mono`, `_add_le`, `_le_sqrt` (iii) | TourGeom, NNTail | 250 |
-| Stratify | P3a `cellMap_map`, `cellMap_pi_map`; P3 `stratified_identity`; `expectedTourLength_le_stratified`; aux `cellMap_near_centre`, `coe_cellProb`, `isProbabilityMeasure_cellUniform` | CellSubadd, Growth | 600 |
+| Stratify | P3a `cellMap_map`, `cellMap_pi_map`; P3 `stratified_identity`; `expectedTourLength_le_stratified`; aux `integral_euclidTourLengthOn_pi`, `measurable_stratumTour`, `integrable_stratumTour`, `cellMap_near_centre`, `coe_cellProb`, `isProbabilityMeasure_cellUniform` | CellSubadd, Growth | 600 |
 | Binomial | P4a `integral_binomial_le_of_growth` (abstract Chebyshev); PROVED glue: P4 `expectedTourLength_cell_ineq` (`C3=C1+C2+C'`) | Growth, Stratify | 300 |
 | ACL | `tendsto_of_cell_ineq` (statement exactly as M4; imports only Mathlib) | Mathlib | 200 |
 | Variance | PROVED (axioms: propext, choice, Quot.sound): `variance_le_sum_integral_sq_sub` (Var f <= sum int (f-g_i)^2, g_i i-free, MemLp 2), `ES.S_le_two_integral_sq`, `ES.mp_insertNth`. T2 `variance_euclidTourLength_le` (n>=2) | Concentration, TourGeom, NNTail | 100 + 100 |
@@ -20,7 +20,7 @@ Sorry counts: TourGeom 12, CellSubadd 1, NNTail 4, Growth 6, Stratify 7, Binomia
 
 ## Problems / corrections found in M4 (and in the task)
 1. **ES bridge: `E(f-f^(i))^2 = 2E(f-g_i)^2` is FALSE.** True: `= 2E(f-g_i)^2 - 2E(E_i(f-g_i))^2 <= 2E(f-g_i)^2` (`ES.inner_identity`). Inequality suffices; M4 constant 1 recovered. M4's "bounded measurable" ES is unnecessary: `MemLp 2` + measurable (M1 T5') is what is proved.
-2. **`beta <= C_bhh`**: with `C` existential it is vacuous; P2(iii) gives only `C2 = 4C_d`, non-explicit. Fixed by the prior-art strip bound `L <= 4sqrt n + 4` (optional module item) giving `beta <= 4`. M4's "strip bound unnecessary" holds only for existence.
+2. **`beta <= C_bhh`**: with `C` existential it is vacuous; P2(iii) gives only `C2 = 4C_d`, non-explicit. Fixed by the prior-art strip bound `L <= 4sqrt n + 4` (REQUIRED module item) giving `beta <= 4`. M4's "strip bound unnecessary" holds only for existence.
 3. **T3 before T1 in the DAG**: AlmostSure cannot import Main; T3 takes `a n/sqrt n -> beta` as hypothesis.
 4. **G4/P3 need `L` on `{i // c i = j}`** but Defs `L` is `Fin n` only: added `euclidTourLengthOn` (+ reindex lemmas). G4 hypothesis is the disc `|x_i - centre| <= sqrt2/(2m)` (weaker than cell membership, so strictly stronger theorem, same proof).
 5. P3 `n >= 1` is unnecessary (n=0 trivial) but kept as in M4; binomial law is Mathlib's `binomial n p` with `cellProb m` = `m^-2` clamped to `[0,1]` (no hypothesis needed to form it).

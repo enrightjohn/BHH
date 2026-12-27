@@ -107,8 +107,8 @@ theorem expectedTourLength_ge (n : ℕ) (hn : 2 ≤ n) :
     1 / (2 * Real.sqrt (2 * Real.pi)) * Real.sqrt n ≤ expectedTourLength n := by
   sorry
 
-/-- Explicit crude upper bound from the prior-art strip bound: `a n ≤ 4√n + 4`.  OPTIONAL: used
-only for the explicit `β ≤ 4` in `Main`. -/
+/-- Explicit crude upper bound from the prior-art strip bound: `a n ≤ 4√n + 4`.  REQUIRED: used
+for the explicit `β ≤ 4` in `Main`. -/
 theorem expectedTourLength_le_strip (n : ℕ) :
     expectedTourLength n ≤ 4 * Real.sqrt n + 4 := by
   sorry

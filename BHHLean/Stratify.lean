@@ -64,6 +64,28 @@ theorem cellMap_pi_map {m : ℕ} (hm : 0 < m) (n : ℕ) :
       unitSquarePi n := by
   sorry
 
+/-- Interface for P3 (and its consumers): the mean of `L_on` over iid uniform points indexed by a
+finite type `ι` is `a (card ι)` (reindex `ι ≃ Fin (card ι)`, measure preserving, then
+`euclidTourLengthOn_fin`). -/
+theorem integral_euclidTourLengthOn_pi (ι : Type*) [Fintype ι] :
+    ∫ z : ι → Pt, euclidTourLengthOn z ∂(Measure.pi fun _ : ι => unitSquareMeasure) =
+      expectedTourLength (Fintype.card ι) := by
+  sorry
+
+/-- The integrand of P3 is measurable in `ω` (its index type `{i // (ω i).1 = j}` depends on `ω`;
+without this the Bochner integral in `stratified_identity` could be junk `0`). -/
+theorem measurable_stratumTour {m n : ℕ} (j : Fin m × Fin m) :
+    Measurable (fun ω : Fin n → (Fin m × Fin m) × Pt =>
+      euclidTourLengthOn (fun i : {i : Fin n // (ω i).1 = j} => cellMap m (ω i))) := by
+  sorry
+
+/-- The integrand of P3 is integrable (measurable and `≤ n √2` a.e.). -/
+theorem integrable_stratumTour {m : ℕ} (n : ℕ) (hm : 0 < m) (j : Fin m × Fin m) :
+    Integrable (fun ω : Fin n → (Fin m × Fin m) × Pt =>
+      euclidTourLengthOn (fun i : {i : Fin n // (ω i).1 = j} => cellMap m (ω i)))
+      (Measure.pi fun _ : Fin n => cellPair m) := by
+  sorry
+
 /-- **P3 (stratified cell identity).** `m ≥ 1`, `n ≥ 1`,
 `∑ⱼ E L((Φ(ω i))_{i : J_i = j}) = m · E a(N)`, `N ∼ Bin(n, m⁻²)`. -/
 theorem stratified_identity {m : ℕ} (n : ℕ) (hm : 0 < m) (hn : 1 ≤ n) :

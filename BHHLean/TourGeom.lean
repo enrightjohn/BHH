@@ -10,7 +10,7 @@ distance `euclidDist` (Defs docstring: Mathlib's `ℝ × ℝ` carries the sup me
 `euclidTourLength_eq_tourLength_toE` is in Defs).  Every `sorry` is a FROZEN target.
 -/
 
-open Set Finset
+open Set Finset MeasureTheory
 
 namespace BHHLean
 
@@ -58,6 +58,27 @@ theorem euclidTourLength_smul {n : ℕ} (s : ℝ) (hs : 0 ≤ s) (x : Fin n → 
 /-- Translation invariance: `L (x + v) = L x`. -/
 theorem euclidTourLength_translate {n : ℕ} (v : Pt) (x : Fin n → Pt) :
     euclidTourLength (fun i => x i + v) = euclidTourLength x := by
+  sorry
+
+/-- Scaling for `euclidTourLengthOn` (reduces to `euclidTourLength_smul`). -/
+theorem euclidTourLengthOn_smul {ι : Type*} [Fintype ι] (s : ℝ) (hs : 0 ≤ s) (x : ι → Pt) :
+    euclidTourLengthOn (fun i => s • x i) = s * euclidTourLengthOn x := by
+  unfold euclidTourLengthOn
+  exact euclidTourLength_smul s hs _
+
+/-- Translation invariance for `euclidTourLengthOn` (reduces to `euclidTourLength_translate`). -/
+theorem euclidTourLengthOn_translate {ι : Type*} [Fintype ι] (v : Pt) (x : ι → Pt) :
+    euclidTourLengthOn (fun i => x i + v) = euclidTourLengthOn x := by
+  unfold euclidTourLengthOn
+  exact euclidTourLength_translate v _
+
+/-- **G4 interface (merge for `euclidTourLengthOn`).** For families `A : ι₁ → Pt`, `B : ι₂ → Pt`
+and any `i`, `j`: `L_on (A ⊔ B) ≤ L_on A + L_on B + 2 |A_i - B_j|` (reduces to G3
+`euclidTourLength_append_le` via `Fintype.equivFin`; the G4 induction uses it). -/
+theorem euclidTourLengthOn_sum_le {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] (A : ι₁ → Pt)
+    (B : ι₂ → Pt) (i : ι₁) (j : ι₂) :
+    euclidTourLengthOn (Sum.elim A B) ≤
+      euclidTourLengthOn A + euclidTourLengthOn B + 2 * euclidDist (A i) (B j) := by
   sorry
 
 /-! ## Nearest-neighbour distance -/
@@ -111,8 +132,18 @@ theorem euclidTourLength_le_mul_sqrt_two {n : ℕ} (x : Fin n → Pt) (hx : ∀ 
     euclidTourLength x ≤ n * Real.sqrt 2 := by
   sorry
 
+/-- `L ∈ L²(unitSquarePi n)`: measurable and bounded by `n √2` a.e. (Variance T2 needs `MemLp 2`
+for `f = L` and for each `gᵢ = L ∘ succAbove`-type comparison function). -/
+theorem memLp_euclidTourLength (n : ℕ) :
+    MemLp (fun x : Fin n → Pt => euclidTourLength x) 2 (unitSquarePi n) := by
+  refine MemLp.of_bound (measurable_euclidTourLength n).aestronglyMeasurable (n * Real.sqrt 2) ?_
+  filter_upwards [ae_mem_unitSquare_pi n] with x hx
+  rw [Real.norm_of_nonneg (euclidTourLength_nonneg x)]
+  exact euclidTourLength_le_mul_sqrt_two x hx
+
 /-- Prior art (`BHHBounds.Asymptotics.tourLength_unitSquare_le`, Route B of M3): any `n` points
-in `[0,1]²` admit a tour of length `≤ 4√n + 4`.  OPTIONAL: used only for the explicit `β ≤ 4`. -/
+in `[0,1]²` admit a tour of length `≤ 4√n + 4`.  REQUIRED: `Main`'s `β ≤ 4` and
+`expectedTourLength_le_strip` depend on it. -/
 theorem euclidTourLength_unitSquare_le {n : ℕ} (x : Fin n → Pt) (hx : ∀ i, x i ∈ unitSquare) :
     euclidTourLength x ≤ 4 * Real.sqrt (n : ℝ) + 4 := by
   sorry

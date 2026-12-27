@@ -260,6 +260,18 @@ instance : IsProbabilityMeasure (unitSquarePi n) := by unfold unitSquarePi; infe
 
 instance : IsProbabilityMeasure unitSquareInf := by unfold unitSquareInf; infer_instance
 
+/-- A uniform point lies in the unit square almost surely. -/
+lemma ae_mem_unitSquare : ∀ᵐ z ∂unitSquareMeasure, z ∈ unitSquare := by
+  rw [unitSquareMeasure_eq_restrict]
+  exact ae_restrict_mem (measurableSet_Icc.prod measurableSet_Icc)
+
+/-- Almost surely all `n` iid uniform points lie in the unit square. -/
+lemma ae_mem_unitSquare_pi (n : ℕ) : ∀ᵐ x ∂unitSquarePi n, ∀ i, x i ∈ unitSquare := by
+  rw [ae_all_iff]
+  intro i
+  exact (Measure.quasiMeasurePreserving_eval (fun _ : Fin n => unitSquareMeasure) i).ae
+    ae_mem_unitSquare
+
 /-- `β` is the Beardwood–Halton–Hammersley constant: for every sequence of i.i.d. uniform random
 points `X_0, X_1, …` in `[0, 1]²` (on any probability space), `L(X_0, …, X_{n-1}) / √n → β` a.s.
 Same statement as the prior-art `IsBHHConstant`. -/
