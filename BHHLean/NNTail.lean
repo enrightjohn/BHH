@@ -31,16 +31,39 @@ theorem integral_nnDist_eq (k : ℕ) (i : Fin (k + 1)) (φ : ℝ → ℝ) (hφ :
   have hmp := measurePreserving_piFinSuccAbove (fun _ : Fin (k + 1) => unitSquareMeasure) i
   exact hmp.integral_comp' (g := fun q : Pt × (Fin k → Pt) => φ (nnDistTo q.1 q.2))
 
+lemma measurable_nnDist_aux (k : ℕ) (i : Fin (k + 1)) :
+    Measurable (fun x : Fin (k + 1) → Pt => nnDist x i) := by
+  have h2 : Measurable (fun x : Fin (k + 1) → Pt => ((x i, x ∘ i.succAbove) : Pt × (Fin k → Pt))) :=
+    Measurable.prodMk (measurable_pi_apply i)
+      (measurable_pi_iff.mpr fun j => measurable_pi_apply (i.succAbove j))
+  exact ((measurable_nnDistTo k).comp h2 :)
+
+lemma ae_nnDist_le_aux (k : ℕ) (i : Fin (k + 1)) :
+    ∀ᵐ x ∂unitSquarePi (k + 1), 0 ≤ nnDist x i ∧ nnDist x i ≤ Real.sqrt 2 := by
+  filter_upwards [ae_mem_unitSquare_pi (k + 1)] with x hx
+  refine ⟨nnDist_nonneg x i, ?_⟩
+  cases k with
+  | zero => simp [nnDist, nnDistTo]
+  | succ m =>
+    exact (nnDistTo_le _ _ 0).trans (euclidDist_le_sqrt_two (hx _) (hx _))
+
 /-- `d_i` is integrable for `unitSquarePi (k+1)` (measurable, `≤ √2` a.e.); needed to split
 integrals in P2(ii), P2(iv), T2. -/
 theorem integrable_nnDist (k : ℕ) (i : Fin (k + 1)) :
     Integrable (fun x : Fin (k + 1) → Pt => nnDist x i) (unitSquarePi (k + 1)) := by
-  sorry
+  refine Integrable.of_bound (C := Real.sqrt 2) (measurable_nnDist_aux k i).aestronglyMeasurable ?_
+  filter_upwards [ae_nnDist_le_aux k i] with x hx
+  rw [Real.norm_of_nonneg hx.1]; exact hx.2
 
 /-- `d_i²` is integrable for `unitSquarePi (k+1)`. -/
 theorem integrable_nnDist_sq (k : ℕ) (i : Fin (k + 1)) :
     Integrable (fun x : Fin (k + 1) → Pt => nnDist x i ^ 2) (unitSquarePi (k + 1)) := by
-  sorry
+  refine Integrable.of_bound (C := 2)
+    ((measurable_nnDist_aux k i).pow_const 2).aestronglyMeasurable ?_
+  filter_upwards [ae_nnDist_le_aux k i] with x hx
+  rw [Real.norm_of_nonneg (by positivity)]
+  have := Real.sq_sqrt (show (0:ℝ) ≤ 2 by norm_num)
+  nlinarith [hx.1, hx.2]
 
 /-- **P1 (NN tail, second moment).** `E d(z; x₁…x_k)² ≤ C/k` for `k ≥ 1`, absolute constant `C`
 (M4: `C = C_d²`).  -/
