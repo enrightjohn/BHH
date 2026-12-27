@@ -663,11 +663,8 @@ theorem nnCost_le (x : Fin n → X) (s : Fin n) (hn : 2 ≤ n) :
   rw [hsplit]
   linarith
 
-/-- Lower-bound family (RSL, Thm 2): NN can be `Ω(log n)` times worse.  DRAFT: the exact constant
-`(1/3) log₂ (n+1) + 4/9` and range of `n` are from memory; verify against the paper. -/
-theorem exists_nn_lower_bound (n : ℕ) (hn : 2 ≤ n) :
-    ∃ (X : Type) (_ : MetricSpace X) (x : Fin n → X) (s : Fin n),
-      (1 / 3 * Real.logb 2 (n + 1) + 4 / 9) * tourLength x ≤ nnCost x s := by sorry
+-- Tightness (Omega(log n) lower-bound family) is proved in `BHHLean.NNLower` / `BHHLean.NNLowerLog`.
+
 
 end
 
