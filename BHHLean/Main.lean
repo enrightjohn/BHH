@@ -6,7 +6,7 @@ import BHHLean.AlmostSure
 /-!
 # Main: T1, T (existence of the BHH constant), non-vacuity (M4 §1, §3)
 
-SKELETON v2.  Proved from the upstream statements (the only direct `sorry`s are none):
+SKELETON v2.  No direct `sorry` in this file; everything is proved from the upstream statements:
 * `exists_tendsto_expectedTourLength_div_sqrt` (T1) = ACL + P2 + P4 + the strip bound for `β ≤ 4`;
 * `bhh_existence` (T) = T1 + T3 (a.s. and `L²`);
 * `exists_iid_uniform_sequence` (T_exists): the canonical sequence on `ℕ → Pt` with `infinitePi`.

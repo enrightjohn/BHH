@@ -56,7 +56,7 @@ theorem expectedTourLength_succ_le : ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ k : ℕ, 1
     expectedTourLength (k + 1) ≤ expectedTourLength k + C₁ / Real.sqrt k := by
   sorry
 
-/-- **P2(ii), `j` steps.** `a (k+j) ≤ a k + C₁ j/√k` (same `C₁`; `1/√·` is decreasing). -/
+/-- **P2(ii), `j` steps.** `a (k+j) ≤ a k + C₁ j/√k` (same `C₁`; `1/√·` is decreasing; PROVED from the one-step version). -/
 theorem expectedTourLength_add_le : ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ k : ℕ, 1 ≤ k → ∀ j : ℕ,
     expectedTourLength (k + j) ≤ expectedTourLength k + C₁ * j / Real.sqrt k := by
   obtain ⟨C, hC, h⟩ := expectedTourLength_succ_le
@@ -74,7 +74,7 @@ theorem expectedTourLength_add_le : ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ k : ℕ, 1 
     rw [← add_assoc, h3]
     linarith
 
-/-- **P2(iii).** `a k ≤ C₂ √k` for all `k` (sum of the increments, `a 1 = 0`). -/
+/-- **P2(iii).** `a k ≤ C₂ √k` for all `k` (`C₂ = 2C₁`; PROVED from P2(i), P2(ii) and `a 0 = a 1 = 0`). -/
 theorem expectedTourLength_le_sqrt : ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ k : ℕ,
     expectedTourLength k ≤ C₂ * Real.sqrt k := by
   obtain ⟨C, hC, h⟩ := expectedTourLength_succ_le
