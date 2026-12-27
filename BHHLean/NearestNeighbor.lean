@@ -324,7 +324,7 @@ lemma shortcut {n : ℕ} (z : Fin n → X) (τ : Equiv.Perm (Fin n)) {M : ℕ} (
     rw [← e2, ← e1]; exact key
 
 
-lemma finRotate_ne_self {M : ℕ} (hM : 2 ≤ M) (j : Fin M) : finRotate M j ≠ j := by
+lemma nn_finRotate_ne_self {M : ℕ} (hM : 2 ≤ M) (j : Fin M) : finRotate M j ≠ j := by
   intro h
   by_cases hj : j.val + 1 < M
   · have := finRotate_val_of_lt' hj
@@ -377,7 +377,7 @@ lemma cycle_charge {M n : ℕ} (hM : 2 ≤ M) (u : Fin M → Fin n) (hu : Functi
     have h1 : top ≤ u j := by simp only [ha] at hj; rw [← hj]; exact min_le_left _ _
     have h2 : top ≤ u (finRotate M j) := by simp only [ha] at hj; rw [← hj]; exact min_le_right _ _
     have := hu (le_antisymm (htop j) h1 |>.trans (le_antisymm (htop _) h2).symm)
-    exact finRotate_ne_self hM j this.symm
+    exact nn_finRotate_ne_self hM j this.symm
   have hsum : ∑ v ∈ V, (μ v : ℝ) = M := by
     have := Finset.card_eq_sum_card_fiberwise (s := (Finset.univ : Finset (Fin M))) (t := V) (f := a) hmaps
     simp only [Finset.card_univ, Fintype.card_fin] at this
@@ -468,7 +468,7 @@ lemma key_K {n : ℕ} (z : Fin n → X)
   have hterm : ∀ j, w (min (u j) (u (finRotate (m + 1) j))) ≤
       dist (z (u j)) (z (u (finRotate (m + 1) j))) := by
     intro j
-    have hne : u j ≠ u (finRotate (m + 1) j) := fun h => finRotate_ne_self (by omega) j (hu h).symm
+    have hne : u j ≠ u (finRotate (m + 1) j) := fun h => nn_finRotate_ne_self (by omega) j (hu h).symm
     rcases lt_or_gt_of_ne hne with h | h
     · rw [min_eq_left h.le]; exact hNN _ _ h
     · rw [min_eq_right h.le, dist_comm]; exact hNN _ _ h
