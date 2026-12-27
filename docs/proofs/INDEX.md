@@ -1,6 +1,6 @@
 # BHHLean proof index (2026-12-27)
 
-Status 2026-12-27 (incl. independent beta bounds 5/8 <= beta <= (4/3)^(1/4)): all tracks proved in Lean, 0 sorry (uniform BHH, dimension d, densities on the square, random MST, Steiner, one-sided rates and lower tail, measures with a singular part, unbounded support under a `2+delta` moment, necessity of a finite second moment); std axioms only; core-only kernel replay passed ([KERNEL_REPLAY.md](KERNEL_REPLAY.md)); toolchain `leanchecker` passed on commit 2f5fffd (all tracks). Lean sizes below are the original estimates.
+Status 2026-12-27 (incl. independent beta bounds 5/8 <= beta <= 0.946): all tracks proved in Lean, 0 sorry (uniform BHH, dimension d, densities on the square, random MST, Steiner, one-sided rates and lower tail, measures with a singular part, unbounded support under a `2+delta` moment, necessity of a finite second moment); std axioms only; core-only kernel replay passed ([KERNEL_REPLAY.md](KERNEL_REPLAY.md)); toolchain `leanchecker` passed on commit 2f5fffd (all tracks). Lean sizes below are the original estimates.
 
 | M | Statement (see file for exact text) | Lean size | Depends on |
 |---|---|---|---|

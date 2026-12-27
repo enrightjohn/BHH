@@ -41,3 +41,5 @@ Re-run after the Beta batch (133 BHHLean modules): REPLAY OK, 3267 constants, ~2
 Re-run after the strip-expectation batch (142 BHHLean modules): REPLAY OK, 3758 constants, ~26 s.
 
 Final leanchecker run on commit 2f5fffd (all tracks incl. Beta, BetaStrip): passed, exit 0.
+
+Re-run after the BetaHat (F5) batch (150 BHHLean modules): REPLAY OK, 3982 constants, ~23 s. leanchecker not yet re-run on this commit.

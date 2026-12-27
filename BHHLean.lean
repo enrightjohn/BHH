@@ -71,3 +71,11 @@ import BHHLean.BetaStrip.Moments
 import BHHLean.BetaStrip.L1
 import BHHLean.BetaStrip.Jensen
 import BHHLean.BetaStrip.Main
+import BHHLean.BetaHat.Hats
+import BHHLean.BetaHat.Majorant
+import BHHLean.BetaHat.Pointwise
+import BHHLean.BetaHat.Integrals
+import BHHLean.BetaHat.Assembly
+import BHHLean.BetaHat.Limit
+import BHHLean.BetaHat.Numeric
+import BHHLean.BetaHat.Main

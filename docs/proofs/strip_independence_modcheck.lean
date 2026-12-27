@@ -24,3 +24,4 @@ def check (n : Name) : CommandElabM Unit := do
 elab "#chk " ids:ident* : command => do
   for i in ids do check i.getId
 #chk BHHLean.BetaStrip.beta_le_two_div_sqrt_three BHHLean.BetaStrip.beta_le_four_thirds_pow_quarter BHHLean.BetaStrip.walk_le BHHLean.expectedTourLength_le_strip BHHLean.euclidTourLength_comp_le BHHLean.Beta.bhh_bounds
+#chk BHHLean.BetaHat.beta_le_0_946 BHHLean.BetaHat.beta_le_Kc BHHLean.BetaHat.bhh_bounds_hat BHHLean.BetaHat.expectedTourLength_le_H BHHLean.BetaHat.pointwise_H BHHLean.BetaHat.dist_le_hat BHHLean.BetaHat.tendsto_bH
