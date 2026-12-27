@@ -14,7 +14,7 @@ The proof does NOT use `E(f - f⁽ⁱ⁾)² = 2 E(f - gᵢ)²` (that equality is
 identity is `E(f - f⁽ⁱ⁾)² = 2 E(f-gᵢ)² - 2 E(E_i (f-gᵢ))²`, hence `≤ 2 E(f - gᵢ)²`; in Lean this is
 `BHHLean.ES.inner_identity` (peeling coordinate `i` with `Fin.insertNth`).
 
-Part B: `T2`, `Var L_n ≤ V` for `n ≥ 2` (sorry).
+Part B: `T2`, `Var L_n ≤ V` for `n ≥ 2` (proved; uses upstream `integrable_nnDist_sq`).
 -/
 
 open MeasureTheory ProbabilityTheory Function
