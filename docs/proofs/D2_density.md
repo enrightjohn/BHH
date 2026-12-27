@@ -18,7 +18,7 @@ Intermediate theorems (each new, each standalone):
 - **D-TV.** IsDens f, g: |lawTour(dens f) n - lawTour(dens g) n| <= 4 sqrt(n TV(f,g)) + 7.
 - **D-step.** For every weight vector w: lawTour(stepMeasure m w) n / sqrt n -> beta * S_m. (upper half = D-step^+, lower half = D-step^-)
 - **D-PS (path closing).** Runs R_1..R_r (r >= 1, nonempty lists of points, all in a closed square of side s). Then some ordering l of all their points has cc l <= sum_i pc R_i + sqrt2 * s * (3 sqrt r + 1).
-- **D-SA (separated superadditivity).** y : iota -> Pt, labels c : iota -> kappa (M = card kappa), each class inside a square of side s, points of different classes at distance >= gamma > 0. Then
+- **D-SA (separated superadditivity).** y : iota -> Pt, labels c : iota -> kappa (M = card kappa), each class inside a square of side s >= 0, points of different classes at distance >= gamma > 0. Then
   sum_k L_on(y|_{c=k}) <= L_on(y) + 9 s^2 M/(2 gamma) + sqrt2 * s * M.
   (A boundary effect independent of the number of points.)
 - **D-grid.** IsDens f: int_S |f - stepDens m f| -> 0.
@@ -59,10 +59,11 @@ M3 notes: sum_c L(p|_c) <= L(p) + C m is false (a tour may cross cell boundaries
               <= L(x_core) + 9m/(4 eta) + sqrt2 m + 4 sqrt R + 7m   (SA; Cauchy-Schwarz over m^2 cells)
               <= L(x) + 4 sqrt R + C m/eta                         (G1).
 Take expectations: E sum_j L(x^j) = (1/m) sum_j E a(N_j) (S1), E sqrt R <= sqrt(4 eta n). So a_nu(n) >= (1/m) sum_j E a(N_j) - 8 sqrt(eta n) - C m/eta.
-Lower side of the binomial: sqrt N >= sqrt mu - |N-mu|/sqrt mu, E|N-mu| <= sqrt Var <= sqrt mu (existing second-moment sums `binW_*`), so E sqrt N_j >= sqrt(n w_j) - 1 and a(N) >= (beta-eps) sqrt N - (beta) sqrt N_0. Divide by sqrt n: liminf g_nu >= (beta-eps) S_m - 8 sqrt eta. Let eps, eta -> 0: liminf g_nu >= beta S_m.
+Lower side of the binomial: sqrt N >= sqrt mu - |N-mu|/sqrt mu, E|N-mu| <= sqrt Var <= sqrt mu (existing second-moment sums `binW_*`), so E sqrt N_j >= sqrt(n w_j) - 1 and a(N) >= (beta-eps) sqrt N - beta sqrt N_0 (for 0 < eps <= beta; Lean: `expectedTourLength_ge_affine_sqrt`, true for all eps > 0 with B = |beta-eps| sqrt N_0). Divide by sqrt n: liminf g_nu >= (beta-eps) S_m - 8 sqrt eta. Let eps, eta -> 0: liminf g_nu >= beta S_m.
 General f: reverse the roles in 2.4 (D-TV lower direction, S_m >= int sqrt f - sqrt(2 TV)).
 
 ### 2.6 Almost sure and L^2
+(Already done in `AlmostSureGen`: `ae_tendsto_of_expectation_limit_gen`, `tendsto_L2_of_expectation_limit_gen`.)
 D-Var + Chebyshev along n = k^2 (summable 32/(eps k)^2) + Borel-Cantelli + pathwise monotone sandwich: identical to `ae_tendsto_div_k_sq`, `tendsto_div_sqrt_of_monotone_sq`, `tendsto_L2_of_expectation_limit`, with unitSquareMeasure replaced by mu and V = 32. Needs MemLp of L under mu^n (bounded a.e. since mu(S^c) = 0) and the law transfer `map_firstN_eq` for mu.
 
 ## 3. Lean plan (new files; no existing file edited)
