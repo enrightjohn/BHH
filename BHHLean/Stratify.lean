@@ -38,31 +38,162 @@ def cellPair (m : ℕ) : Measure ((Fin m × Fin m) × Pt) :=
 def cellProb (m : ℕ) : unitInterval :=
   Set.projIcc 0 1 zero_le_one (((m : ℝ) ^ 2)⁻¹)
 
+lemma vol_slice (m : ℕ) (hm : 0 < m) (j : ℕ) (s : Set ℝ) :
+    volume {z : ℝ | z ∈ Set.Ico (0:ℝ) 1 ∧ ((j:ℝ) + z) / m ∈ s} =
+      (m : ENNReal) * volume (s ∩ Set.Ico ((j:ℝ)/m) (((j:ℝ)+1)/m)) := by
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
+  have : {z : ℝ | z ∈ Set.Ico (0:ℝ) 1 ∧ ((j:ℝ) + z) / m ∈ s} =
+      (fun z : ℝ => z + j) ⁻¹' ((fun y : ℝ => (m:ℝ)⁻¹ * y) ⁻¹' (s ∩ Set.Ico ((j:ℝ)/m) (((j:ℝ)+1)/m))) := by
+    ext z
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_inter_iff, Set.mem_Ico]
+    have e : (m:ℝ)⁻¹ * (z + j) = ((j:ℝ) + z) / m := by field_simp; ring
+    rw [e]
+    constructor
+    · rintro ⟨⟨h0, h1⟩, hs⟩
+      refine ⟨hs, ?_, ?_⟩
+      · rw [div_le_div_iff_of_pos_right hm']; linarith
+      · rw [div_lt_div_iff_of_pos_right hm']; linarith
+    · rintro ⟨hs, h0, h1⟩
+      rw [div_le_div_iff_of_pos_right hm'] at h0
+      rw [div_lt_div_iff_of_pos_right hm'] at h1
+      exact ⟨⟨by linarith, by linarith⟩, hs⟩
+  rw [this, measure_preimage_add_right, Real.volume_preimage_mul_left (by positivity)]
+  rw [inv_inv, abs_of_pos hm', ENNReal.ofReal_natCast]
+
+lemma vol_union (m : ℕ) (hm : 0 < m) (s : Set ℝ) (hs : MeasurableSet s) :
+    ∑ j : Fin m, volume (s ∩ Set.Ico (((j:ℕ):ℝ)/m) ((((j:ℕ):ℝ)+1)/m)) =
+      volume (s ∩ Set.Ico 0 1) := by
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
+  have hU : (s ∩ Set.Ico 0 1) = ⋃ j : Fin m, s ∩ Set.Ico (((j:ℕ):ℝ)/m) ((((j:ℕ):ℝ)+1)/m) := by
+    ext x
+    simp only [Set.mem_inter_iff, Set.mem_iUnion, Set.mem_Ico]
+    constructor
+    · rintro ⟨hx, h0, h1⟩
+      have hx1 : x * m < m := by nlinarith
+      have hfl : ⌊x * m⌋₊ < m := by
+        rw [Nat.floor_lt (by positivity)]; exact_mod_cast hx1
+      refine ⟨⟨⌊x*m⌋₊, hfl⟩, hx, ?_, ?_⟩
+      · rw [div_le_iff₀ hm']; exact Nat.floor_le (by positivity)
+      · rw [lt_div_iff₀ hm']; exact Nat.lt_floor_add_one _
+    · rintro ⟨j, hx, h0, h1⟩
+      rw [div_le_iff₀ hm'] at h0
+      rw [lt_div_iff₀ hm'] at h1
+      have hj : (j:ℕ) + 1 ≤ m := j.2
+      have hj' : ((j:ℕ):ℝ) + 1 ≤ m := by exact_mod_cast hj
+      refine ⟨hx, ?_, ?_⟩
+      · have : (0:ℝ) ≤ ((j:ℕ):ℝ) := Nat.cast_nonneg _
+        nlinarith
+      · by_contra h; push_neg at h; nlinarith
+  rw [hU, measure_iUnion]
+  · rw [tsum_fintype]
+  · intro i k hik
+    refine Set.disjoint_left.2 ?_
+    rintro x ⟨_, h0, h1⟩ ⟨_, h0', h1'⟩
+    rw [div_le_iff₀ hm'] at h0 h0'
+    rw [lt_div_iff₀ hm'] at h1 h1'
+    have : (i:ℕ) ≠ k := fun h => hik (Fin.ext h)
+    rcases lt_or_gt_of_ne this with h | h
+    · have : ((i:ℕ):ℝ) + 1 ≤ k := by exact_mod_cast h
+      nlinarith
+    · have : ((k:ℕ):ℝ) + 1 ≤ i := by exact_mod_cast h
+      nlinarith
+  · intro j; exact hs.inter measurableSet_Ico
+
+lemma restrict_Icc_apply (X : Set ℝ) (hX : MeasurableSet X) :
+    (volume.restrict (Set.Icc (0:ℝ) 1)) X = volume (X ∩ Set.Ico 0 1) := by
+  rw [Measure.restrict_apply hX]
+  exact measure_congr (Filter.EventuallyEq.inter (show X =ᵐ[volume] X from Filter.Eventually.of_forall fun _ => Iff.rfl) Ico_ae_eq_Icc.symm)
+
+lemma key1D (m : ℕ) (hm : 0 < m) (s : Set ℝ) (hs : MeasurableSet s) :
+    ∑ j : Fin m, ((m : ENNReal))⁻¹ *
+      (volume.restrict (Set.Icc (0:ℝ) 1)) {z : ℝ | ((((j:ℕ):ℝ)) + z) / m ∈ s} =
+      (volume.restrict (Set.Icc (0:ℝ) 1)) s := by
+  have hmeas : ∀ j : Fin m, MeasurableSet {z : ℝ | ((((j:ℕ):ℝ)) + z) / m ∈ s} := fun j =>
+    hs.preimage (by fun_prop)
+  have hm0 : (m : ENNReal) ≠ 0 := by exact_mod_cast hm.ne'
+  have hmt : (m : ENNReal) ≠ ⊤ := ENNReal.natCast_ne_top m
+  rw [restrict_Icc_apply s hs, ← vol_union m hm s hs]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [restrict_Icc_apply _ (hmeas j)]
+  have := vol_slice m hm j s
+  rw [show {z : ℝ | ((((j:ℕ):ℝ)) + z) / m ∈ s} ∩ Set.Ico 0 1 = {z : ℝ | z ∈ Set.Ico (0:ℝ) 1 ∧ ((j:ℝ) + z) / m ∈ s} by
+    ext z; simp [and_comm], this, ← mul_assoc, ENNReal.inv_mul_cancel hm0 hmt, one_mul]
+
+
+lemma measurable_cellMap (m : ℕ) : Measurable (cellMap m) := by
+  unfold cellMap
+  fun_prop
+
+
 lemma coe_cellProb {m : ℕ} (hm : 0 < m) : (cellProb m : ℝ) = ((m : ℝ) ^ 2)⁻¹ := by
-  sorry
+  have hm1 : (1:ℝ) ≤ m := by exact_mod_cast hm
+  unfold cellProb
+  rw [Set.projIcc_of_mem _ ⟨by positivity, inv_le_one_of_one_le₀ (by nlinarith)⟩]
 
 lemma isProbabilityMeasure_cellUniform {m : ℕ} (hm : 0 < m) :
     IsProbabilityMeasure (cellUniform m) := by
-  sorry
+  constructor
+  simp only [cellUniform, Measure.smul_apply, Measure.count_univ, smul_eq_mul]
+  rw [ENat.card_eq_coe_fintype_card]
+  simp [Fintype.card_prod, sq]
+  have hm0 : (m : ENNReal) ≠ 0 := by exact_mod_cast hm.ne'
+  have hmt : (m : ENNReal) ≠ ⊤ := ENNReal.natCast_ne_top m
+  exact ENNReal.inv_mul_cancel (mul_ne_zero hm0 hm0) (ENNReal.mul_ne_top hmt hmt)
 
 /-- For `z` in the square, `Φ(J, z)` lies within `√2/(2m)` of the centre of cell `J`
 (so `J` is a legitimate assignment for G4). -/
 lemma cellMap_near_centre {m : ℕ} (hm : 0 < m) (J : Fin m × Fin m) {z : Pt}
     (hz : z ∈ unitSquare) :
     euclidDist (cellMap m (J, z)) (cellCentre m J) ≤ Real.sqrt 2 / (2 * m) := by
-  sorry
+  have hm' : (0:ℝ) < m := by exact_mod_cast hm
+  obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩ := hz
+  unfold euclidDist sqDist cellMap cellCentre
+  simp only
+  rw [show Real.sqrt 2 / (2 * m) = Real.sqrt (2 / (2*m)^2) by
+    rw [Real.sqrt_div (by norm_num), Real.sqrt_sq (by positivity)]]
+  apply Real.sqrt_le_sqrt
+  have e1 : (((J.1:ℕ):ℝ) + z.1) / m - (((J.1:ℕ):ℝ) + 1/2) / m = (z.1 - 1/2) / m := by ring
+  have e2 : (((J.2:ℕ):ℝ) + z.2) / m - (((J.2:ℕ):ℝ) + 1/2) / m = (z.2 - 1/2) / m := by ring
+  rw [e1, e2, div_pow, div_pow, ← add_div, div_le_div_iff₀ (by positivity) (by positivity)]
+  have : (z.1 - 1/2)^2 + (z.2 - 1/2)^2 ≤ 1/2 := by nlinarith
+  have hm2 : (0:ℝ) < (m:ℝ)^2 := by positivity
+  nlinarith
 
 /-- **P3a (coupling lemma).** `Φ_*(Unif{0..m-1}² ⊗ U) = U` for `m ≥ 1`. -/
 theorem cellMap_map {m : ℕ} (hm : 0 < m) :
     (cellPair m).map (cellMap m) = unitSquareMeasure := by
-  sorry
+  symm
+  refine Measure.prod_eq ?_
+  intro s t hs ht
+  rw [Measure.map_apply (measurable_cellMap m) (hs.prod ht), cellPair,
+    Measure.prod_apply ((measurable_cellMap m) (hs.prod ht))]
+  have hpre : ∀ J : Fin m × Fin m, Prod.mk J ⁻¹' (cellMap m ⁻¹' (s ×ˢ t)) =
+      {z : ℝ | ((((J.1:ℕ):ℝ)) + z) / m ∈ s} ×ˢ {z : ℝ | ((((J.2:ℕ):ℝ)) + z) / m ∈ t} := by
+    intro J; ext z; simp [cellMap]
+  simp_rw [hpre]
+  unfold unitSquareMeasure
+  simp_rw [Measure.prod_prod]
+  rw [cellUniform, lintegral_smul_measure, lintegral_count, tsum_fintype, Fintype.sum_prod_type]
+  have hm0 : (m : ENNReal) ≠ 0 := by exact_mod_cast hm.ne'
+  have hmt : (m : ENNReal) ≠ ⊤ := ENNReal.natCast_ne_top m
+  rw [← key1D m hm s hs, ← key1D m hm t ht, Finset.sum_mul_sum, smul_eq_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [sq, ENNReal.mul_inv (Or.inl hm0) (Or.inl hmt)]
+  ring
 
 /-- **P3a for `n` iid copies**: `(Φ(ω i))ᵢ ∼ unitSquarePi n` when `ω ∼ pi (cellPair m)`;
 hence `a n = ∫ L (Φ ∘ ω)`. -/
 theorem cellMap_pi_map {m : ℕ} (hm : 0 < m) (n : ℕ) :
     (Measure.pi fun _ : Fin n => cellPair m).map (fun ω i => cellMap m (ω i)) =
       unitSquarePi n := by
-  sorry
+  haveI : SigmaFinite ((cellPair m).map (cellMap m)) := by
+    rw [cellMap_map hm]; infer_instance
+  have h := Measure.pi_map_pi (μ := fun _ : Fin n => cellPair m)
+    (f := fun _ => cellMap m) (fun _ => (measurable_cellMap m).aemeasurable)
+  rw [unitSquarePi, ← cellMap_map hm]
+  exact h
 
 /-- Interface for P3 (and its consumers): the mean of `L_on` over iid uniform points indexed by a
 finite type `ι` is `a (card ι)` (reindex `ι ≃ Fin (card ι)`, measure preserving, then

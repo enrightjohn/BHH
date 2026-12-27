@@ -1,4 +1,6 @@
 import BHHLean.Defs
+import BHHLean.TourGeomAux_strip
+import BHHLean.TourGeomAux_a
 
 /-!
 # Tour geometry (M4 items G1, G2, G3, G5, scaling/translation, conventions)
@@ -17,6 +19,48 @@ namespace BHHLean
 noncomputable section
 
 /-! ## Conventions: `L = 0` for `n ≤ 1`, `L = 2|x₀ - x₁|` for `n = 2` -/
+
+/-! ### Helpers for TG_b -/
+
+lemma euclidDist_smul (s : ℝ) (hs : 0 ≤ s) (a b : Pt) :
+    euclidDist (s • a) (s • b) = s * euclidDist a b := by
+  unfold euclidDist sqDist
+  have h : (s • a).1 - (s • b).1 = s * (a.1 - b.1) := by simp [mul_sub]
+  have h2 : (s • a).2 - (s • b).2 = s * (a.2 - b.2) := by simp [mul_sub]
+  rw [h, h2, show (s * (a.1 - b.1)) ^ 2 + (s * (a.2 - b.2)) ^ 2
+      = s ^ 2 * ((a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2) by ring,
+    Real.sqrt_mul (sq_nonneg s), Real.sqrt_sq hs]
+
+lemma euclidDist_add_right (v a b : Pt) : euclidDist (a + v) (b + v) = euclidDist a b := by
+  unfold euclidDist sqDist
+  congr 1
+  simp
+
+lemma euclidTourLength_reindex {m n : ℕ} (h : m = n) (π : Fin m ≃ Fin n) (y : Fin n → Pt) :
+    euclidTourLength (y ∘ π) = euclidTourLength y := by
+  subst h
+  exact euclidTourLength_comp_equiv π y
+
+lemma continuous_euclidDist_pair : Continuous (fun p : Pt × Pt => euclidDist p.1 p.2) := by
+  unfold euclidDist sqDist
+  refine Real.continuous_sqrt.comp (Continuous.add (Continuous.pow (Continuous.sub ?_ ?_) 2)
+    (Continuous.pow (Continuous.sub ?_ ?_) 2)) <;> fun_prop
+
+lemma euclidDist_le_sqrt_two {a b : Pt} (ha : a ∈ unitSquare) (hb : b ∈ unitSquare) :
+    euclidDist a b ≤ Real.sqrt 2 := by
+  obtain ⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩ := ha
+  obtain ⟨⟨b1, b2⟩, ⟨b3, b4⟩⟩ := hb
+  unfold euclidDist sqDist
+  apply Real.sqrt_le_sqrt
+  nlinarith
+
+lemma finRotate_ne_self {n : ℕ} (i : Fin (n + 2)) : finRotate (n + 2) i ≠ i := by
+  rw [finRotate_apply]
+  intro h
+  have : (1 : Fin (n + 2)) = 0 := by
+    have := congrArg (fun t => t - i) h
+    simpa using this
+  exact one_ne_zero this
 
 /-- Convention `L () = 0`. -/
 theorem euclidTourLength_fin_zero (x : Fin 0 → Pt) : euclidTourLength x = 0 :=
@@ -41,24 +85,47 @@ def euclidTourLengthOn {ι : Type*} [Fintype ι] (x : ι → Pt) : ℝ :=
 /-- (G0a for `euclidTourLengthOn`) Reindexing by an equivalence does not change the tour length. -/
 theorem euclidTourLengthOn_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] (e : ι ≃ κ)
     (x : κ → Pt) : euclidTourLengthOn (x ∘ e) = euclidTourLengthOn x := by
-  sorry
+  unfold euclidTourLengthOn
+  have h : Fintype.card ι = Fintype.card κ := Fintype.card_congr e
+  have := euclidTourLength_reindex h
+    ((Fintype.equivFin ι).symm.trans (e.trans (Fintype.equivFin κ)))
+    (fun k : Fin (Fintype.card κ) => x ((Fintype.equivFin κ).symm k))
+  rw [← this]
+  congr 1
+  funext k
+  simp
 
 /-- `euclidTourLengthOn` agrees with `euclidTourLength` on `Fin n`-indexed families. -/
 theorem euclidTourLengthOn_fin {n : ℕ} (x : Fin n → Pt) :
     euclidTourLengthOn x = euclidTourLength x := by
-  sorry
+  unfold euclidTourLengthOn
+  exact euclidTourLength_reindex (Fintype.card_fin n) (Fintype.equivFin (Fin n)).symm x
 
 /-! ## Scaling / translation (M3 G0b, used in P3) -/
 
 /-- Scaling: `L (s • x) = s * L x` for `s ≥ 0`. -/
 theorem euclidTourLength_smul {n : ℕ} (s : ℝ) (hs : 0 ≤ s) (x : Fin n → Pt) :
     euclidTourLength (fun i => s • x i) = s * euclidTourLength x := by
-  sorry
+  unfold euclidTourLength tourLengthWith
+  have : ∀ σ : Equiv.Perm (Fin n), cycleLength euclidDist (fun i => s • x i) σ
+      = s * cycleLength euclidDist x σ := by
+    intro σ
+    unfold cycleLength
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => euclidDist_smul s hs _ _
+  simp only [this]
+  exact (Real.mul_iInf_of_nonneg hs _).symm
 
 /-- Translation invariance: `L (x + v) = L x`. -/
 theorem euclidTourLength_translate {n : ℕ} (v : Pt) (x : Fin n → Pt) :
     euclidTourLength (fun i => x i + v) = euclidTourLength x := by
-  sorry
+  unfold euclidTourLength tourLengthWith
+  have : ∀ σ : Equiv.Perm (Fin n), cycleLength euclidDist (fun i => x i + v) σ
+      = cycleLength euclidDist x σ := by
+    intro σ
+    unfold cycleLength
+    exact Finset.sum_congr rfl fun i _ => euclidDist_add_right v _ _
+  simp only [this]
 
 /-- Scaling for `euclidTourLengthOn` (reduces to `euclidTourLength_smul`). -/
 theorem euclidTourLengthOn_smul {ι : Type*} [Fintype ι] (s : ℝ) (hs : 0 ≤ s) (x : ι → Pt) :
@@ -78,8 +145,8 @@ and any `i`, `j`: `L_on (A ⊔ B) ≤ L_on A + L_on B + 2 |A_i - B_j|` (reduces 
 theorem euclidTourLengthOn_sum_le {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] (A : ι₁ → Pt)
     (B : ι₂ → Pt) (i : ι₁) (j : ι₂) :
     euclidTourLengthOn (Sum.elim A B) ≤
-      euclidTourLengthOn A + euclidTourLengthOn B + 2 * euclidDist (A i) (B j) := by
-  sorry
+      euclidTourLengthOn A + euclidTourLengthOn B + 2 * euclidDist (A i) (B j) :=
+  TGAux.on_sum_le A B i j
 
 /-! ## Nearest-neighbour distance -/
 
@@ -117,20 +184,42 @@ lemma nnDist_last {n : ℕ} (x : Fin (n + 1) → Pt) :
 
 /-! ## Measurability and trivial bounds -/
 
+lemma measurable_euclidDist_pair : Measurable (fun p : Pt × Pt => euclidDist p.1 p.2) := by
+  unfold euclidDist sqDist
+  fun_prop
+
+lemma measurable_edge {n : ℕ} (i j : Fin n) :
+    Measurable (fun x : Fin n → Pt => euclidDist (x i) (x j)) := by
+  unfold euclidDist sqDist
+  fun_prop
+
 /-- `L : (Fin n → Pt) → ℝ` is measurable (finite infimum of continuous functions). -/
 theorem measurable_euclidTourLength (n : ℕ) :
     Measurable (fun x : Fin n → Pt => euclidTourLength x) := by
-  sorry
+  have hf : ∀ σ : Equiv.Perm (Fin n), Measurable (fun x : Fin n → Pt =>
+      ∑ i : Fin n, euclidDist (x (σ i)) (x (σ (finRotate n i)))) := fun σ =>
+    Finset.measurable_sum _ fun i _ => measurable_edge (σ i) (σ (finRotate n i))
+  have h2 := Measurable.iInf hf
+  exact h2
 
 /-- `x ↦ d(z; x)` is jointly measurable. -/
 theorem measurable_nnDistTo (n : ℕ) :
     Measurable (fun p : Pt × (Fin n → Pt) => nnDistTo p.1 p.2) := by
-  sorry
+  have hf : ∀ j : Fin n, Measurable (fun p : Pt × (Fin n → Pt) => euclidDist p.1 (p.2 j)) := by
+    intro j
+    unfold euclidDist sqDist
+    fun_prop
+  have h2 := Measurable.iInf hf
+  exact h2
 
 /-- Trivial bound `L ≤ n √2` on the unit square (each of the `n` edges has length `≤ √2`). -/
 theorem euclidTourLength_le_mul_sqrt_two {n : ℕ} (x : Fin n → Pt) (hx : ∀ i, x i ∈ unitSquare) :
     euclidTourLength x ≤ n * Real.sqrt 2 := by
-  sorry
+  refine le_trans (euclidTourLength_le_cycleLength x 1) ?_
+  unfold cycleLength
+  calc _ ≤ ∑ _i : Fin n, Real.sqrt 2 :=
+        Finset.sum_le_sum fun i _ => euclidDist_le_sqrt_two (hx _) (hx _)
+    _ = n * Real.sqrt 2 := by simp
 
 /-- `L ∈ L²(unitSquarePi n)`: measurable and bounded by `n √2` a.e. (Variance T2 needs `MemLp 2`
 for `f = L` and for each `gᵢ = L ∘ succAbove`-type comparison function). -/
@@ -145,15 +234,15 @@ theorem memLp_euclidTourLength (n : ℕ) :
 in `[0,1]²` admit a tour of length `≤ 4√n + 4`.  REQUIRED: `Main`'s `β ≤ 4` and
 `expectedTourLength_le_strip` depend on it. -/
 theorem euclidTourLength_unitSquare_le {n : ℕ} (x : Fin n → Pt) (hx : ∀ i, x i ∈ unitSquare) :
-    euclidTourLength x ≤ 4 * Real.sqrt (n : ℝ) + 4 := by
-  sorry
+    euclidTourLength x ≤ 4 * Real.sqrt (n : ℝ) + 4 :=
+  euclidTourLength_unitSquare_le_aux x hx
 
 /-! ## G1, G2, G3, G5 -/
 
 /-- **G1 (monotone under injective reindex).** `L (x ∘ f) ≤ L x` for injective `f : Fin m → Fin n`. -/
 theorem euclidTourLength_comp_le {m n : ℕ} (x : Fin n → Pt) (f : Fin m → Fin n)
-    (hf : Function.Injective f) : euclidTourLength (x ∘ f) ≤ euclidTourLength x := by
-  sorry
+    (hf : Function.Injective f) : euclidTourLength (x ∘ f) ≤ euclidTourLength x :=
+  TGAux.comp_le x f hf
 
 /-- G1, removal form: deleting the point `i` does not increase `L`. -/
 theorem euclidTourLength_succAbove_le {n : ℕ} (x : Fin (n + 1) → Pt) (i : Fin (n + 1)) :
@@ -165,20 +254,37 @@ theorem euclidTourLength_succAbove_le {n : ℕ} (x : Fin (n + 1) → Pt) (i : Fi
 theorem euclidTourLength_le_succAbove_add {n : ℕ} (hn : 1 ≤ n) (x : Fin (n + 1) → Pt)
     (i : Fin (n + 1)) :
     euclidTourLength x ≤ euclidTourLength (x ∘ i.succAbove) + 2 * nnDist x i := by
-  sorry
+  have : NeZero n := ⟨by omega⟩
+  obtain ⟨j, hj⟩ := exists_nnDistTo_eq (x i) (x ∘ i.succAbove)
+  have : nnDist x i = euclidDist (x i) (x (i.succAbove j)) := hj
+  rw [this]
+  exact TGAux.le_succAbove_add x i j
 
 /-- **G3 (merge).** `L (A ++ B) ≤ L A + L B + 2 |A_i - B_j|` for any `i`, `j` (holds for
 singletons by the `L = 0` conventions). -/
 theorem euclidTourLength_append_le {a b : ℕ} (A : Fin a → Pt) (B : Fin b → Pt) (i : Fin a)
     (j : Fin b) :
     euclidTourLength (Fin.append A B) ≤
-      euclidTourLength A + euclidTourLength B + 2 * euclidDist (A i) (B j) := by
-  sorry
+      euclidTourLength A + euclidTourLength B + 2 * euclidDist (A i) (B j) :=
+  TGAux.tour_merge_le _ A B (by rw [List.ofFn_fin_append]) i j
 
 /-- **G5 (nearest-neighbour lower bound).** For `n + 2 ≥ 2` points, `∑ᵢ dᵢ ≤ L x`. -/
 theorem sum_nnDist_le_euclidTourLength {n : ℕ} (x : Fin (n + 2) → Pt) :
     ∑ i, nnDist x i ≤ euclidTourLength x := by
-  sorry
+  obtain ⟨σ, hσ⟩ := exists_optimal_euclidTour x
+  rw [← hσ]
+  unfold cycleLength
+  have hsum := Equiv.sum_comp σ (fun j => euclidDist (x j) (x (σ (finRotate (n + 2) (σ.symm j)))))
+  simp only [Equiv.symm_apply_apply] at hsum
+  rw [hsum]
+  refine Finset.sum_le_sum fun j _ => ?_
+  obtain ⟨i, rfl⟩ := σ.surjective j
+  simp only [Equiv.symm_apply_apply]
+  have hne : σ (finRotate (n + 2) i) ≠ σ i := fun h => finRotate_ne_self i (σ.injective h)
+  obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq hne
+  unfold nnDist
+  refine le_trans (nnDistTo_le _ _ k) ?_
+  simp [Function.comp, hk]
 
 end
 

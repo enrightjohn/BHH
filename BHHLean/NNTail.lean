@@ -1,5 +1,6 @@
 import BHHLean.Defs
 import BHHLean.TourGeom
+import BHHLean.NNTailAux_B
 
 /-!
 # P1: nearest-neighbour distances for iid uniform points (M4 §2.2)
@@ -27,7 +28,8 @@ same expectation as `φ (d(z; x))` under `nnLaw k` (peel coordinate `i`,
 `measurePreserving_piFinSuccAbove`).  Covers `φ = id` and `φ = (·)²`. -/
 theorem integral_nnDist_eq (k : ℕ) (i : Fin (k + 1)) (φ : ℝ → ℝ) (hφ : Measurable φ) :
     ∫ x, φ (nnDist x i) ∂(unitSquarePi (k + 1)) = ∫ p, φ (nnDistTo p.1 p.2) ∂(nnLaw k) := by
-  sorry
+  have hmp := measurePreserving_piFinSuccAbove (fun _ : Fin (k + 1) => unitSquareMeasure) i
+  exact hmp.integral_comp' (g := fun q : Pt × (Fin k → Pt) => φ (nnDistTo q.1 q.2))
 
 /-- `d_i` is integrable for `unitSquarePi (k+1)` (measurable, `≤ √2` a.e.); needed to split
 integrals in P2(ii), P2(iv), T2. -/
@@ -43,19 +45,26 @@ theorem integrable_nnDist_sq (k : ℕ) (i : Fin (k + 1)) :
 /-- **P1 (NN tail, second moment).** `E d(z; x₁…x_k)² ≤ C/k` for `k ≥ 1`, absolute constant `C`
 (M4: `C = C_d²`).  -/
 theorem integral_nnDistTo_sq_le : ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 1 ≤ k →
-    ∫ p, nnDistTo p.1 p.2 ^ 2 ∂(nnLaw k) ≤ C / k := by
-  sorry
+    ∫ p, nnDistTo p.1 p.2 ^ 2 ∂(nnLaw k) ≤ C / k :=
+  ⟨8, by norm_num, fun k hk => integral_d2_le_B k hk⟩
 
 /-- **P1 (NN tail, first moment).** `E d(z; x₁…x_k) ≤ C/√k` for `k ≥ 1` (Cauchy–Schwarz). -/
 theorem integral_nnDistTo_le : ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 1 ≤ k →
     ∫ p, nnDistTo p.1 p.2 ∂(nnLaw k) ≤ C / Real.sqrt k := by
-  sorry
+  refine ⟨3, by norm_num, fun k hk => ?_⟩
+  have h := integral_d_le_B k hk
+  have hkpos : (0 : ℝ) < k := by exact_mod_cast hk
+  have h8 : Real.sqrt 8 ≤ 3 := Real.sqrt_le_iff.2 ⟨by norm_num, by norm_num⟩
+  have : Real.sqrt (8 / k) ≤ 3 / Real.sqrt k := by
+    rw [Real.sqrt_div (by norm_num)]
+    exact div_le_div_of_nonneg_right h8 (Real.sqrt_nonneg _)
+  exact h.trans this
 
 /-- **P1' (NN lower bound, M4 P2(iv)).** With `n = k+1 ≥ 2` points,
 `E d ≥ r/2` for `r = 1/√(2π n)`, i.e. `E d(z; x₁…x_k) ≥ 1 / (2 √(2π (k+1)))`. -/
 theorem integral_nnDistTo_ge (k : ℕ) (hk : 1 ≤ k) :
-    1 / (2 * Real.sqrt (2 * Real.pi * (k + 1))) ≤ ∫ p, nnDistTo p.1 p.2 ∂(nnLaw k) := by
-  sorry
+    1 / (2 * Real.sqrt (2 * Real.pi * (k + 1))) ≤ ∫ p, nnDistTo p.1 p.2 ∂(nnLaw k) :=
+  integral_d_ge_B k hk
 
 end
 
