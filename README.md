@@ -35,7 +35,7 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
 `Dens.bhh_density_general_unconditional`): only `propext, Classical.choice, Quot.sound`
 (`docs/proofs/HYGIENE.md`, `AXIOM_AUDIT.md`). Independent kernel checks:
 - core-only replay of all `BHHLean` constants (`docs/proofs/KERNEL_REPLAY.md`);
-- toolchain `leanchecker` over the exported root (commit d9607bf, all tracks): passed, exit 0.
+- toolchain `leanchecker` over the exported root (commit 2f5fffd, all tracks): passed, exit 0.
 
 ## Proof strategy (Poisson-free)
 1. Strip bound: `n` points in `S` have a tour `<= 4 sqrt n + 4`. 2. Cell inequalities give approximate subadditivity of `E L_n`.

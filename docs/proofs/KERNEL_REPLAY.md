@@ -39,3 +39,5 @@ Re-run on the final commit (127 BHHLean modules, all tracks): REPLAY OK, 3115 co
 Re-run after the Beta batch (133 BHHLean modules): REPLAY OK, 3267 constants, ~21 s.
 
 Re-run after the strip-expectation batch (142 BHHLean modules): REPLAY OK, 3758 constants, ~26 s.
+
+Final leanchecker run on commit 2f5fffd (all tracks incl. Beta, BetaStrip): passed, exit 0.
