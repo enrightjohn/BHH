@@ -16,3 +16,16 @@ import BHHLean.NNLower
 import BHHLean.NNLowerLog
 import BHHLean.McDiarmidGeneral
 import BHHLean.MST
+import BHHLean.Dens.Future
+import BHHLean.Dim.Defs
+import BHHLean.Dim.TourGeomAux
+import BHHLean.Dim.TourGeom
+import BHHLean.Dim.CellSubadd
+import BHHLean.Dim.NNTail
+import BHHLean.Dim.Growth
+import BHHLean.Dim.Stratify
+import BHHLean.Dim.Binomial
+import BHHLean.Dim.ACL
+import BHHLean.Dim.Variance
+import BHHLean.Dim.AlmostSure
+import BHHLean.Dim.Main
