@@ -50,4 +50,9 @@ import BHHLean.Dens.NullCoupling
 import BHHLean.Dens.NullReplace
 import BHHLean.Dens.General
 import BHHLean.Dens.GeneralSquare
+import BHHLean.Dens.Shell
+import BHHLean.Dens.Truncate
+import BHHLean.Dens.UnboundedLower
+import BHHLean.Dens.Unbounded
+import BHHLean.Dens.Necessity
 import BHHLean.Steiner.Main
