@@ -9,7 +9,7 @@ SKELETON v2.  Deterministic statements about `euclidTourLength` (Defs); no proba
 except measurability/boundedness of `L`.  Points live in `Pt = ℝ × ℝ` with the explicit Euclidean
 distance `euclidDist` (Defs docstring: Mathlib's `ℝ × ℝ` carries the sup metric, so the M4 text's
 `EuclideanSpace ℝ (Fin 2)` is replaced by `Pt` + `euclidDist`; the bridge
-`euclidTourLength_eq_tourLength_toE` is in Defs).  Every `sorry` is a FROZEN target.
+`euclidTourLength_eq_tourLength_toE` is in Defs).  (Historical note: this file was a skeleton; all statements are now proved.)
 -/
 
 open Set Finset MeasureTheory
