@@ -37,3 +37,5 @@ Final run on commit d9607bf (all tracks including D3(a), D3(b), Rates, Steiner, 
 Re-run on the final commit (127 BHHLean modules, all tracks): REPLAY OK, 3115 constants, ~24 s replay; headline theorems (`bhh_existence`, `Dim.bhh_existence_dim`, `Dens.bhh_density_unconditional`, `randMST`, `Steiner.steiner_existence`) replayed with only propext, Classical.choice, Quot.sound.
 
 Re-run after the Beta batch (133 BHHLean modules): REPLAY OK, 3267 constants, ~21 s.
+
+Re-run after the strip-expectation batch (142 BHHLean modules): REPLAY OK, 3758 constants, ~26 s.

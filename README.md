@@ -23,6 +23,7 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
 | `Dens.not_bounded_of_infinite_second_moment` | `Dens/Necessity` | `E\|X\|^2 = inf` implies `limsup L_n/sqrt n = inf` a.s. (finite 2nd moment is necessary) |
 | `expectedTourLength_ge_beta_sub`, `lowerTail_tourLength` | `Rates` | one-sided rate `E L_n >= beta sqrt n - C`; exponential lower tail |
 | `Beta.bhh_bounds`, `Beta.mst_bounds`, `Beta.steiner_bounds` | `Beta/Main` | independent bounds: `5/8 <= beta_T <= 2`, `1/2 <= beta_M <= 1`, `5/16 <= beta_S <= 1` (do not use the ported strip lemma; checker `docs/proofs/strip_independence_check.lean`) |
+| `BetaStrip.bhh_bounds_strip_J`, `BetaStrip.bhh_bounds_strip_L` | `BetaStrip/Main` | strip-expectation upper bounds: `beta <= (4/3)^(1/4) ~ 1.0746` (and `2/sqrt 3 ~ 1.1547`), with `5/8 <= beta`; own derivation, independent of the ported strip lemma (proof-term level; checkers in `docs/proofs/`) |
 | `randMST` | `RandMST/Main` | random Euclidean MST has its own constant `beta_M` in `[1/4, 4]`, `beta_T/2 <= beta_M <= beta_T` |
 | `Steiner.steiner_existence` | `Steiner/Main` | same for the Steiner tree, `beta_T/2 <= beta_S <= beta_T` |
 | `mcdiarmid_two_sided`, `efronStein`, `efronStein_pi` | `Concentration`, `EfronSteinAux`, `McDiarmidGeneral` | McDiarmid, Efron-Stein (also non-identical marginals) |
@@ -43,7 +44,7 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
 7. Densities by step-function approximation; singular part and unbounded support by splitting, coupling and truncation.
 
 ## Open items
-- The value of `beta` (proved range in 2D: `5/8 <= beta <= 2`; the existence theorems themselves still carry the older, strip-based `beta <= 4`).
+- The value of `beta` (proved range in 2D: `5/8 <= beta <= 1.0746`; the existence theorems themselves still carry the older, strip-based `beta <= 4`).
 - Two-sided rates of convergence (only the one-sided bias and lower tail are proved).
 - The sharp (borderline) moment condition: `2+delta` is sufficient, a finite second moment is necessary.
 - Upstreaming McDiarmid and Efron-Stein to Mathlib (`docs/proofs/MATHLIB_PR_NOTES.md`).

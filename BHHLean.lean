@@ -62,3 +62,12 @@ import BHHLean.Beta.Insert
 import BHHLean.Beta.MstLower
 import BHHLean.Beta.Second
 import BHHLean.Beta.Main
+import BHHLean.BetaStrip.Index
+import BHHLean.BetaStrip.Walk
+import BHHLean.BetaStrip.Count
+import BHHLean.BetaStrip.Pairs
+import BHHLean.BetaStrip.Region
+import BHHLean.BetaStrip.Moments
+import BHHLean.BetaStrip.L1
+import BHHLean.BetaStrip.Jensen
+import BHHLean.BetaStrip.Main
