@@ -14,7 +14,14 @@ Goal: decide in about an hour whether to trust the results, without reading the 
    `Dens/Defs.lean` (`IsDens`, `dens`, `sqrtInt`) then `Dens/Future.lean` (`bhh_density`),
    `Dens/Final.lean` (`bhh_density_unconditional`), `Dens/UpperDensity.lean` (`bhh_density_upper`),
    and `exists_iid_dens_sequence` for non-vacuity.
-4. Optional, independent statements: `nnCost_le` (`NearestNeighbor.lean`), `nn_ratio_log`,
+4. Later tracks, same pattern (definitions in the track's `Defs.lean`, statement in `Main.lean`): `RandMST/Main.lean`
+   (`randMST`), `Steiner/Main.lean` (`steiner_existence`), `Rates.lean` (`expectedTourLength_ge_beta_sub`,
+   `lowerTail_tourLength`), `Dens/General.lean` and `Dens/GeneralSquare.lean` (`bhh_density_general_unconditional`,
+   `bhh_density_general_square`: measures with a singular part; only the a.c. part `acDens` contributes),
+   `Dens/Unbounded.lean` (`bhh_moment_ae`, `bhh_moment_L2`, assuming `E|X|^(2+delta) < inf`; helpers `Shell`,
+   `Truncate`), `Dens/UnboundedLower.lean` (`bhh_lower_general`), `Dens/Necessity.lean`
+   (`not_bounded_of_infinite_second_moment`). Results table: `README.md`.
+5. Optional, independent statements: `nnCost_le` (`NearestNeighbor.lean`), `nn_ratio_log`,
    `mstWeight_le_tourLength_le_two_mul`, `mcdiarmid_two_sided`, `efronStein`.
 
 If the definitions in step 1 are right, the theorems in 2-3 are what is claimed; the proofs are checked by Lean.
@@ -27,8 +34,9 @@ Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance
 ## 3. Audit docs (`docs/proofs/`)
 | File | Content |
 |---|---|
-| `INDEX.md` | original proof index and corrections (written before proving; status line is stale) |
-| `HYGIENE.md`, `AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide`; no kernel replay |
+| `INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
+| `KERNEL_REPLAY.md` | core-only kernel replay of all `BHHLean` constants; toolchain `leanchecker` run |
+| `HYGIENE.md`, `AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
 | `FAITHFULNESS.md`, `FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |
 | `DRIFT_AUDIT.md`, `DRIFT_AUDIT_2.md` | frozen statements unchanged between skeleton and proof |
 | `REVIEW_D.md`, `REVIEW_F.md`, `REVIEW_F2.md`, `SKELETON_*.md` | reviews of the Dim/Dens skeletons before proving |
@@ -39,8 +47,14 @@ Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance
 lake build BHHLean
 grep -rn "sorry\|axiom\|native_decide" BHHLean   # expect only comment hits
 ```
-then `#print axioms` on the three headline theorems (see README). To go further, run `lean4checker`
-on `BHHLean.Main` (not done so far).
+then `#print axioms` on the headline theorems (see README). For an independent kernel check see
+`docs/proofs/KERNEL_REPLAY.md` (core-only replay: `lake env lean --run docs/proofs/replay/Replay.lean`; and
+`leanexport` + `leanchecker`).
 
 ## 5. Scope reminders
-No value of `beta` beyond `[0.1995, 4]` in 2D; densities on the unit square only; no rates.
+- Not proved: the value of `beta` (only `[0.1995, 4]` in 2D), two-sided rates, the sharp borderline moment
+  condition (`2+delta` suffices, a finite second moment is necessary), Mathlib upstreaming.
+- Several unbounded-support results (`bhh_moment_*`, `bhh_lower_general`, `bhh_density_general_square`) take the 2D
+  limit `beta` as a hypothesis; `bhh_density_general_unconditional` and `bhh_existence` discharge it.
+- Prior art: earlier Lean repos worked on constants/bounds and assumed the limit; to our knowledge this is the
+  first Lean proof that the limit exists (classical on paper).

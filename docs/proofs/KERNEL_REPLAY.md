@@ -31,3 +31,5 @@ No `sorryAx` and no extra axioms.
 
 ## leanchecker (toolchain-bundled), 2026-12-27
 `lake env leanexport BHHLean > f.export; lake env leanchecker --silent --from-export f.export` passed (exit 0) on the root module, which then imported every track proved at that time (uniform, dimension d, densities, D3(a) singular part, RandMST, Steiner, Rates). About 3 min export + 13 min check, ~6.8 GB export file. The D3(b) unbounded-support modules were not yet in this run.
+
+Final run on commit d9607bf (all tracks including D3(a), D3(b), Rates, Steiner, RandMST): passed, exit 0.

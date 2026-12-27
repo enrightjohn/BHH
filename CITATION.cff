@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "BHHLean: a Lean 4 formalization of the Beardwood-Halton-Hammersley theorem"
+authors:
+  - family-names: Enright
+    given-names: John
+  - name: "Claude (Anthropic)"
+license: Apache-2.0
+repository-code: "https://github.com/enwrong/BHHLean"
+version: 0.1.0
