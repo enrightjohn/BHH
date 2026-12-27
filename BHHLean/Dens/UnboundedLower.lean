@@ -71,7 +71,7 @@ theorem ae_liminf_trunc {β : ℝ}
     (X : ℕ → Ω → Pt) (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
     (hlaw : ∀ i, P.map (X i) = μ) :
     ∀ᵐ ω ∂P, ∀ ε > 0, ∀ᶠ n : ℕ in atTop,
-      β * ∫ x in sqR R, Real.sqrt (acDens μ x) - ε ≤
+      β * (∫ x in sqR R, Real.sqrt (acDens μ x)) - ε ≤
         euclidTourLength (fun i : Fin n => X i ω) / Real.sqrt n := by
   have hY : ∀ i, Measurable (fun ω => truncR R (X i ω)) :=
     fun i => (measurable_truncR R).comp (hX i)
@@ -86,13 +86,8 @@ theorem ae_liminf_trunc {β : ℝ}
     P _ hY hindY hlawY
   rw [integral_sqrt_acDens_truncMeasure hR μ] at h
   have hae := h.1
-  have hβ0 : 0 ≤ β :=
-    ge_of_tendsto hbeta (Eventually.of_forall fun n =>
-      div_nonneg (expectedTourLength_nonneg n) (Real.sqrt_nonneg _))
-  have hvol := volume_real_sqR_pos hR
   set c := β * ∫ x in sqR R, Real.sqrt (acDens μ x) with hc
   filter_upwards [hae] with ω hω ε hε
-  have hint := integral_sqrt_sub_const (R := R) μ ε
   have hkey : ∀ γ > 0, ∀ᶠ n : ℕ in atTop, c - γ ≤
       euclidTourLength (fun i : Fin n => X i ω) / Real.sqrt n := by
     intro γ hγ
@@ -114,14 +109,7 @@ theorem ae_liminf_trunc {β : ℝ}
       rw [← add_div]
       exact div_le_div_of_nonneg_right hle hs.le
     linarith
-  rw [hint]
-  rcases hβ0.eq_or_lt with h0 | hpos
-  · refine Eventually.of_forall fun n => ?_
-    rw [← h0]
-    simpa using div_nonneg (euclidTourLength_nonneg (fun i : Fin n => X i ω)) (Real.sqrt_nonneg _)
-  · filter_upwards [hkey (β * (((volume : Measure Pt).real (sqR R)) * ε)) (by positivity)] with n hn
-    rw [hc] at hn
-    nlinarith [hn]
+  exact hkey ε hε
 
 /-- Monotone convergence over `R ∈ ℕ`: some `Q_R` already carries more than any `a < β ∫⁻ √f`. -/
 theorem exists_nat_sqR_lt {a : ENNReal} {β : ℝ} (μ : Measure Pt)
@@ -191,11 +179,8 @@ theorem bhh_lower_general {β : ℝ} (hβ : 0 < β)
     have : 0 < β * I - c := by linarith
     positivity
   filter_upwards [ae_liminf_trunc hbeta hR' μ P X hX hind hlaw] with ω hω
-  filter_upwards [hω _ hε] with n hn
-  rw [integral_sqrt_sub_const] at hn
-  have e : β * V * ((β * I - c) / (2 * (β * V))) = (β * I - c) / 2 := by
-    field_simp
-  nlinarith [hn, e]
+  filter_upwards [hω ((β * I - c) / 2) (by linarith)] with n hn
+  linarith
 
 /-- Corollary: `∫⁻ √f = ∞` forces `L_n/√n → ∞` a.s. -/
 theorem tendsto_atTop_of_sqrtLint_eq_top {β : ℝ} (hβ : 0 < β)

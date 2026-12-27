@@ -295,8 +295,7 @@ theorem bhh_truncated {β : ℝ}
   rw [integral_sqrt_acDens_truncMeasure hR μ] at h
   exact h
 
-/-- Properly parenthesised version of the a.s. upper bound (the integral binder of the frozen
-statement `ae_limsup_bound` swallows the tail).  **A.s. upper bound at level `R ∈ ℕ`.** -/
+/-- **A.s. upper bound at level `R ∈ ℕ`** (the proof; restated as `ae_limsup_bound`). -/
 theorem ae_limsup_bound_strong {β : ℝ}
     (hbeta : Tendsto (fun n : ℕ => expectedTourLength n / Real.sqrt n) atTop (𝓝 β))
     {δ : ℝ} (hδ : 0 < δ) {R : ℕ} (hR : 0 < R) (μ : Measure Pt) [IsProbabilityMeasure μ]
@@ -629,8 +628,7 @@ theorem ae_limsup_total {β : ℝ}
   filter_upwards [this] with n hn
   linarith
 
-/-- **A.s. upper bound at level `R ∈ ℕ`.**  (As literally stated: the integral binder of `∫ x in
-sqR R, …` swallows `+ 16 (…) + ε`; it is proved from the total bound and the tail estimate.) -/
+/-- **A.s. upper bound at level `R ∈ ℕ`.** -/
 theorem ae_limsup_bound {β : ℝ}
     (hbeta : Tendsto (fun n : ℕ => expectedTourLength n / Real.sqrt n) atTop (𝓝 β))
     {δ : ℝ} (hδ : 0 < δ) {R : ℕ} (hR : 0 < R) (μ : Measure Pt) [IsProbabilityMeasure μ]
@@ -640,35 +638,9 @@ theorem ae_limsup_bound {β : ℝ}
     (hlaw : ∀ i, P.map (X i) = μ) :
     ∀ᵐ ω ∂P, ∀ ε > 0, ∀ᶠ n : ℕ in atTop,
       euclidTourLength (fun i : Fin n => X i ω) / Real.sqrt n ≤
-        β * ∫ x in sqR R, Real.sqrt (acDens μ x) +
-          16 * (shellConst δ * (R : ℝ) ^ (-δ / 2) * Real.sqrt (∫ x, outFn (2 + δ) R x ∂μ)) + ε := by
-  have hβ := beta_pos_of_tendsto hbeta
-  have hR1 : (1 : ℝ) ≤ R := by exact_mod_cast hR
-  have hR0 : (0 : ℝ) < R := by linarith
-  have hI := integrable_sqrt_acDens_of_moment hδ μ hmom
-  set K : ℝ := 16 * (shellConst δ * (R : ℝ) ^ (-δ / 2) * Real.sqrt (∫ x, outFn (2 + δ) R x ∂μ)) with hK
-  have hT := tail_le_shell_term hδ μ hmom hR1
-  have hsplit := integral_add_compl (measurableSet_sqR (R : ℝ)) hI
-  filter_upwards [ae_limsup_total hbeta hδ μ hmom P X hX hind hlaw] with ω hω ε hε
-  have hval : ∫ x in sqR (R : ℝ), (Real.sqrt (acDens μ x) + K + ε) =
-      (∫ x in sqR (R : ℝ), Real.sqrt (acDens μ x)) + 4 * (R : ℝ) ^ 2 * (K + ε) := by
-    have : (fun x : Pt => Real.sqrt (acDens μ x) + K + ε) =
-        fun x : Pt => Real.sqrt (acDens μ x) + (K + ε) := by
-      funext x; ring
-    rw [this, integral_add hI.integrableOn (integrableOn_const (by
-      unfold sqR
-      rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc]
-      exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)),
-      setIntegral_const, smul_eq_mul, volume_real_sqR hR0]
-  have hε1 : 0 < β * (4 * (R : ℝ) ^ 2 * ε) := by positivity
-  filter_upwards [hω _ hε1] with n hn
-  have hcore : β * (∫ x, Real.sqrt (acDens μ x)) + β * (4 * (R : ℝ) ^ 2 * ε) ≤
-      β * ∫ x in sqR (R : ℝ), (Real.sqrt (acDens μ x) + K + ε) := by
-    rw [hval]
-    have : (∫ x, Real.sqrt (acDens μ x)) ≤
-        (∫ x in sqR (R : ℝ), Real.sqrt (acDens μ x)) + 4 * (R : ℝ) ^ 2 * K := by linarith
-    nlinarith [mul_le_mul_of_nonneg_left this hβ.le]
-  exact hn.trans hcore
+        β * (∫ x in sqR R, Real.sqrt (acDens μ x)) +
+          16 * (shellConst δ * (R : ℝ) ^ (-δ / 2) * Real.sqrt (∫ x, outFn (2 + δ) R x ∂μ)) + ε :=
+  ae_limsup_bound_strong hbeta hδ hR μ hmom P X hX hind hlaw
 
 /-- Lower bound from T_B^-, with finite `∫ √f`. -/
 theorem ae_liminf_total {β : ℝ}
