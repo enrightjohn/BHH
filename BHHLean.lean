@@ -40,3 +40,4 @@ import BHHLean.Tail.CompleteConv
 import BHHLean.Tail.Instances
 import BHHLean.ClarkEvans.Main
 import BHHLean.DimDens.Final
+import BHHLean.RandMST.Main
