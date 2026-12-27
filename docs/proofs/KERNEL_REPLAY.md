@@ -33,3 +33,5 @@ No `sorryAx` and no extra axioms.
 `lake env leanexport BHHLean > f.export; lake env leanchecker --silent --from-export f.export` passed (exit 0) on the root module, which then imported every track proved at that time (uniform, dimension d, densities, D3(a) singular part, RandMST, Steiner, Rates). About 3 min export + 13 min check, ~6.8 GB export file. The D3(b) unbounded-support modules were not yet in this run.
 
 Final run on commit d9607bf (all tracks including D3(a), D3(b), Rates, Steiner, RandMST): passed, exit 0.
+
+Re-run on the final commit (127 BHHLean modules, all tracks): REPLAY OK, 3115 constants, ~24 s replay; headline theorems (`bhh_existence`, `Dim.bhh_existence_dim`, `Dens.bhh_density_unconditional`, `randMST`, `Steiner.steiner_existence`) replayed with only propext, Classical.choice, Quot.sound.
