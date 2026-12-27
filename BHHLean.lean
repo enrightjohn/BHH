@@ -41,3 +41,13 @@ import BHHLean.Tail.Instances
 import BHHLean.ClarkEvans.Main
 import BHHLean.DimDens.Final
 import BHHLean.RandMST.Main
+import BHHLean.Rates
+import BHHLean.Dens.CellIdx
+import BHHLean.Dens.Split
+import BHHLean.Dens.NullCover
+import BHHLean.Dens.CellsTour
+import BHHLean.Dens.NullCoupling
+import BHHLean.Dens.NullReplace
+import BHHLean.Dens.General
+import BHHLean.Dens.GeneralSquare
+import BHHLean.Steiner.Main

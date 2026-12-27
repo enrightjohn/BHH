@@ -1,0 +1,30 @@
+# Kernel replay
+
+## Method
+`lean4checker` is not installed, so `docs/proofs/replay/Replay.lean` re-checks the development using only Lean core (`import Lean`, `import Lean.Replay`; no Mathlib import, no external code).
+
+1. `importModules` loads the .olean files of the roots (`BHHLean`, `Main`, `Dim.Main`, `Dens.Final`, `RandMST.Main`, `Steiner.Main`, ...). That is 11654 modules, of which 113 are `BHHLean.*`. This covers all 112 `.lean` files plus the `BHHLean` root.
+2. The constants of the 113 `BHHLean.*` modules are split from the rest. The other 11541 modules (Lean, Std, Batteries, Mathlib, ...) are loaded as the trusted base environment.
+3. `Kernel.Environment.replay` (Lean core `Lean/Replay.lean`, the same routine `leanchecker` uses) sends every `BHHLean.*` constant to the kernel again. The kernel re-checks each one and verifies the inductive, constructor and recursor data.
+4. Axioms of the headline theorems are collected by a transitive walk over the replayed environment.
+
+The Mathlib and Lean base is trusted, not re-checked. The replay is of the BHHLean declarations only. `replay` skips `unsafe` and `partial` constants by design.
+
+## Reproduce
+```
+cd BHHLean && lake env lean --run docs/proofs/replay/Replay.lean
+```
+The toolchain also ships `leanchecker`, but it only consumes `leanexport` output, so the custom driver is used.
+
+## Result (2026-12-27, Lean v4.38.0-rc2)
+REPLAY OK: 2726 constants from 113 BHHLean modules were re-checked by the kernel. The run took about 19 s for the replay and 13 s to load the base, 30 s wall in total.
+
+| Theorem | Axioms |
+|---|---|
+| `BHHLean.bhh_existence` | propext, Classical.choice, Quot.sound |
+| `BHHLean.Dim.bhh_existence_dim` | same |
+| `BHHLean.Dens.bhh_density_unconditional` | same |
+| `BHHLean.randMST` | same |
+| `BHHLean.Steiner.steiner_existence` | same |
+
+No `sorryAx` and no extra axioms.
