@@ -56,3 +56,9 @@ import BHHLean.Dens.UnboundedLower
 import BHHLean.Dens.Unbounded
 import BHHLean.Dens.Necessity
 import BHHLean.Steiner.Main
+import BHHLean.Beta.Basic
+import BHHLean.Beta.Lower
+import BHHLean.Beta.Insert
+import BHHLean.Beta.MstLower
+import BHHLean.Beta.Second
+import BHHLean.Beta.Main
