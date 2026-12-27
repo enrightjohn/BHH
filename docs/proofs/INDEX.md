@@ -1,6 +1,6 @@
 # BHHLean proof index (2026-12-27)
 
-Status: paper proofs complete and reviewed; nothing proved in Lean yet (skeletons have `sorry`). Lean sizes are judgment estimates.
+Status 2026-12-27: all tracks proved in Lean, 0 sorry (uniform BHH, dimension d, densities, random MST, Steiner); std axioms only; no kernel replay yet. Lean sizes below are the original estimates.
 
 | M | Statement (see file for exact text) | Lean size | Depends on |
 |---|---|---|---|
