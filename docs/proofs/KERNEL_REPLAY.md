@@ -43,3 +43,5 @@ Re-run after the strip-expectation batch (142 BHH modules): REPLAY OK, 3758 cons
 Final leanchecker run on commit 2f5fffd (all tracks incl. Beta, BetaStrip): passed, exit 0.
 
 Re-run after the BetaHat (F5) batch (150 BHH modules): REPLAY OK, 3982 constants, ~23 s. leanchecker not yet re-run on this commit.
+
+Final leanchecker run on commit 7cfc1c5 (project renamed to BHH; all tracks incl. BetaStrip, BetaHat): passed, exit 0. Core replay on the same commit: REPLAY OK, 3982 constants, 150 modules.
