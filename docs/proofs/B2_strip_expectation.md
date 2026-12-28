@@ -1,6 +1,6 @@
 # B2: strip expectation route, `β <= 2/sqrt 3` (1.1547) and `β <= (4/3)^(1/4)` (1.0746)
 
-Status: paper proof, no Lean written. Scratch checks: `docs/proofs/B2_checks/{check,bounds}.py` (`python3 -I`, numpy only; copies of `/tmp/b2`).
+Status: paper proof, no Lean written. Scratch checks: `docs/checks/B2_checks/{check,bounds}.py` (`python3 -I`, numpy only; copies of `/tmp/b2`).
 Independence: nothing here uses `TourGeomAux_strip.lean`, `euclidTourLength_unitSquare_le`, `expectedTourLength_le_strip`. The only external input is the existing limit `a_n/sqrt n -> β` (`Beta.tendsto_expectedTourLength_of_isBHHConstant`, itself strip-free).
 
 ## 0. Verdict
@@ -117,7 +117,7 @@ Every simulated value is below its bound; sim `E Σ Δτ^2 = 0.57-0.58`, `E Σ �
 * Limit: `Beta.tendsto_expectedTourLength_of_isBHHConstant`, `expectedTourLength` (def: `∫ L ∂(unitSquarePi n)`).
 * Mathlib: `Tuple.sort` / `Tuple.monotone_sort` (stable sort of a keyed family), `integral_fintype_prod_eq_prod`, `integral_rpow_mul_exp_neg_mul_Ioi`, `Real.add_one_le_exp` / `Real.one_sub_le_exp_neg`.
 * NOT reused: `TourGeomAux_strip`, `expectedTourLength_le_strip`, `euclidTourLength_unitSquare_le`, `CellSubadd` snake (grid-cell machinery, different tour; could serve as a style guide only), `Stratify` (2D cells; not needed).
-* Add the new theorem to `docs/proofs/strip_independence_check.lean` (axiom/dependency check that nothing imports the ported lemma).
+* Add the new theorem to `docs/audit/strip_independence_check.lean` (axiom/dependency check that nothing imports the ported lemma).
 
 ## 9. Step list in dependency order (honest Lean-line estimates)
 

@@ -10,7 +10,7 @@ No `limsup`: `bH n → Kc` and eventually `a_n/√n ≤ bH n`, then `le_of_tends
 (pattern of `BetaStrip.beta_le_four_thirds_pow_quarter`).
 Independence: uses `Beta.tendsto_expectedTourLength_of_isBHHConstant` (strip-free) and the BetaStrip
 walk machinery; never the ported strip lemma (checked by
-`docs/proofs/strip_independence_check.lean` and `strip_independence_modcheck.lean`).
+`docs/audit/strip_independence_check.lean` and `strip_independence_modcheck.lean`).
 -/
 
 open Filter Topology BHH.BetaStrip

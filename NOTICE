@@ -4,5 +4,6 @@ Copyright 2026 John Enright
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 BHH/TourGeomAux_strip.lean is adapted from `tourLength_unitSquare_le` in
-devinokeefe/travelling-salesman-constant-bounds (MIT License, Copyright (c) 2026 Devin O'Keefe);
+devinokeefe/travelling-salesman-constant-bounds
+(https://github.com/devinokeefe/travelling-salesman-constant-bounds; MIT License, Copyright (c) 2026 Devin O'Keefe);
 the MIT notice is kept in that file's header.

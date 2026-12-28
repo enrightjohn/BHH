@@ -8,7 +8,7 @@ import BHH.Growth
 Independent strip-expectation route (`docs/proofs/B2_strip_expectation.md`, `B2_REVIEW.md`,
 `SKELETON_BS.md`).  NOTHING in `BHH/BetaStrip` may use `TourGeomAux_strip`,
 `euclidTourLength_unitSquare_le(_aux)` or `expectedTourLength_le_strip`
-(checked by `docs/proofs/strip_independence_check.lean`).
+(checked by `docs/audit/strip_independence_check.lean`).
 
 * `strip k y` = strip number of height `1/k` containing height `y` (top strip clipped);
 * `Phi k (x, y) = (tau, y)` where `tau` is the orientation-corrected abscissa; `Phi` is an

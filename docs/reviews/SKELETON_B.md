@@ -15,7 +15,7 @@ Results (all strip-free, see below): `5/8 <= beta <= 2` (every `IsBHHConstant`),
 | `Beta/Second` | `nn2Sum`, `N + N2 <= 2L` (Part A), `E N2/sqrt n -> 3/4` (Part B), `5/8 <= beta` | 13 sorry |
 | `Beta/Main` | `bhh_bounds`, `mst_bounds`, `steiner_bounds`, `*_improved`, `steinerLen_le_mstE`, `beta_S <= beta_M` | proved |
 
-Independence from the strip lemma: `docs/proofs/strip_independence_check.lean` walks the proof-term constants of each final theorem and confirms none of `euclidTourLength_unitSquare_le(_aux)`, `expectedTourLength_le_strip` occurs (it does occur for `bhh_existence`, `Dens.tendsto_expectedTourLength_of_isBHHConstant`, `steiner_existence`). Run: `lake env lean docs/proofs/strip_independence_check.lean`.
+Independence from the strip lemma: `docs/audit/strip_independence_check.lean` walks the proof-term constants of each final theorem and confirms none of `euclidTourLength_unitSquare_le(_aux)`, `expectedTourLength_le_strip` occurs (it does occur for `bhh_existence`, `Dens.tendsto_expectedTourLength_of_isBHHConstant`, `steiner_existence`). Run: `lake env lean docs/audit/strip_independence_check.lean`.
 
 ## Sorry list (ordered)
 

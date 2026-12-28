@@ -1,5 +1,5 @@
 import numpy as np, math
-exec(open('docs/proofs/B2_checks/revBS_walk_check.py').read().split("tot=0")[0])
+exec(open('docs/checks/B2_checks/revBS_walk_check.py').read().split("tot=0")[0])
 rng=np.random.default_rng(3)
 def succsum(n,k,q,f):
     items=[(strip(k,q[i][1]),1,q[i][0],i,q[i]) for i in range(n)]

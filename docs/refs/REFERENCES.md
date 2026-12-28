@@ -1,10 +1,10 @@
 # References
 
-DOIs marked ✓ were checked against Crossref. The rest are cited from memory, so verify them before citing. PDFs placed here are git-ignored (copyright).
+DOIs marked ✓ were checked against Crossref. The rest are cited from memory, so verify them before citing. Copyrighted PDFs are not stored in the repository; follow the DOI links.
 
 ## Primary
 - ✓ J. Beardwood, J. H. Halton, J. M. Hammersley, *The shortest path through many points*, Math. Proc. Cambridge Philos. Soc. 55 (1959) 299–327. doi:10.1017/S0305004100034095
-- ✓ J. M. Steele, *Subadditive Euclidean functionals and nonlinear growth in geometric probability*, Ann. Probab. 9 (1981) 365–376. doi:10.1214/aop/1176994411 (local copy `Steele.1981.pdf`, git-ignored; cross-check in `docs/proofs/STEELE1981_CROSSCHECK.md`)
+- ✓ J. M. Steele, *Subadditive Euclidean functionals and nonlinear growth in geometric probability*, Ann. Probab. 9 (1981) 365–376. doi:10.1214/aop/1176994411 ([DOI link](https://doi.org/10.1214/aop/1176994411); cross-check in `docs/proofs/STEELE1981_CROSSCHECK.md`)
 - J. M. Steele, *Probability Theory and Combinatorial Optimization*, SIAM CBMS-NSF 69 (1997). Book.
 - J. E. Yukich, *Probability Theory of Classical Euclidean Optimization Problems*, Springer LNM 1675 (1998). Book.
 

@@ -2,7 +2,7 @@
 
 Lean 4 + Mathlib (`leanprover/lean4:v4.38.0-rc2`) formalization of the Beardwood-Halton-Hammersley (BHH)
 theorem for the random Euclidean TSP, with the concentration and tour-geometry results it needs.
-Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Start with [docs/GUIDE.md](docs/GUIDE.md).
+Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). New here? Start with the plain-English explainer with figures, [docs/bhh/README.md](docs/bhh/README.md), then the reading guide, [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Headline
 - **The limit exists.** For `n` iid uniform points in the unit square, `L_n/sqrt n -> beta` almost surely and in `L^2`.
@@ -33,11 +33,11 @@ Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quo
 | `nnCost_le`, `nn_ratio_log`; `mstWeight_le_tourLength_le_two_mul` | `NearestNeighbor`, `NNLowerLog`; `MST` | NN tour `<= (ceil(log2 n)+1)/2 * OPT`, ratio `>= (1/8) log n`; `MST <= OPT <= 2 MST` |
 
 The bounds in `Beta*`, `BetaStrip`, `BetaHat` are our own derivations and do not use the ported strip lemma (checked at proof-term level:
-`docs/proofs/strip_independence_check.lean`, `strip_independence_modcheck.lean`). The older existence theorems still carry the strip-based `beta <= 4`.
+`docs/audit/strip_independence_check.lean`, `strip_independence_modcheck.lean`). The older existence theorems still carry the strip-based `beta <= 4`.
 
 ## Verification
 `lake build BHH`, then `#print axioms BHH.bhh_existence` (also `randMST`, `Steiner.steiner_existence`, `BetaHat.bhh_bounds_hat`,
-`Dens.bhh_density_general_unconditional`). Independent kernel checks (`docs/proofs/KERNEL_REPLAY.md`):
+`Dens.bhh_density_general_unconditional`). Independent kernel checks (`docs/audit/KERNEL_REPLAY.md`):
 - core-only replay of all `BHH` constants: passed (3982 constants, 150 modules);
 - toolchain `leanchecker` over the exported root (commit 7cfc1c5, all tracks including BetaHat): passed, exit 0.
 
@@ -50,11 +50,11 @@ The bounds in `Beta*`, `BetaStrip`, `BetaHat` are our own derivations and do not
 ## Open items
 - The value of `beta`. The exact strip scheme gives `0.9212`; the proved upper bound is `0.946`; the lower bound `5/8` is limited by the second-neighbour argument.
 - Two-sided rates (only the one-sided bias and lower tail are proved); the sharp borderline moment condition.
-- Upstreaming McDiarmid and Efron-Stein to Mathlib (`docs/proofs/MATHLIB_PR_NOTES.md`).
-- Statement faithfulness was checked by review (`docs/proofs/FAITHFULNESS*.md`), not by a formal spec.
+- Upstreaming McDiarmid and Efron-Stein to Mathlib (`docs/audit/MATHLIB_PR_NOTES.md`).
+- Statement faithfulness was checked by review (`docs/audit/FAITHFULNESS*.md`), not by a formal spec.
 
 ## Credits and license
-- `devinokeefe/travelling-salesman-constant-bounds` (MIT, (c) 2026 Devin O'Keefe): definitions match theirs; `TourGeomAux_strip.lean`
+- [`devinokeefe/travelling-salesman-constant-bounds`](https://github.com/devinokeefe/travelling-salesman-constant-bounds) (MIT, (c) 2026 Devin O'Keefe): definitions match theirs; `TourGeomAux_strip.lean`
   is ported from their `tourLength_unitSquare_le` (MIT notice kept in the header). McNelly and `mahdi-jfri` were surveyed; no code copied.
 - Mathematics: Beardwood-Halton-Hammersley (1959), Steele (1981/1997), Rosenkrantz-Stearns-Lewis (1977), Pritchard (arXiv cs/0702114).
 - John Enright. Apache-2.0 (`LICENSE`, `NOTICE`). Methods: `docs/METHODS.md`.

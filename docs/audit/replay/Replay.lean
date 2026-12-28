@@ -1,7 +1,7 @@
 /-
 Independent kernel replay of all BHH.* declarations.
 Imports ONLY Lean core (`Lean`, `Lean.Replay`); Mathlib is loaded as .olean data at runtime.
-Run from repo root:  lake env lean --run docs/proofs/replay/Replay.lean
+Run from repo root:  lake env lean --run docs/audit/replay/Replay.lean
 -/
 import Lean
 import Lean.Replay

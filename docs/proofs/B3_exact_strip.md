@@ -1,6 +1,6 @@
 # B3: from `(4/3)^(1/4)` toward the exact strip constant 0.9212 (paper proof stage, no Lean)
 
-Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md`) by reusing the proved BetaStrip machinery (sorted augmented walk `walk_le`, edge sums `edgeSum k f`, generic product-weight expectations `expect_pairSum/startSum/endSum/emptySum`, `Ystrip_*`, `Ycen_*`, `kSeq`, `tendsto_kr`, final glue). Scratch code: `docs/proofs/B3_checks/` (numpy only, `/tmp/b3` originals; `lp.py` is my own barrier LP solver since scipy is absent). Independence: nothing uses the ported strip lemma. No `.lean` file touched, no `lake build` run.
+Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md`) by reusing the proved BetaStrip machinery (sorted augmented walk `walk_le`, edge sums `edgeSum k f`, generic product-weight expectations `expect_pairSum/startSum/endSum/emptySum`, `Ystrip_*`, `Ycen_*`, `kSeq`, `tendsto_kr`, final glue). Scratch code: `docs/checks/B3_checks/` (numpy only, `/tmp/b3` originals; `lp.py` is my own barrier LP solver since scipy is absent). Independence: nothing uses the ported strip lemma. No `.lean` file touched, no `lake build` run.
 
 ## 0. Verdict (numbers)
 

@@ -81,7 +81,7 @@ Reused: `variance_le_sum_integral_sq_sub`, `variance_euclidTourLength_le_gen`, `
  Instances: `μ = unitSquareMeasure` with `bhh_existence`; `μ = dens f` with `bhh_density_unconditional` (hbeta from D-main).
 Size: S0 + S0' about 250-300 lines; S1 adds about 250. One swarm-day total, as in the scout.
 
-## 5. Numerical check (`docs/proofs/T1_pointwise_check.py`, exact TSP by brute force, n <= 8)
+## 5. Numerical check (`docs/checks/T1_pointwise_check.py`, exact TSP by brute force, n <= 8)
 - 1500 point sets (uniform, 2-cluster, 4 corners with ties, close pairs): (D1) 0 <= delta_i <= 2 d_i, delta_i <= b, packing sum d_i^2 <= 8 all hold; max sum delta_i^2 observed = 16 (bound 32).
 - (P): 90000 (point set, a in [-30,30], k <= 12) checks plus 300000 adversarial (delta_i in [0,b], sum <= 32, including four delta_i = b where sum = 32 exactly): 0 violations.
 - (K) exact rational arithmetic for k = 2..2000: 0 violations; max (1-1/k)^(2k) = 0.135 <= 1/4. Iterating the recursion (*) with equality from N_1 = 4 sqrt 2: N_k/k <= 5.657 for k <= 400 (so 7 has slack); E a^4 bound 10240.

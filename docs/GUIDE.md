@@ -1,5 +1,7 @@
 # Reading guide
 
+New to the topic? Start with the plain-English explainer with figures: [bhh/README.md](bhh/README.md).
+
 Goal: decide in about an hour whether to trust the results, without reading the ~hundreds of proof files.
 
 ## 1. What to read (statements only)
@@ -27,20 +29,20 @@ Goal: decide in about an hour whether to trust the results, without reading the 
 If the definitions in step 1 are right, the theorems in 2-3 are what is claimed; the proofs are checked by Lean.
 
 ## 2. Where proofs are, if you want them
-Paper proofs are in `docs/proofs/` (M1 concentration, M2 nearest neighbour, M3 geometry, M4 BHH,
+Paper proofs are in [`docs/proofs/`](proofs/) (M1 concentration, M2 nearest neighbour, M3 geometry, M4 BHH,
 D1 dimension d, D2 density). Lean modules follow them: see the module table in `README.md`.
 Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance.lean` -> `ACL.lean` -> `CellSubadd.lean`.
 
-## 3. Audit docs (`docs/proofs/`)
+## 3. Audit and review docs (`docs/audit/`, `docs/reviews/`; numeric checks in `docs/checks/`)
 | File | Content |
 |---|---|
-| `INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
-| `KERNEL_REPLAY.md` | core-only kernel replay of all `BHH` constants; toolchain `leanchecker` run |
-| `HYGIENE.md`, `AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
-| `FAITHFULNESS.md`, `FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |
-| `DRIFT_AUDIT.md`, `DRIFT_AUDIT_2.md` | frozen statements unchanged between skeleton and proof |
-| `REVIEW_D.md`, `REVIEW_F.md`, `REVIEW_F2.md`, `SKELETON_*.md` | reviews of the Dim/Dens skeletons before proving |
-| `MATHLIB_PR_NOTES.md` | which pieces could go upstream (McDiarmid, Efron-Stein) |
+| `proofs/INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
+| `audit/KERNEL_REPLAY.md` | core-only kernel replay of all `BHH` constants; toolchain `leanchecker` run |
+| `audit/HYGIENE.md`, `audit/AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
+| `audit/FAITHFULNESS.md`, `audit/FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |
+| `audit/DRIFT_AUDIT.md`, `audit/DRIFT_AUDIT_2.md` | frozen statements unchanged between skeleton and proof |
+| `reviews/REVIEW_D.md`, `reviews/REVIEW_F.md`, `reviews/REVIEW_F2.md`, `reviews/SKELETON_*.md` | reviews of the Dim/Dens skeletons before proving |
+| `audit/MATHLIB_PR_NOTES.md` | which pieces could go upstream (McDiarmid, Efron-Stein) |
 
 ## 4. Re-checking yourself
 ```
@@ -48,11 +50,11 @@ lake build BHH
 grep -rn "sorry\|axiom\|native_decide" BHH   # expect only comment hits
 ```
 then `#print axioms` on the headline theorems (see README). For an independent kernel check see
-`docs/proofs/KERNEL_REPLAY.md` (core-only replay: `lake env lean --run docs/proofs/replay/Replay.lean`; and
+`docs/audit/KERNEL_REPLAY.md` (core-only replay: `lake env lean --run docs/audit/replay/Replay.lean`; and
 `leanexport` + `leanchecker`).
 
 ## 5. Scope reminders
-- Not proved: the value of `beta` (only `[0.1995, 4]` in 2D), two-sided rates, the sharp borderline moment
+- Not proved: the value of `beta` (only `5/8 ≤ beta ≤ 0.946` in 2D, `BetaHat.bhh_bounds_hat`), two-sided rates, the sharp borderline moment
   condition (`2+delta` suffices, a finite second moment is necessary), Mathlib upstreaming.
 - Several unbounded-support results (`bhh_moment_*`, `bhh_lower_general`, `bhh_density_general_square`) take the 2D
   limit `beta` as a hypothesis; `bhh_density_general_unconditional` and `bhh_existence` discharge it.

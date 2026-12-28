@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-# BetaHat, module 1: hat/ramp machinery (F5 strip-expectation route, `docs/proofs/SKELETON_BH.md`)
+# BetaHat, module 1: hat/ramp machinery (F5 strip-expectation route, `docs/reviews/SKELETON_BH.md`)
 
 Independent route (`B3_exact_strip.md`, `B3_REVIEW.md`).  NOTHING in `BHH/BetaHat` may use the
-ported strip lemma (see `docs/proofs/strip_independence_check.lean` for the forbidden constants).
+ported strip lemma (see `docs/audit/strip_independence_check.lean` for the forbidden constants).
 
 Nodes `0, 1/4, 1/2, 1, 2` in `x = √n Δτ`; per-node quadratic majorant `Q_i(y) = q_i0 + q_i1 y + q_i2 y²`
 of `√(x_i² + y²)` on `y ∈ [0, 7/4]` (the 1/1000 certificate table `qTab`).

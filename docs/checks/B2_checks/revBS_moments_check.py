@@ -1,5 +1,5 @@
 import numpy as np, math
-exec(open('docs/proofs/B2_checks/revBS_walk_check.py').read().split("tot=0")[0])
+exec(open('docs/checks/B2_checks/revBS_walk_check.py').read().split("tot=0")[0])
 rng=np.random.default_rng(7)
 def sums(n,k,q):
     # q in Phi coords; successor pairs within strip

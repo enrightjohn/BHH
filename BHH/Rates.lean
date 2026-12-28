@@ -4,7 +4,7 @@ import BHH.Tail.Tail
 /-!
 # Rates: one-sided bias `E L_n ≥ β √n - C` and the lower tail (`docs/proofs/RATES_scout.md`, B and C)
 
-SKELETON.  Dependency order (see `docs/proofs/SKELETON_R.md`):
+SKELETON.  Dependency order (see `docs/reviews/SKELETON_R.md`):
 1. `p4a_pointwise'`           -- pure real analysis (sorry)
 2. `p4a_abstract'`            -- glue from 1 (proved)
 3. `integral_binomial_le_of_growth'` -- glue from 2 + binomial moments (proved)

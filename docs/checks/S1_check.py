@@ -1,5 +1,5 @@
 """S1 numerical checks for the Steiner functional S(x) = inf_{m,y} MST(x ++ y).  numpy only; ~1-2 min.
-Run:  python3 -I docs/proofs/S1_check.py
+Run:  python3 -I docs/checks/S1_check.py
 S is approximated from ABOVE (Weiszfeld descent on the MST adjacency, m = n-2 Steiner points, many
 restarts).  Exact-lemma checks (A) use random Steiner sets and no optimisation.
 Expected: every "(<=0)" row has max <= ~1e-9 (A: <= 1e-15), ratio row <= 1.

@@ -1,7 +1,7 @@
 # Kernel replay
 
 ## Method
-`lean4checker` is not installed, so `docs/proofs/replay/Replay.lean` re-checks the development using only Lean core (`import Lean`, `import Lean.Replay`; no Mathlib import, no external code).
+`lean4checker` is not installed, so `docs/audit/replay/Replay.lean` re-checks the development using only Lean core (`import Lean`, `import Lean.Replay`; no Mathlib import, no external code).
 
 1. `importModules` loads the .olean files of the roots (`BHH`, `Main`, `Dim.Main`, `Dens.Final`, `RandMST.Main`, `Steiner.Main`, ...). That is 11654 modules, of which 113 are `BHH.*`. This covers all 112 `.lean` files plus the `BHH` root.
 2. The constants of the 113 `BHH.*` modules are split from the rest. The other 11541 modules (Lean, Std, Batteries, Mathlib, ...) are loaded as the trusted base environment.
@@ -12,7 +12,7 @@ The Mathlib and Lean base is trusted, not re-checked. The replay is of the BHH d
 
 ## Reproduce
 ```
-cd BHH && lake env lean --run docs/proofs/replay/Replay.lean
+cd BHH && lake env lean --run docs/audit/replay/Replay.lean
 ```
 The toolchain also ships `leanchecker`, but it only consumes `leanexport` output, so the custom driver is used.
 

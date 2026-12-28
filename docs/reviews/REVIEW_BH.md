@@ -2,7 +2,7 @@
 
 Scope: `BetaHat/{Hats,Majorant,Pointwise,Integrals,Assembly,Limit,Numeric,Main}.lean`, `B3_exact_strip.md`, `B3_REVIEW.md`, `SKELETON_BH.md`, formats of `REVIEW_BS.md`, `REVIEW_B.md`.
 `lake build BHH.BetaHat.Main` passes (log `/tmp/bh_build.log`, only `declaration uses sorry`). Sorry count by file: Hats 4, Majorant 8, Pointwise 7, Integrals 8, Assembly 4, Limit 5, Numeric 2, Main 0 = 38 (matches the skeleton).
-Scratch (independent python, `python3 -I`, numpy + `fractions` only): `docs/proofs/BH_checks/{nodes,kc,num,quad,lim,mc}.py`.
+Scratch (independent python, `python3 -I`, numpy + `fractions` only): `docs/checks/BH_checks/{nodes,kc,num,quad,lim,mc}.py`.
 
 **Verdict: all 38 sorry-statements are TRUE as stated, well-typed, and usable by the proved glue. No statement was changed.** The only edit is a wording fix in a docstring and in `SKELETON_BH.md` (Taylor degree for `exp(7/16)`, see doubts). The glued top-level theorems follow from the sorry statements as written; the statements are mutually consistent (each is true on its own, so nothing makes the final theorem vacuous).
 
