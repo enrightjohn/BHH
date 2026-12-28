@@ -122,19 +122,17 @@ Every simulated value is below its bound; sim `E Σ Δτ^2 = 0.57-0.58`, `E Σ �
 ## 9. Step list in dependency order
 
 Common core:
-1. `strip`, `τ`, augmented family, key type `ℕ ×ₗ ℝ`, `D` event, a.e. distinctness. (200)
-2. Successor-pair set `P` (explicit predicates, no sorting) and Fact C (`|P| = n+k` on `D`) and Fact T. (350)
-3. Lemma D: sort the augmented family by `Tuple.sort`, classify cyclic edges into (a)/(b)/(c), identify type-(a) edges with `P`, bound by `L`. Hardest bookkeeping (index arithmetic, the bijection sorted-adjacent ↔ successor-in-strip). (450-600)
-4. F0/F1: region avoidance and the pair/one-point formula (generic over `F`, `R`). (300-400)
-5. F2/F3: region measures, strip moment integrals, the `(1-t)` reduction `∫∫_{τ<τ'} g(τ'-τ)`. (250)
-6. 1-D integral bounds: `(1-wt)^m <= e^{-mwt}`, `∫ t^r e^{-λt}`, giving `J_1, J_2` and (for J) the `t^2` ones. (L1: 80, Jensen: +150)
+1. `strip`, `τ`, augmented family, key type `ℕ ×ₗ ℝ`, `D` event, a.e. distinctness.
+2. Successor-pair set `P` (explicit predicates, no sorting) and Fact C (`|P| = n+k` on `D`) and Fact T.
+3. Lemma D: sort the augmented family by `Tuple.sort`, classify cyclic edges into (a)/(b)/(c), identify type-(a) edges with `P`, bound by `L`. Hardest bookkeeping (index arithmetic, the bijection sorted-adjacent ↔ successor-in-strip).
+4. F0/F1: region avoidance and the pair/one-point formula (generic over `F`, `R`).
+5. F2/F3: region measures, strip moment integrals, the `(1-t)` reduction `∫∫_{τ<τ'} g(τ'-τ)`.
+6. 1-D integral bounds: `(1-wt)^m <= e^{-mwt}`, `∫ t^r e^{-λt}`, giving `J_1, J_2` and (for J) the `t^2` ones.
 L1 milestone (`β <= 2/sqrt 3`):
-7. Theorem L assembled (Lemma D + Fact T + `E V <= V*`), `k_n = ceil(sqrt n / sqrt 3)`, limit glue and `β <= 2/sqrt 3`. (250)
-   Subtotal 1 -- 7: about 1900 (range 1500-2100).
+7. Theorem L assembled (Lemma D + Fact T + `E V <= V*`), `k_n = ceil(sqrt n / sqrt 3)`, limit glue and `β <= 2/sqrt 3`.
 Jensen increment (`β <= (4/3)^(1/4)`):
-8. Horizontal/vertical square moments (`A`, `H` type by type) and the SR/RE/SE exact terms. (+250)
-9. CS + AM-GM step, Theorem J, limit with `c^2 = 2 sqrt 3`. (+200)
-   Subtotal incl. Jensen: about 2300 (range 1900-2600).
+8. Horizontal/vertical square moments (`A`, `H` type by type) and the SR/RE/SE exact terms.
+9. CS + AM-GM step, Theorem J, limit with `c^2 = 2 sqrt 3`.
 Reduce risk by proving steps 2-3 and F1 first against a toy statement (e.g. `E |P| = n + k`, tests the whole machinery).
 
 ## 10. Risks

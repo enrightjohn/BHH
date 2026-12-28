@@ -4,18 +4,18 @@ Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md
 
 ## 0. Verdict (numbers)
 
-| route | constant | new Lean (beyond proved BetaStrip) | note |
-|---|---|---|---|
-| proved: CS + AM-GM (B2) | 1.07457 | 0 | `c^2 = 2 sqrt 3` |
-| any use of ONLY the proved moments (`ΣΔτ = k`, upper bounds of `E ΣΔτ^p`, `E Σ|Δy|^q`, polynomial majorants with nonneg coefficients, degrees up to (6,3)) | 1.0741 | n/a | LP over all such majorants: no real gain. New integral families are NECESSARY. |
-| F2: x-hats nodes `{0,1}` + quadratic-in-`y` majorant | 0.9826 | ~900-1100 | smallest real step |
-| F3: x-nodes `{0,1/2,3/2}` | 0.9558 | ~1000-1200 | |
-| F4: x-nodes `{0,1/2,1,2}` | 0.9502 | ~1000-1250 | |
-| **F5: x-nodes `{0,1/4,1/2,1,2}`, T quadratic (certificate in section 5)** | **0.9451** (0.94417 unrounded) | **~1100-1400** | **best value per line** |
-| F5 with T cubic (`E|Δy|^3` new) | 0.9348 | +100 | |
-| F5 with T quartic | 0.9309 (fine x-grid floor 0.9249) | +150 | |
-| T-hats `{0,1/4,1}` x G-hats `{0,.5,1,2,4}` (bilinear chord) | 0.9512 | ~1200-1500 | dominated by F5 (needs new T integrals) |
-| exact limit `f(c)`, `min_c f(c)` | **0.921159** at `c^2 = 3.0078` (`0.921160` at `c^2 = 3`) | not numerically provable | see section 6 |
+| route | constant | note |
+|---|---|---|
+| proved: CS + AM-GM (B2) | 1.07457 | `c^2 = 2 sqrt 3` |
+| any use of ONLY the proved moments (`ΣΔτ = k`, upper bounds of `E ΣΔτ^p`, `E Σ|Δy|^q`, polynomial majorants with nonneg coefficients, degrees up to (6,3)) | 1.0741 | LP over all such majorants: no real gain. New integral families are NECESSARY. |
+| F2: x-hats nodes `{0,1}` + quadratic-in-`y` majorant | 0.9826 | smallest real step |
+| F3: x-nodes `{0,1/2,3/2}` | 0.9558 | |
+| F4: x-nodes `{0,1/2,1,2}` | 0.9502 | |
+| **F5: x-nodes `{0,1/4,1/2,1,2}`, T quadratic (certificate in section 5)** | **0.9451** (0.94417 unrounded) | **best value for the effort** |
+| F5 with T cubic (`E|Δy|^3` new) | 0.9348 | |
+| F5 with T quartic | 0.9309 (fine x-grid floor 0.9249) | |
+| T-hats `{0,1/4,1}` x G-hats `{0,.5,1,2,4}` (bilinear chord) | 0.9512 | dominated by F5 (needs new T integrals) |
+| exact limit `f(c)`, `min_c f(c)` | **0.921159** at `c^2 = 3.0078` (`0.921160` at `c^2 = 3`) | see section 6 |
 
 Where the slack comes from (limit constants, `c^2 = 3`-ish optimum each): exact 0.9212; Jensen over `G` only (T exact) 1.0297; Jensen over `T` only (G exact) 0.9831; Jensen over both 1.0746. So 70% of the `0.153` gap is the heavy-tailed exponential gap `G` (Var G = 1, not small), 40% the triangular `T`, interaction positive. Any cure must resolve the law of `G`.
 
@@ -95,12 +95,12 @@ Numerics of the finite-n shape (`finF.py`, k = ⌈√n/√3⌉, certificate of s
 Reused unchanged: `walk_le` (Lemma D), `succSum_eq_edgeSum` and bridges, `edgeSum_add`, `measurable_edgeSum`, `integrable_edgeSum`, `edgeSum_nonneg`, `integral_edgeSum_split`, `expect_pairSum/startSum/endSum/emptySum` (generic in `a b`), `integral_pair_factor`, `Ystrip_one/abs/sq`, `Ycen_one/abs/sq`, `prob_avoid`, `kSeq`, `tendsto_kr`, `tendsto_k_exp`, `tendsto_ratio1/2`, the limit glue pattern of `beta_le_four_thirds_pow_quarter`. NOT used: `succSum_one` (`|P| = n+k`), CS, AM-GM, `Astar/Hstar`.
 
 New pieces (the uncertain ones flagged):
-1. `hat` functions, continuity, nonneg, partition of unity on `[0, x_N]`, node-generic `dist_le_hat` (convex chord + Lipschitz tail, deterministic): 120-180.
-2. Per-node polynomial majorants `sqrt(x_i^2+y^2) <= Q_i(y)` (5 nodes, `nlinarith`, FLAG: could need hand-crafted sum-of-squares hints): 80-120.
-3. Pointwise edge lemma `edge_le_f` for the four edge types (`t >= 0`, `|u| <= w`, `y <= c_n <= c_0`; reuses `euclidDist_augPtP_same_strip`-type facts; new lemma `|Δy| <= w` inside a strip): 100-150.
-4. 1-D integrals: piece lemma `∫_a^b (x-a)/(b-a) e^{-λx}` and its mirror, `Ĵ_i` closed forms by node (5), tail integral, the bounds `∫_0^1 (1-t) a_i (1-t/k)^{n-2} <= (1/√n) Ĵ_i(λ_n)` via `1-u <= e^{-u}` and `∫_0^1 <= ∫_0^∞` (pattern of `J1_le`, `J2_le`): 250-350.
-5. Assembly `expectedTourLength_le_H` (copy the pattern of `expectedTourLength_le_L1`: `integral_mono_ae`, split, sums over `Fin 5`): 150-220.
-6. Limit: `tendsto_cn`, `tendsto_lambda`, `tendsto_bH` (finite sum of explicit terms) and the final numerical lemma `K < 0.946` with `exp(-c_0 x)` numerals (`Real.exp_bound`/`Real.exp_one_lt_d9`-type bounds at 4-5 points, `c_0 = 7/4` makes everything rational; with `√3` add `1.732 <= √3 <= 1.7321`): 250-400. Choose `c_0 = 7/4` (value 0.94448) to avoid irrational numerals.
+1. `hat` functions, continuity, nonneg, partition of unity on `[0, x_N]`, node-generic `dist_le_hat` (convex chord + Lipschitz tail, deterministic).
+2. Per-node polynomial majorants `sqrt(x_i^2+y^2) <= Q_i(y)` (5 nodes, `nlinarith`, FLAG: could need hand-crafted sum-of-squares hints).
+3. Pointwise edge lemma `edge_le_f` for the four edge types (`t >= 0`, `|u| <= w`, `y <= c_n <= c_0`; reuses `euclidDist_augPtP_same_strip`-type facts; new lemma `|Δy| <= w` inside a strip).
+4. 1-D integrals: piece lemma `∫_a^b (x-a)/(b-a) e^{-λx}` and its mirror, `Ĵ_i` closed forms by node (5), tail integral, the bounds `∫_0^1 (1-t) a_i (1-t/k)^{n-2} <= (1/√n) Ĵ_i(λ_n)` via `1-u <= e^{-u}` and `∫_0^1 <= ∫_0^∞` (pattern of `J1_le`, `J2_le`).
+5. Assembly `expectedTourLength_le_H` (copy the pattern of `expectedTourLength_le_L1`: `integral_mono_ae`, split, sums over `Fin 5`).
+6. Limit: `tendsto_cn`, `tendsto_lambda`, `tendsto_bH` (finite sum of explicit terms) and the final numerical lemma `K < 0.946` with `exp(-c_0 x)` numerals (`Real.exp_bound`/`Real.exp_one_lt_d9`-type bounds at 4-5 points, `c_0 = 7/4` makes everything rational; with `√3` add `1.732 <= √3 <= 1.7321`). Choose `c_0 = 7/4` (value 0.94448) to avoid irrational numerals.
 
 Variants. F2/F3/F4 differ only by nodes (numerals), the node-generic lemma makes them equal cost. T cubic: new `Ystrip k |u|^3`, `Ycen k |u|^3` (`Ystrip_abs`-style) and `Q_i` cubic. T quartic: +`|u|^4`.
 

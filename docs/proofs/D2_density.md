@@ -100,6 +100,6 @@ D-Var + Chebyshev along n = k^2 (summable 32/(eps k)^2) + Borel-Cantelli + pathw
 ## 5. Verdict
 - Upper half is light: the false reverse inequality is not needed at all (D-TV makes limsup monotone in TV distance, and step densities reuse P3/G4). Variance is easier than uniform (packing), contrary to the worry.
 - First group: D-Var, AlmostSureGen, D-TV, StratifyW, D-step^+, D-grid, D-up. Result: a.s. limsup L_n/sqrt n <= beta int sqrt f, new in Lean. Risk moderate (TV coupling construction, StratifyW refactor, D-grid).
-- Second group (plausible, not certain): D-PS, D-SA, D-step^-, final assembly.  D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou, non-sharp.
+- Second group (plausible, not certain): D-PS, D-SA, D-step^-, final assembly. D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou, non-sharp.
 - Poissonisation is avoided throughout.
 - Cleanest intermediate theorems, each new: D-Var (law-free Var L_n <= 32), D-TV (sqrt-TV Lipschitz), D-PS, D-SA, D-step, D-up.

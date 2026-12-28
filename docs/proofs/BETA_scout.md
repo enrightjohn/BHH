@@ -72,4 +72,4 @@ Uniform square, `n` points, averaged over reps (boundary bias makes all finite-`
 | beyond | matching literature (lower `~0.7`, upper `~0.8`) | | yes: Held-Karp/lattice packing lower bounds, refined space-filling/matching-based upper bounds |
 
 Suggested first group: ranks 1-4 (together `[5/8, 2]` for TSP, `[1/2, 1]` for MST). Rank 5 is a separate, riskier item (gains `2 -> 1.155`). Steiner lower bound beyond `1/4` needs new mathematics (Steiner ratio).
-Best provable improvement at moderate difficulty: **range `[1/2, 2]` from ranks 1-2, `[5/8, 2]` with rank 4**, versus the current `[0.1995, 4]`.
+Best provable improvement at moderate difficulty: **range `[1/2, 2]` from ranks 1-2, `[5/8, 2]` with rank 4**, versus the `[0.1995, 4]` known when this was written.
