@@ -64,22 +64,21 @@ Remark: the same bound holds for the n=1 and n=0 trivial cases (Z = 0).
 
 Reused: `variance_le_sum_integral_sq_sub`, `variance_euclidTourLength_le_gen`, `memLp_euclidTourLength_gen`, `ae_mem_unitSquare_pi_gen`, `euclidTourLength_succAbove_le`, `_le_succAbove_add`, `sum_nnDist_sq_le`, `nnDist_nonneg`; Mathlib `eLpNorm_add_le`, `eLpNorm_le_eLpNorm_of_exponent_le`, `mul_meas_ge_le_integral_of_nonneg`, `one_add_mul_le_pow`, `geom_sum₂_mul`, `measure_limsup_atTop_eq_zero`.
 
-1. `Tail/Pointwise.lean` (pure reals, ~120 lines).
+1. `Tail/Pointwise.lean` (pure reals).
  - `abs_pow_sub_pow_le (x y : ℝ) (k : ℕ) : |x^(k+1) - y^(k+1)| ≤ (k+1) * |x-y| * (max |x| |y|)^k`
  - `sum_sq_pow_sub_le {ι} [Fintype ι] (a b : ℝ) (hb : 0 ≤ b) (δ : ι → ℝ) (h0 : ∀ i, 0 ≤ δ i) (hb' : ∀ i, δ i ≤ b) (hV : ∑ i, δ i ^ 2 ≤ 32) (k : ℕ) (hk : 1 ≤ k) : ∑ i, (a^k - (a - δ i)^k)^2 ≤ 32 * k^2 * (|a| + b)^(2*k-2)`
  - `key_numeric (k : ℕ) (hk : 2 ≤ k) : 32 * (k:ℝ)^2 * ((k:ℝ) - 1/2)^(2*k-2) ≤ 49 * ((k:ℝ)^(2*k) - ((k:ℝ)-1)^(2*k))` (via the Bernoulli step above; cast-heavy but elementary)
  - `ladder_le (N : ℕ → ℝ) (h0 : ∀ k, 0 ≤ N k) (h1 : N 1 ≤ 4 * √2) (hstep : ∀ k, 2 ≤ k → N k ^ (2*k) ≤ N (k-1) ^ (2*k) + 32 * k^2 * (N (k-1) + 2*√2) ^ (2*k-2)) : ∀ k, 1 ≤ k → N k ≤ 7 * k` (strong form: induction using `pow_le_pow_left`, `le_of_pow_le_pow_left`)
-2. `Tail/Moments.lean` (~200 lines). With `cen μ n x := euclidTourLength x - ∫ y, euclidTourLength y ∂(Measure.pi fun _ : Fin n => μ)`:
+2. `Tail/Moments.lean`. With `cen μ n x := euclidTourLength x - ∫ y, euclidTourLength y ∂(Measure.pi fun _ : Fin n => μ)`:
  - `lyapunov_integral`, `minkowski_shift`: for bounded measurable f on a probability space, `(∫ |f|^p)^(1/p) ≤ (∫ |f|^q)^(1/q)` (1 ≤ p ≤ q) and `(∫ (|f|+b)^p)^(1/p) ≤ (∫ |f|^p)^(1/p) + b` (via `MemLp.eLpNorm_eq_integral_rpow_norm`; this conversion is the only Lp bookkeeping).
  - `moment_step (μ) (hμ : μ unitSquareᶜ = 0) (hn : 2 ≤ n) (hk : 1 ≤ k) : ∫ cen^(2k) ≤ (∫ cen^k)^2 + 32 k^2 ∫ (|cen| + 2√2)^(2k-2)` (the ES application; copy the `g_i`, `hgm`, `hgL`, `hg`, `hae` boilerplate of `variance_euclidTourLength_le_gen`; pointwise step via `sum_sq_pow_sub_le` with `δ i = euclidTourLength x - euclidTourLength (x ∘ i.succAbove)`, valid on the a.e. set `ae_mem_unitSquare_pi_gen`).
  - `fourth_moment_le : ∫ (cen μ n x)^4 ∂(pi μ) ≤ 10240`.
  - `lpNorm_cen_le (k ≥ 1) : (∫ |cen|^(2k))^(1/(2k)) ≤ 7k`.
-3. `Tail/Tail.lean` (~100 lines): `tail_le (t : ℝ) (ht : 0 ≤ t) : (Measure.pi μ).real {x | t ≤ |cen μ n x|} ≤ 4 * 2^(-t/7)`; choice `k = ⌊t/14⌋₊`, the t < 14 case trivial.
-4. `Tail/CompleteConv.lean` (~120 lines): 
+3. `Tail/Tail.lean`: `tail_le (t : ℝ) (ht : 0 ≤ t) : (Measure.pi μ).real {x | t ≤ |cen μ n x|} ≤ 4 * 2^(-t/7)`; choice `k = ⌊t/14⌋₊`, the t < 14 case trivial.
+4. `Tail/CompleteConv.lean`: 
  `theorem summable_prob_dev (μ) (hμ) (β) (hβ : Tendsto (fun n => (∫ x, euclidTourLength x ∂Measure.pi (fun _ : Fin n => μ)) / √n) atTop (𝓝 β)) (ε : ℝ) (hε : 0 < ε) : Summable fun n => (Measure.pi fun _ : Fin n => μ).real {x | ε < |euclidTourLength x / √n - β|}`
  `theorem ae_tendsto_array (…) {Ω} (P) [IsProbabilityMeasure P] (X : ∀ n, Ω → (Fin n → Pt)) (hX : ∀ n, Measurable (X n)) (hlaw : ∀ n, P.map (X n) = Measure.pi fun _ => μ) : ∀ᵐ ω ∂P, Tendsto (fun n => euclidTourLength (X n ω) / √n) atTop (𝓝 β)`
  Instances: `μ = unitSquareMeasure` with `bhh_existence`; `μ = dens f` with `bhh_density_unconditional` (hbeta from D-main).
-Size: S0 + S0' about 250-300 lines; S1 adds about 250. One work session in total, as in the scout.
 
 ## 5. Numerical check (exact TSP by brute force, n <= 8)
 - 1500 point sets (uniform, 2-cluster, 4 corners with ties, close pairs): (D1) 0 <= delta_i <= 2 d_i, delta_i <= b, packing sum d_i^2 <= 8 all hold; max sum delta_i^2 observed = 16 (bound 32).
@@ -100,4 +99,4 @@ Size: S0 + S0' about 250-300 lines; S1 adds about 250. One work session in total
 - Dimension d (not proved here): delta_i <= 2d_i, sum delta_i^2 <= 4 (sum d_i^d)^(2/d) n^(1-2/d) <= C n^(1-2/d) =: v_n (Holder + packing); same ladder with 32 -> v_n gives E a^4 <~ v_n^2 (b is lower order for v_n >= 1), P(|L_n/n^((d-1)/d) - beta| > eps) <~ n^(-2): summable. Needs the Dim packing lemma (`sum d_i^d <= C`), check before relying on it.
 
 ## 7. Verdict
-Paper proofs complete with explicit constants: S0 (C_4 = 10240, any law on S), complete convergence (needs only hbeta), S1 (||Z-m||_{2k} <= 7k, P(|Z-m| >= t) <= 4*2^(-t/7)). All reduce to the proved `variance_le_sum_integral_sq_sub`, the proved deterministic inputs D1-D3, and elementary real inequalities. No Mathlib gap. Feasible in one work session (about 500 Lean lines); main risk is `eLpNorm`/`rpow` bookkeeping, not mathematics. Not a path to Gaussian concentration.
+Paper proofs complete with explicit constants: S0 (C_4 = 10240, any law on S), complete convergence (needs only hbeta), S1 (||Z-m||_{2k} <= 7k, P(|Z-m| >= t) <= 4*2^(-t/7)). All reduce to the proved `variance_le_sum_integral_sq_sub`, the proved deterministic inputs D1-D3, and elementary real inequalities. No Mathlib gap. Feasible; main risk is `eLpNorm`/`rpow` bookkeeping, not mathematics. Not a path to Gaussian concentration.

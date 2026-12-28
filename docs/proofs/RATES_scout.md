@@ -18,14 +18,14 @@ An UPPER bound `a_n <= beta sqrt n + err` does not follow, and cannot: any non-i
 (and the monotone/growth inputs, which are also compatible with slowly decreasing `g`). So rates for `limsup g - beta`
 need a new ingredient: a reverse (superadditive) inequality, i.e. a boundary functional
 `L_B` with `L_B(square) >= sum_cells L_B(cell)` and `L_B <= L <= L_B + O(boundary)` (Rhee, Steele, Alexander, Yukich).
-Not in the repo; I estimate 1500-3000 Lean lines (new tour-with-contracted-boundary definition, measurability,
+Not in the repo; it would need a new tour-with-contracted-boundary definition, measurability,
 Efron-Stein-compatible, coupling). Do not start.
 
 ## 2. Candidate statements
 
 **(A) bias, one-sided, exponent 1/4, existing lemmas only.** `a_n >= beta sqrt n - C n^{1/4}` for `n >= 2`.
 Proof: `acl_key` + `hlim` (take `n -> infty`): `beta <= g(k) + 2 C2/k + 2 C3 k^{-1/4}`; multiply by `sqrt k`:
-`a_k >= beta sqrt k - 2 C2/sqrt k - 2 C3 k^{1/4}`. For `k < 2` trivial adjust of `C`. Cost: ~40 Lean lines, no new math.
+`a_k >= beta sqrt k - 2 C2/sqrt k - 2 C3 k^{1/4}`. For `k < 2` trivial adjust of `C`. No new math.
 
 **(B) bias, one-sided, exponent 0 (sharp for this method).** `a_n >= beta sqrt n - C` for all `n`.
 The `kappa^{1/4}` in the cell inequality is an artefact of the Chebyshev truncation in M4 2.5 (threshold `q = kappa^{3/4}`).
@@ -42,11 +42,11 @@ Plausible truth: `a_n - beta sqrt n` is `O(1)`-ish and positive (boundary effect
 
 **(C) lower-tail form (the useful packaged statement).** For all `n >= 2`, `t >= 0`:
 `P(L_n <= beta sqrt n - C - t) <= 11 e^{-t/11}`. Proof: (B) plus `tail_exp` (`a_n = E L_n` by definition). Immediate.
-In `L^2`: `E[(beta sqrt n - C - L_n)_+^2] <= V` (from `Var <= V` and (B)). Cost ~50 lines.
+In `L^2`: `E[(beta sqrt n - C - L_n)_+^2] <= V` (from `Var <= V` and (B)).
 
 **(D) a.s. lower rate.** For iid uniform `X_i`: a.s. eventually `L_n >= beta sqrt n - C - 22 log n`, i.e.
 `liminf (L_n - beta sqrt n)/log n >= -22`. Proof: (C) with `t = 22 log n` gives `P <= 11 n^{-2}`; Borel-Cantelli
-(infra exists in `Tail/CompleteConv`, `AlmostSure.map_firstN_eq`). Cost ~100 lines.
+(infra exists in `Tail/CompleteConv`, `AlmostSure.map_firstN_eq`).
 
 **(E) fluctuation scale (already proved, restate).** `Var L_n <= V`; so `L_n/sqrt n - a_n/sqrt n = O_{L^2}(n^{-1/2})`,
 and (with `tail_exp`) `|L_n - a_n| <= 22 log n` a.s. eventually. This is a pure repackaging; the two-sided statement
@@ -60,13 +60,13 @@ before citing. These rely on the superadditive boundary functional, i.e. exactly
 
 ## 3. Which is provable with existing lemmas
 
-| Statement | New math | Lean estimate | Value |
-|---|---|---|---|
-| A (`n^{1/4}`) | none | ~40 lines | weak, superseded by B |
-| B (`O(1)`) | pointwise lemma + variance (already `hw3`) | ~250 lines (new `p4a_pointwise`, new `integral_binomial_le'`, new cell ineq, `acl_alg` variant with constant `D`, bias corollary) | **good, sharp for method** |
-| C (lower tail) | none beyond B | +50 | clean headline |
-| D (a.s. `log n`) | Borel-Cantelli | +100 | optional |
-| two-sided bias | boundary functional | 1500-3000 | out of scope |
+| Statement | New math | Value |
+|---|---|---|
+| A (`n^{1/4}`) | none | weak, superseded by B |
+| B (`O(1)`) | pointwise lemma + variance (already `hw3`) | **good, sharp for method** |
+| C (lower tail) | none beyond B | clean headline |
+| D (a.s. `log n`) | Borel-Cantelli | optional |
+| two-sided bias | boundary functional | out of scope |
 
 ## 4. Recommendation
 

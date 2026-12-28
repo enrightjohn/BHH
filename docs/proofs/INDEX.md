@@ -1,13 +1,13 @@
 # BHH proof index (2026-12-27)
 
-Status 2026-12-27 (incl. independent beta bounds 5/8 <= beta <= 0.946): all tracks proved in Lean, 0 sorry (uniform BHH, dimension d, densities on the square, random MST, Steiner, one-sided rates and lower tail, measures with a singular part, unbounded support under a `2+delta` moment, necessity of a finite second moment); std axioms only; core-only kernel replay passed ([KERNEL_REPLAY.md](../audit/KERNEL_REPLAY.md)); toolchain `leanchecker` passed on commit 2f5fffd (all tracks). Lean sizes below are the original estimates.
+Status 2026-12-27 (incl. independent beta bounds 5/8 <= beta <= 0.946): all tracks proved in Lean, 0 sorry (uniform BHH, dimension d, densities on the square, random MST, Steiner, one-sided rates and lower tail, measures with a singular part, unbounded support under a `2+delta` moment, necessity of a finite second moment); std axioms only; core-only kernel replay passed ([KERNEL_REPLAY.md](../audit/KERNEL_REPLAY.md)); toolchain `leanchecker` passed on commit 2f5fffd (all tracks).
 
-| M | Statement (see file for exact text) | Lean size | Depends on |
-|---|---|---|---|
-| M1 [M1_concentration.md](M1_concentration.md) | McDiarmid (T2/T3, sub-Gaussian MGF + tails), Efron-Stein bounded (T4), comparison form (T5, the BHH-facing one), one-sided (T6), `Var <= sum c^2/4` (T7), Bernoulli sanity (T8) | ~950 (McDiarmid ~300, ES ~400, rest ~250) | Mathlib only |
-| M2 [M2_nearest_neighbor.md](M2_nearest_neighbor.md) | RSL: NN tour <= (1/2)(ceil(log2 n)+1) * tour, any tour, any pseudometric (T1); NN order exists (T0); layered-ring lower-bound family (T2a unbounded ratio; T2b log growth optional) | T1+T0 500-800; T2a 400-600; T2b +200 | none (no measure theory) |
-| M3 [M3_geometry.md](M3_geometry.md) | Unit-square tour geometry: scaling, removal, insertion, merge, strip bound, cell subadditivity, quasi-Lipschitz, packing `sum r_i^2 <= 8`, `sum Delta_i^2 <= 32` (G0-G8) | Route B 800-1000 (+400-600 for sharp strip) | prior-art defs |
-| M4 [M4_BHH_existence.md](M4_BHH_existence.md) | BHH: `L_n/sqrt n -> beta` a.s. and in L^2, for iid uniform points on the unit square | 3000-5000 | M1 (T5), M3 (G1-G5, G7) |
+| M | Statement (see file for exact text) | Depends on |
+|---|---|---|
+| M1 [M1_concentration.md](M1_concentration.md) | McDiarmid (T2/T3, sub-Gaussian MGF + tails), Efron-Stein bounded (T4), comparison form (T5, the BHH-facing one), one-sided (T6), `Var <= sum c^2/4` (T7), Bernoulli sanity (T8) | Mathlib only |
+| M2 [M2_nearest_neighbor.md](M2_nearest_neighbor.md) | RSL: NN tour <= (1/2)(ceil(log2 n)+1) * tour, any tour, any pseudometric (T1); NN order exists (T0); layered-ring lower-bound family (T2a unbounded ratio; T2b log growth optional) | none (no measure theory) |
+| M3 [M3_geometry.md](M3_geometry.md) | Unit-square tour geometry: scaling, removal, insertion, merge, strip bound, cell subadditivity, quasi-Lipschitz, packing `sum r_i^2 <= 8`, `sum Delta_i^2 <= 32` (G0-G8) | prior-art defs |
+| M4 [M4_BHH_existence.md](M4_BHH_existence.md) | BHH: `L_n/sqrt n -> beta` a.s. and in L^2, for iid uniform points on the unit square | M1 (T5), M3 (G1-G5, G7) |
 
 ## Corrections provers MUST follow
 Global
@@ -29,7 +29,7 @@ M2
 - T2b: write `(1/(2+δ) − o(1)) log2 n`, NOT `1/2`; the `1/4` (k = ⌊m/4⌋) claim is fine. Sharp 1/2 needs Pritchard App. B (not covered).
 - Fix typing of `IsNN`: use `∀ i j (h : i.1+1 < n), i < j → d (c i) (c ⟨i+1,h⟩) ≤ d (c i) (c j)` or ℕ-indexed `c` with `Set.BijOn`.
 - State L3 without the superfluous hypotheses (`w ≥ 0`, `2|Small| ≤ m`).
-- `cycLen_sublist_le`: expect 150-250 lines (head deletion, rotation invariance, internal deletion), or port O'Keefe's lemma.
+- `cycLen_sublist_le`: head deletion, rotation invariance, internal deletion, or port O'Keefe's lemma.
 - Layer facts (`L_i ⊆ L_{i+1}`, `|L_{i+1}| ≤ 1+(|L_i|−1)(m+1)`, ring distance = gap since gap ≥ 2 forces gap ≤ N/2) must be written out before Lean. Pritchard's printed `L_{i+1} ⊆ L_i` is a typo.
 - Prove T1 per tour; OPT version is a corollary.
 

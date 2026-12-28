@@ -20,22 +20,22 @@ Note: `TourGeomAux_strip.lean` (the `4√n+4` strip bound) is a PORT of an exter
 
 ## 2. Candidate improvements (each derivation spelled out)
 
-### L1. `β >= 1/2` (glue, ~50-80 Lean lines)
+### L1. `β >= 1/2` (glue)
 `L >= N` (G5, factor 1). So `a_n/√n >= E N_n/√n -> 1/2` (`tendsto_expectation_nnSum`), and `a_n/√n -> β`; `le_of_tendsto_of_tendsto` gives `β >= 1/2`. Needs: bridge `nnSum x = Σ nnDist` on `Fin (m+1)` (`nnSum_eq_sum_nnDist`), `integral_mono` as in `expectedTourLength_ge`. No new mathematics. (Carries to every BHH constant `βT`: `βT >= 1/2` via the canonical sequence as in `mstConstant_tsp_bounds`, or just state it for the `bhh_existence` β.)
 
-### L2. `β >= 5/8 = 0.625` (medium, ~600-900 lines)
+### L2. `β >= 5/8 = 0.625` (medium)
 Lemma A (deterministic, `n >= 3`): `L >= (1/2) Σ_i (d_i + d_i^{(2)})`. Proof: `L = (1/2) Σ_i (e_in(i) + e_out(i))`. For `n >= 3` the two tour neighbours of `i` are two distinct indices, so their distances `a <= b` satisfy `a >= d_i`, `b >= d_i^{(2)}` (second smallest of the multiset of distances to the other points). Ties and duplicate points are fine. Needs the `cycleLength` index bookkeeping (`finRotate`, `σ`), ~150-200 lines; `nn2To` (second neighbour, `Delete`-style `⨆ i, nnDistTo z (y ∘ i.succAbove)`) already exists in `ClarkEvans/Defs.lean`, with `nnDistTo_le_nn2To`.
 Lemma B (Clark-Evans for the second neighbour): `E d^{(2)}_n √n -> 3/4`. Same proof as `Expect.lean`: `P(d^{(2)} > r | z) = (1-A)^k + kA(1-A)^{k-1}`, rescale `r = s/√n`, `A -> π s²/n` in the interior, so the limit is `∫_0^∞ e^{-π s²}(1 + π s²) ds = 1/2 + π · (1/(4π)) = 3/4` (`∫ s² e^{-π s²} = 1/(4π)`). Domination: quarter-disc `A >= π r²/4` (existing `jointB_tail` machinery) gives `(1+kA)(1-A)^{k-1} <= C e^{-(k-1)A/2}`. Cost ~350-500 lines (copy-modify `Expect.lean`, `ExpectTail.lean`).
 Result: `β >= (1/2)(1/2 + 3/4) = 5/8`. (Recalled, unchecked: 0.625 is the classical first lower bound in the literature.)
 This is also the optimum of "per-vertex local" arguments; going beyond needs global structure (new mathematics).
 
-### L3. `β_M >= 1/2` (improves the 1/4; ~150-250 lines)
+### L3. `β_M >= 1/2` (improves the 1/4)
 `N <= 2 MST` wastes a factor 2. Rooted version: `MST >= Σ_{v ≠ r} d_v >= N - √2`. Proof without acyclicity: let `T` be a connected spanning edge set, root `r`, BFS distance `ρ`. Each `v ≠ r` has a neighbour `p(v)` with `ρ(p(v)) = ρ(v) - 1`; the edge `{v, p(v)}` is incident to `v`, hence `>= d_v`. The map `v -> {v,p(v)}` is injective (if `{v,p(v)} = {u,p(u)}` with `u ≠ v` then `u = p(v)`, `v = p(u)`, contradicting strict `ρ` decrease). So `Σ_{v≠r} d_v <= weight(T)`. Then `β_M >= 1/2`, and also `β_T >= β_M >= 1/2` (consistent with L1). Template: `RandMST/Half.lean`.
 Steiner: the same factor-1 trick fails (a terminal's incident edge may end at a Steiner point). Disc argument: discs `B(v, d_v/2)` are pairwise interior-disjoint, the tree must leave each (contains `>= d_v/2` of length inside), so `S >= N/2` and `β_S >= 1/4`: equal to the current `β_T/2 >= 1/4` after L1. Better Steiner needs the Gilbert-Pollak/Du-Hwang type ratio (recalled `√3/2`, unchecked, hard; new mathematics).
 
-### U0. `β <= 2` and `β_M <= 1` (insertion + Clark-Evans, ~150-250 lines)
+### U0. `β <= 2` and `β_M <= 1` (insertion + Clark-Evans)
 Insertion: `L(x_1..x_{k+1}) <= L(x_1..x_k) + 2 d(x_{k+1}; x_1..x_k)` (G2, `euclidTourLength_le_succAbove_add`). Taking expectations, `a_{k+1} - a_k <= 2 e_k`, `e_k = E d(z; y_1..y_k)`. By exchangeability `e_k = E N_{k+1}/(k+1)`, so `e_k √k -> 1/2` by `tendsto_expectation_nnSum`. Given `ε`, for `k >= K`: `a_{k+1} - a_k <= (1+2ε)/√k`; sum: `a_n <= a_K + (1+2ε) Σ_{k<n} k^{-1/2} <= a_K + 2(1+2ε)√n`. So `limsup a_n/√n <= 2`, `β <= 2`. Same for MST with `mstE_le_add_nnDist` (insertion costs `d`, not `2d`): `β_M <= 1`; with `L <= 2 MST` (`euclidTourLength_le_two_mul_mstE`) this re-derives `β <= 2` independently. Steiner: if `expectedSteiner_succ_le` is proved through `S(k+1) <= S(k) + d` (insertion by one segment, check) then `β_S <= 1`.
-Lemmas: (i) `e_k` identity (exists: `integral_nnDist_eq`, `expectedTourLength_succ_le` proof already does half of this); (ii) real analysis: `b_k √k -> c`, `a_{k+1}-a_k <= b_k` implies `limsup a_n/√n <= 2c` (~60 lines).
+Lemmas: (i) `e_k` identity (exists: `integral_nnDist_eq`, `expectedTourLength_succ_le` proof already does half of this); (ii) real analysis: `b_k √k -> c`, `a_{k+1}-a_k <= b_k` implies `limsup a_n/√n <= 2c`.
 Loss analysis: factor 2 from insertion `|xu|+|xw|-|uw| <= 2|xu|` (true average is much smaller); factor 2 again from `Σ k^{-1/2} ~ 2√n`.
 
 ### U1. Strip methods in expectation (substantial)
@@ -60,16 +60,16 @@ Uniform square, `n` points, averaged over reps (boundary bias makes all finite-`
 
 ## 4. Ranked recommendation
 
-| Rank | Item | Result | Lean lines | New math? |
-|---|---|---|---|---|
-| 1 | L1 `L >= N` glue | `β >= 1/2` | 50-80 | no |
-| 2 | U0 insertion + Clark-Evans | `β <= 2`, `β_M <= 1` (and `β_S <= 1` if the Steiner insertion is segment-based) | 150-250 | no |
-| 3 | L3 rooted MST charging | `β_M >= 1/2` | 150-250 | no |
-| 4 | L2 `d1+d2` | `β >= 5/8` | 600-900 | no (classical) |
-| 5 | U1 strip expectation (L1 form) | `β <= 2/√3 = 1.1547` | 900-1500 | no, but heavy measure theory |
-| 6 | U1 Jensen | `β <= 1.0746` | +400-600 | no |
-| 7 | exact strip | `β <= 0.9213` | 2000+ | borderline |
-| beyond | matching literature (lower `~0.7`, upper `~0.8`) | | | yes: Held-Karp/lattice packing lower bounds, refined space-filling/matching-based upper bounds |
+| Rank | Item | Result | New math? |
+|---|---|---|---|
+| 1 | L1 `L >= N` glue | `β >= 1/2` | no |
+| 2 | U0 insertion + Clark-Evans | `β <= 2`, `β_M <= 1` (and `β_S <= 1` if the Steiner insertion is segment-based) | no |
+| 3 | L3 rooted MST charging | `β_M >= 1/2` | no |
+| 4 | L2 `d1+d2` | `β >= 5/8` | no (classical) |
+| 5 | U1 strip expectation (L1 form) | `β <= 2/√3 = 1.1547` | no, but heavy measure theory |
+| 6 | U1 Jensen | `β <= 1.0746` | no |
+| 7 | exact strip | `β <= 0.9213` | borderline |
+| beyond | matching literature (lower `~0.7`, upper `~0.8`) | | yes: Held-Karp/lattice packing lower bounds, refined space-filling/matching-based upper bounds |
 
-Worth doing now: ranks 1-4 in one batch (together `[5/8, 2]` for TSP, `[1/2, 1]` for MST, ~1000-1500 lines; ranks 1-3 are small and can be done as one unit). Rank 5 is a separate, riskier batch (gains `2 -> 1.155`). Steiner lower bound beyond `1/4` needs new mathematics (Steiner ratio).
-Best provable improvement with moderate effort: **range `[1/2, 2]` from ranks 1-2 (about 250 lines), `[5/8, 2]` with rank 4**, versus the current `[0.1995, 4]`.
+Suggested first group: ranks 1-4 (together `[5/8, 2]` for TSP, `[1/2, 1]` for MST). Rank 5 is a separate, riskier item (gains `2 -> 1.155`). Steiner lower bound beyond `1/4` needs new mathematics (Steiner ratio).
+Best provable improvement at moderate difficulty: **range `[1/2, 2]` from ranks 1-2, `[5/8, 2]` with rank 4**, versus the current `[0.1995, 4]`.

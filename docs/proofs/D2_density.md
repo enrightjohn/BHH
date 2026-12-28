@@ -22,7 +22,7 @@ Intermediate theorems (each new, each standalone):
   sum_k L_on(y|_{c=k}) <= L_on(y) + 9 s^2 M/(2 gamma) + sqrt2 * s * M.
   (A boundary effect independent of the number of points.)
 - **D-grid.** IsDens f: int_S |f - stepDens m f| -> 0.
-- **D-up (day-1 corollary).** limsup lawTour(dens f) n/sqrt n <= beta int sqrt f, and a.s. limsup L_n/sqrt n <= beta int sqrt f.
+- **D-up.** limsup lawTour(dens f) n/sqrt n <= beta int sqrt f, and a.s. limsup L_n/sqrt n <= beta int sqrt f.
 
 ## 2. Proofs
 
@@ -84,7 +84,6 @@ D-Var + Chebyshev along n = k^2 (summable 32/(eps k)^2) + Borel-Cantelli + pathw
 | `StepLower` | `liminf_step_ge`, rings via `Z` marginal | `Stratify`, binomial second moment | 450 |
 | `Density` | `bhh_density` (§1 D), `sqrt_int_*` | all | 250 |
 
-Total about 4000 lines (day-1 block 2200, day-2 block 1800).
 
 ## 4. Pitfalls
 - Keep `Pt` with `euclidDist`; the packing proof is the only place the sup metric helps, convert explicitly.
@@ -100,7 +99,7 @@ Total about 4000 lines (day-1 block 2200, day-2 block 1800).
 
 ## 5. Verdict
 - Upper half is light: the false reverse inequality is not needed at all (D-TV makes limsup monotone in TV distance, and step densities reuse P3/G4). Variance is easier than uniform (packing), contrary to the worry.
-- First batch: D-Var, AlmostSureGen, D-TV, StratifyW, D-step^+, D-grid, D-up. Result: a.s. limsup L_n/sqrt n <= beta int sqrt f, new in Lean. Risk moderate (TV coupling construction, StratifyW refactor, D-grid). About 2200 lines.
-- Second batch (plausible, not certain): D-PS, D-SA, D-step^-, final assembly. About 1800 lines. D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou (about 600 lines), non-sharp.
-- Total: 2 work sessions for the full a.c. theorem, 3 if D-SA is harder than expected. Poissonisation avoided throughout.
+- First group: D-Var, AlmostSureGen, D-TV, StratifyW, D-step^+, D-grid, D-up. Result: a.s. limsup L_n/sqrt n <= beta int sqrt f, new in Lean. Risk moderate (TV coupling construction, StratifyW refactor, D-grid).
+- Second group (plausible, not certain): D-PS, D-SA, D-step^-, final assembly.  D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou, non-sharp.
+- Poissonisation is avoided throughout.
 - Cleanest intermediate theorems, each new: D-Var (law-free Var L_n <= 32), D-TV (sqrt-TV Lipschitz), D-PS, D-SA, D-step, D-up.

@@ -104,7 +104,7 @@ Defs: `cycLen (d) (l : List V) : ℝ := ((l.zip (l.rotate 1)).map fun p => d p.1
 | `LayeredRing` (T2a) | metric instance, NN order valid, OPT = n, fixed-k ratio → k+1 | `Nat.log`, `Finset`, `Fin`-free design on `(ℕ × ℕ)` subtype | 400-600 |
 | T2b | asymptotic (1/4) log n | `Nat.choose` bounds | +200, optional |
 
-Total core (T1+T0): about 500-800 lines. T2: 400-800, lower priority.
+T2 is lower priority.
 Dependence: nothing here is needed for BHH existence; M2 is a standalone result and a good first pipeline test (no measure theory).
 
 ## 5. Pitfalls

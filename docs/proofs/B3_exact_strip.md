@@ -12,14 +12,14 @@ Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md
 | F3: x-nodes `{0,1/2,3/2}` | 0.9558 | ~1000-1200 | |
 | F4: x-nodes `{0,1/2,1,2}` | 0.9502 | ~1000-1250 | |
 | **F5: x-nodes `{0,1/4,1/2,1,2}`, T quadratic (certificate in section 5)** | **0.9451** (0.94417 unrounded) | **~1100-1400** | **best value per line** |
-| F5 with T cubic (`E|Δy|^3` new, +80) | 0.9348 | +100 | |
+| F5 with T cubic (`E|Δy|^3` new) | 0.9348 | +100 | |
 | F5 with T quartic | 0.9309 (fine x-grid floor 0.9249) | +150 | |
 | T-hats `{0,1/4,1}` x G-hats `{0,.5,1,2,4}` (bilinear chord) | 0.9512 | ~1200-1500 | dominated by F5 (needs new T integrals) |
 | exact limit `f(c)`, `min_c f(c)` | **0.921159** at `c^2 = 3.0078` (`0.921160` at `c^2 = 3`) | not numerically provable | see section 6 |
 
 Where the slack comes from (limit constants, `c^2 = 3`-ish optimum each): exact 0.9212; Jensen over `G` only (T exact) 1.0297; Jensen over `T` only (G exact) 0.9831; Jensen over both 1.0746. So 70% of the `0.153` gap is the heavy-tailed exponential gap `G` (Var G = 1, not small), 40% the triangular `T`, interaction positive. Any cure must resolve the law of `G`.
 
-Recommendation: (a) the exact constant is NOT achievable as a numeric Lean theorem at sane cost; (b) the best intermediate is F5, `β <= 0.946` (rounded; `0.9451` certified numerically), about 1250 new Lean lines (range 900-1600) reusing the whole BetaStrip core, and with moment lemmas for `T` already proved; (c) do F5, with a node-generic pointwise lemma so that adding nodes/degree later costs only numerals.
+Recommendation: (a) the exact constant is NOT achievable as a numeric Lean theorem at sane cost; (b) the best intermediate is F5, `β <= 0.946` (rounded; `0.9451` certified numerically), reusing the whole BetaStrip core, and with moment lemmas for `T` already proved; (c) do F5, with a node-generic pointwise lemma so that adding nodes/degree later costs only numerals.
 
 ## 1. Exact finite-n expectation of the walk and the limiting integral (question 1)
 
@@ -94,16 +94,15 @@ Numerics of the finite-n shape (`finF.py`, k = ⌈√n/√3⌉, certificate of s
 
 Reused unchanged: `walk_le` (Lemma D), `succSum_eq_edgeSum` and bridges, `edgeSum_add`, `measurable_edgeSum`, `integrable_edgeSum`, `edgeSum_nonneg`, `integral_edgeSum_split`, `expect_pairSum/startSum/endSum/emptySum` (generic in `a b`), `integral_pair_factor`, `Ystrip_one/abs/sq`, `Ycen_one/abs/sq`, `prob_avoid`, `kSeq`, `tendsto_kr`, `tendsto_k_exp`, `tendsto_ratio1/2`, the limit glue pattern of `beta_le_four_thirds_pow_quarter`. NOT used: `succSum_one` (`|P| = n+k`), CS, AM-GM, `Astar/Hstar`.
 
-New pieces (lines are my estimates; the uncertain ones flagged):
+New pieces (the uncertain ones flagged):
 1. `hat` functions, continuity, nonneg, partition of unity on `[0, x_N]`, node-generic `dist_le_hat` (convex chord + Lipschitz tail, deterministic): 120-180.
-2. Per-node polynomial majorants `sqrt(x_i^2+y^2) <= Q_i(y)` (5 nodes x ~15 lines `nlinarith`, FLAG: could need hand-crafted sum-of-squares hints): 80-120.
+2. Per-node polynomial majorants `sqrt(x_i^2+y^2) <= Q_i(y)` (5 nodes, `nlinarith`, FLAG: could need hand-crafted sum-of-squares hints): 80-120.
 3. Pointwise edge lemma `edge_le_f` for the four edge types (`t >= 0`, `|u| <= w`, `y <= c_n <= c_0`; reuses `euclidDist_augPtP_same_strip`-type facts; new lemma `|Δy| <= w` inside a strip): 100-150.
 4. 1-D integrals: piece lemma `∫_a^b (x-a)/(b-a) e^{-λx}` and its mirror, `Ĵ_i` closed forms by node (5), tail integral, the bounds `∫_0^1 (1-t) a_i (1-t/k)^{n-2} <= (1/√n) Ĵ_i(λ_n)` via `1-u <= e^{-u}` and `∫_0^1 <= ∫_0^∞` (pattern of `J1_le`, `J2_le`): 250-350.
 5. Assembly `expectedTourLength_le_H` (copy the pattern of `expectedTourLength_le_L1`: `integral_mono_ae`, split, sums over `Fin 5`): 150-220.
 6. Limit: `tendsto_cn`, `tendsto_lambda`, `tendsto_bH` (finite sum of explicit terms) and the final numerical lemma `K < 0.946` with `exp(-c_0 x)` numerals (`Real.exp_bound`/`Real.exp_one_lt_d9`-type bounds at 4-5 points, `c_0 = 7/4` makes everything rational; with `√3` add `1.732 <= √3 <= 1.7321`): 250-400. Choose `c_0 = 7/4` (value 0.94448) to avoid irrational numerals.
-Total F5: **1000-1500, central 1250**. The BetaStrip core is 3462 lines; this is +36%.
 
-Variants. F2/F3/F4 differ only by nodes (numerals), the node-generic lemma makes them equal cost (~-100 lines of numerals). T cubic: new `Ystrip k |u|^3`, `Ycen k |u|^3` (`Ystrip_abs`-style, +80) and `Q_i` cubic. T quartic: +`|u|^4`.
+Variants. F2/F3/F4 differ only by nodes (numerals), the node-generic lemma makes them equal cost. T cubic: new `Ystrip k |u|^3`, `Ycen k |u|^3` (`Ystrip_abs`-style) and `Q_i` cubic. T quartic: +`|u|^4`.
 
 Risks:
 * (R1) pointwise inequalities with real `sqrt` and `nlinarith` (item 2): medium; mitigate by proving `Q_i^2 >= x_i^2+y^2` as a polynomial identity with explicit SOS pieces.
@@ -135,7 +134,7 @@ Alternative bases tested: exponentials `x + Σ_j (α_j + β_j y + γ_j y^2) e^{-
 `min_c f(c) = 0.921159` is the true limit of this scheme. Two ways to state it:
 * As a symbolic bound `β <= min_c f(c)` with `f` the 2-D integral: needs (a) a non-product pair formula `∫∫_{same strip, τ<τ'} F(τ'-τ, y'-y)` for `F = sqrt(t^2+u^2)` (new joint change of variables, +150) and (b) `R/√n -> f(c)` by dominated convergence (`(1-s/n)^{n-2} -> e^{-s}`, domination `e^{-s/2}`-type, substitution `t = s/(nw)`), +400-600, plus boundary terms (already `O(1)`), plus `limsup` glue. About 700-1000 lines on top of BetaStrip, and the result has no numerical content without (c).
 * As a number `<= 0.922`: needs bounding `f(c)` numerically by `0.922`. With hats this needs an x-grid of mesh `~0.1` up to 6 and a T majorant of degree `>= 6` or ~20 T nodes (cells table: 56x8 gives 0.9237, 225 nodes 0.9257 with uniform grids). At least hundreds of node/coefficient numerals and a heavy numeric `norm_num`; the earlier "2000+ lines" guess is about right.
-Verdict: (a) the exact constant is out of reach as a numeric theorem; reaching `0.93` (cubic/quartic T, 8+ nodes) is possible at +300-500 lines on top of F5 but with a growing numeric-lemma risk; (b) best intermediate F5, 0.9451 (state as `β <= 0.946`), ~1250 lines; (c) recommended plan: skeleton F5 on top of BetaStrip with node-generic pointwise lemma, independent statement review, then a prove swarm; keep the L1 and Jensen theorems as they are.
+Verdict: (a) the exact constant is out of reach as a numeric theorem; reaching `0.93` (cubic/quartic T, 8+ nodes) is possible on top of F5 but with a growing numeric-lemma risk; (b) best intermediate F5, 0.9451 (state as `β <= 0.946`); (c) recommended plan: skeleton F5 on top of BetaStrip with node-generic pointwise lemma, independent statement review, then the proofs; keep the L1 and Jensen theorems as they are.
 
 ## 7. Adversarial re-read of my own claims
 
@@ -144,8 +143,8 @@ Verdict: (a) the exact constant is out of reach as a numeric theorem; reaching `
 * A3 validity of `φ(x,y) <= Σ h_i φ(x_i,y) + (x-x_N)_+`: chord of a convex function in `x` for each fixed `y`; tail by 1-Lipschitz. Pathwise check passed on all `~10^5` edges (min slack 1.4e-5). The per-node `Q_i >= sqrt(x_i^2+y^2)` is checked on a 200001-point `y` grid in `cert.py` (after rounding); the chord step (i) is only checked pathwise (`pathcheck.py`) and by 4M-sample MC (`min(H - true) = 1.9e-8 > 0` for a bilinear variant), not on a dense 2-D grid.
 * A4 SE edges (`Δτ = 1`, `x = √n`): majorant `Q_N(0) + (√n - 2)`; contributes `k e^{-n/k}√n/√n -> 0`; included in `B_n`.
 * A5 `|P| = n+k`, CS, AM-GM unused: therefore the proof does not depend on the `succSum_one` chain lemma (the hardest count lemma), only on the bridge to `edgeSum`. Still `edgeSum` bridging IS needed (Pairs).
-* A6 not verified: the Lean-line estimates (judgment only, extrapolated from line counts of L1 (202) and Jensen (399) modules and the 300-400 line integral parts), the claim that `nlinarith` closes the node quartics, and the recalled literature value 0.9204 (mismatch with my 0.92116 noted; my value is backed by quadrature, two independent MC runs, and an exact finite-n formula checked against simulation to 3e-4).
+* A6 not verified: the claim that `nlinarith` closes the node quartics, and the recalled literature value 0.9204 (mismatch with my 0.92116 noted; my value is backed by quadrature, two independent MC runs, and an exact finite-n formula checked against simulation to 3e-4).
 * A7 "fine x-grid floor / degree-4 numbers" come from my barrier LP with 801 y-grid points and finite x-nodes; the degree-4 rows were not independently certified (rounding not done); treat 0.931 as indicative.
 * A8 the LP "free signs" `0.9617` and the high-degree rows (`degG = 8`: 56.7) show numerical breakdown of the moment-polynomial LP; not used in any claim above except as a labelled indicative number.
 * A9 `E T = 1/3`, `E T^2 = 1/6` for `T = |U-V|` and `E y = c_n/4`, `E y^2 = c_n^2/12` for the centre offsets: agree with proved `Ystrip_abs/sq` (`1/(3k^2)`, `1/(6k^3)`) and `Ycen_abs/sq` (`1/(4k)`, `1/(12k^2)`) after the factor `w` of the strip sum.
-* A10 No mathematical gap found in F5. Uncertainties: the size of items 4 and 6 of section 4.
+* A10 No mathematical gap found in F5. Uncertainties: items 4 and 6 of section 4.

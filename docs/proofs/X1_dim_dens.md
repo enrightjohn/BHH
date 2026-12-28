@@ -55,23 +55,23 @@ General `f`: reverse roles in 2.3 (`S_m >= powInt f - (2TV)^alpha`).
 
 ## 3. Lean plan (new folder `BHH/DimDens/`; no existing file edited; append `import BHH.DimDens.Final` to `BHH.lean` in one atomic edit)
 
-| File | Content | Source to fork | Lines |
-|---|---|---|---|
-| `Defs` | `densD`, `IsDensD`, `powInt`, `lawTourD`, `powInt_one` | Dens.Defs | 200 |
-| `Packing` | box packing, power mean | Dens.Packing | 180 |
-| `VarianceGen` | D-Var_d | Dens.VarianceGen | 120 |
-| `AlmostSureGen` | a.s./`L^2` from `hV`, any `mu` | Dim.AlmostSure | 400 |
-| `Coupling`, `TVPath`, `TVCoupling` | D-TV_d | Dens same | 450 |
-| `StratifyW`, `StratifyWId` | `cellLaw`, `stepMeasure`, `stepDens`, density `m^d w_j`, S1, S2 | Dens same + Dim.Stratify | 650 |
-| `StepUpper` | `limsup_step_le`, AM-GM binomial | Dens.StepUpper | 250 |
-| `GridApprox` | D-grid_d, `powInt` stability | Dens.GridApprox | 480 |
-| `UpperDensity` | `limsup_density_le`, a.s. upper | Dens.UpperDensity | 230 |
-| `PathClosing` | D-PS_d | Dens.FutureAux_PS | 450 |
-| `SeparatedSuper` | D-SA_d | Dens.FutureAux_F2SA | 450 |
-| `StepLower` | pointwise ring lemma, expectation, `integral_pow_binomial_ge`, `liminf_step_ge` | Dens.FutureAux_F2LS, SB, Future | 700 |
-| `Future`, `Final` | `liminf_density_ge`, glue, `bhh_density_dim`, unconditional, non-vacuity | Dens.Future/Final | 350 |
+| File | Content | Source to fork |
+|---|---|---|
+| `Defs` | `densD`, `IsDensD`, `powInt`, `lawTourD`, `powInt_one` | Dens.Defs |
+| `Packing` | box packing, power mean | Dens.Packing |
+| `VarianceGen` | D-Var_d | Dens.VarianceGen |
+| `AlmostSureGen` | a.s./`L^2` from `hV`, any `mu` | Dim.AlmostSure |
+| `Coupling`, `TVPath`, `TVCoupling` | D-TV_d | Dens same |
+| `StratifyW`, `StratifyWId` | `cellLaw`, `stepMeasure`, `stepDens`, density `m^d w_j`, S1, S2 | Dens same + Dim.Stratify |
+| `StepUpper` | `limsup_step_le`, AM-GM binomial | Dens.StepUpper |
+| `GridApprox` | D-grid_d, `powInt` stability | Dens.GridApprox |
+| `UpperDensity` | `limsup_density_le`, a.s. upper | Dens.UpperDensity |
+| `PathClosing` | D-PS_d | Dens.FutureAux_PS |
+| `SeparatedSuper` | D-SA_d | Dens.FutureAux_F2SA |
+| `StepLower` | pointwise ring lemma, expectation, `integral_pow_binomial_ge`, `liminf_step_ge` | Dens.FutureAux_F2LS, SB, Future |
+| `Future`, `Final` | `liminf_density_ge`, glue, `bhh_density_dim`, unconditional, non-vacuity | Dens.Future/Final |
 
-Total about 4900 to 5500 lines. Upper half (through `UpperDensity`) about 3000 and needs neither PS nor SA: it gives a.s. `limsup L_n/n^alpha <= beta powInt f` alone, the fallback if the lower half stalls. Calibration: `Dens` (about 4.5k lines) was produced in a comparable single working window; X1 is a fork of the same shape, plus critic rounds. Not a promise.
+The upper half (through `UpperDensity`) needs neither PS nor SA: it gives a.s. `limsup L_n/n^alpha <= beta powInt f` alone, the fallback if the lower half stalls.
 
 ## 4. Pitfalls
 - `Pt d = Fin d -> R` has the sup metric: use `euclidDist` only; cube cell index `Fin d -> Fin m`, half-open cells (`Ico`) for the partition, boundaries are null.

@@ -9,7 +9,7 @@ Independence: nothing here uses `TourGeomAux_strip.lean`, `euclidTourLength_unit
 * L1 form: `limsup a_n/sqrt n <= 1/c + c/3`, optimum `c^2 = 3`, value `2/sqrt 3 = 1.1547`.
 * Jensen/Cauchy-Schwarz form: `limsup a_n/sqrt n <= sqrt(2/c^2 + c^2/6)`, optimum `c^2 = 2 sqrt 3`, value `sqrt(2/sqrt 3) = (4/3)^(1/4) = 1.074570`. Cleaner than expected: ONE global Cauchy-Schwarz with an exactly deterministic edge count `M = n + k` (no Jensen over the Binomial counts, no variance, no Dirichlet law; the gap second moment comes from a region-avoidance integral).
 * Finite-n statement (usable as a replacement of `expectedTourLength_le_strip`): for `n >= 3`, `k >= 1`, `w = 1/k`: `E L_n <= sqrt((n+k)(A_{n,k} + H_{n,k})) + 1 + sqrt 2` with explicit `A, H` (section 4); with `k = ceil(sqrt n / c)` this is `(4/3)^(1/4) sqrt n + O(1)` (numerically `+~3` at `n = 10^6`).
-* Estimate: L1 route 1500-2100 Lean lines, Jensen route 1900-2600 (more than the scout's 900-1500: the sorted-walk bookkeeping is the dominant cost, see section 8). Recommendation: build the common core, take L1 first (cheap milestone), then the horizontal second moments.
+* The sorted-walk bookkeeping is the dominant cost (see section 8). Recommendation: build the common core, take L1 first (cheap milestone), then the horizontal second moments.
 
 ## 1. Setup and notation
 
@@ -17,7 +17,7 @@ Independence: nothing here uses `TourGeomAux_strip.lean`, `euclidTourLength_unit
 * strip index `s(p) = min(floor(k Y), k-1)` (the clip only matters on a null set); centre `c_j = (j + 1/2) w`.
 * orientation: `τ_j(x) = x` for `j` even, `1 - x` for `j` odd. For a real point `τ_i := τ_{s_i}(X_i) ∈ [0,1]`.
 * virtual points per strip `j`: start `S_j` with `τ = 0`, end `E_j` with `τ = 1`, both at height `c_j` (x-coordinate: `S_j = (0,c_j)`, `E_j = (1,c_j)` for `j` even; swapped for `j` odd). All lie in the unit square.
-* `D` = the full-measure event "`p_i ∈ [0,1]^2` and `X_a ≠ X_b` whenever `a ≠ b` and `s_a = s_b`" (diagonal of `ℝ^2` is Lebesgue-null; ~40 Lean lines).
+* `D` = the full-measure event "`p_i ∈ [0,1]^2` and `X_a ≠ X_b` whenever `a ≠ b` and `s_a = s_b`" (diagonal of `ℝ^2` is Lebesgue-null).
 
 **Successor pairs `P(p)`** (on `D`), a set of ordered pairs of augmented points, all inside one strip `j`:
 * RR: real `a,b` with `s_a = s_b = j`, `τ_a < τ_b`, and no real `c` with `s_c = j`, `τ_a < τ_c < τ_b`.
@@ -119,7 +119,7 @@ Every simulated value is below its bound; sim `E Σ Δτ^2 = 0.57-0.58`, `E Σ �
 * NOT reused: `TourGeomAux_strip`, `expectedTourLength_le_strip`, `euclidTourLength_unitSquare_le`, `CellSubadd` snake (grid-cell machinery, different tour; could serve as a style guide only), `Stratify` (2D cells; not needed).
 * Add the new theorem to `docs/audit/strip_independence_check.lean` (axiom/dependency check that nothing imports the ported lemma).
 
-## 9. Step list in dependency order (Lean-line estimates)
+## 9. Step list in dependency order
 
 Common core:
 1. `strip`, `τ`, augmented family, key type `ℕ ×ₗ ℝ`, `D` event, a.e. distinctness. (200)
@@ -139,7 +139,7 @@ Reduce risk by proving steps 2-3 and F1 first against a toy statement (e.g. `E |
 
 ## 10. Risks
 
-1. Step 3 (sorted augmented walk): `Tuple.sort` permutation vs cyclic `finRotate` indexing vs key-successor; the largest slippage risk (+/-300 lines). Mitigation: state edges as "`q_{i+1}` is the key-successor of `q_i`" lemma once, generic in a linear order, then specialise.
+1. Step 3 (sorted augmented walk): `Tuple.sort` permutation vs cyclic `finRotate` indexing vs key-successor; the largest slippage risk. Mitigation: state edges as "`q_{i+1}` is the key-successor of `q_i`" lemma once, generic in a linear order, then specialise.
 2. F1 with labelled pairs: reindexing `Fin n ≃ {a,b} ⊔ rest`; mitigated by two uses of `measurePreserving_piFinSuccAbove` (as in `integral_nnDist_eq`) and a sum over labels via exchangeability, not by explicit combinatorics.
 3. Measurability of `Z`, `V`, `G` as functions on `Fin n → Pt` (finite sums of indicators of `<`, `=` comparisons of measurable functions): routine but verbose (`measurableSet_lt`).
 4. Null-set bookkeeping (`D`, the Y=1 clip, `τ = 0/1` real points coinciding with virtual coordinates; keys avoid ties by the `-1`, `2` sentinels, so only real-real X ties need `D`).

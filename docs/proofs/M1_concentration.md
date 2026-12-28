@@ -118,18 +118,17 @@ Truncation, for T5' (T4' is the case g_i := f's resampling form via E5; or argue
 
 ## 3. Lean plan (new dir `BHH/Concentration/`)
 
-| file / lemma | statement sketch | Mathlib deps | size |
-|---|---|---|---|
-| `Basic.lean`: `BD`, `BD.abs_sub_le`, `BD.bounded`, `BD.neg`, `BD.comp_succ` (F, g inherit) | T1, 2.1(i),(iv) | `Function.update`, `Finset.induction`, `Fin.cons_update` | 90 |
-| `Peel.lean`: `peel_integral`, `peel_measurable`, `integral_resample` | ∫ over P = ∫∫ over μ_i × rest, any i; resampling invariance `∫x∫a φ(x^{i←a}) = ∫φ` | `measurePreserving_piFinSuccAbove`, `MeasurePreserving.integral_comp'`, `integral_prod`, `integral_prod_symm`, `MeasurableEquiv.piFinSuccAbove` | 120 (the plumbing; biggest risk) |
-| `Slice.lean`: `slice_subgaussian` | h with ∀a b |h a − h b| ≤ c ⇒ `HasSubgaussianMGF (h − ∫h) ((c/2)^2) μ₀` | `hasSubgaussianMGF_of_mem_Icc`, `Real.sInf`/`iInf`, `Measurable.of_uncurry_right` | 40 |
-| `McDiarmid.lean`: `mgf_step`, `mcdiarmid_hasSubgaussianMGF`, `mcdiarmid_upper/lower/two_sided` | T2, T3 | `HasSubgaussianMGF.of_map`, `.measure_ge_le`, `.neg`, `integral_prod_symm`, `integral_mono`, `measureReal_union_le` | 150 |
-| `EfronStein.lean`: `variance_eq_half` (E1), `variance_prod_split` (E2), `ES_zero_eq` (E3), `sq_integral_le` (E4), `ES_g_le`, `efronStein` | T4 | `variance_eq_integral`, `variance_eq_sub`, `variance_map_equiv`, `MeasurePreserving.variance_fun_comp`, `Fin.sum_univ_succ` | 250 |
-| `EfronStein.lean`: `efronStein_comparison` (T5), `efronStein_oneSided` (T6), `variance_le_of_BD` (T7), T8 Bernoulli sanity | as above | `variance_le_expectation_sq`, `variance_sub_const`, `variance_le_sq_of_bounded`, `Measure.prod_swap` | 150 |
+| file / lemma | statement sketch | Mathlib deps |
+|---|---|---|
+| `Basic.lean`: `BD`, `BD.abs_sub_le`, `BD.bounded`, `BD.neg`, `BD.comp_succ` (F, g inherit) | T1, 2.1(i),(iv) | `Function.update`, `Finset.induction`, `Fin.cons_update` |
+| `Peel.lean`: `peel_integral`, `peel_measurable`, `integral_resample` | ∫ over P = ∫∫ over μ_i × rest, any i; resampling invariance `∫x∫a φ(x^{i←a}) = ∫φ` | `measurePreserving_piFinSuccAbove`, `MeasurePreserving.integral_comp'`, `integral_prod`, `integral_prod_symm`, `MeasurableEquiv.piFinSuccAbove` |
+| `Slice.lean`: `slice_subgaussian` | h with ∀a b |h a − h b| ≤ c ⇒ `HasSubgaussianMGF (h − ∫h) ((c/2)^2) μ₀` | `hasSubgaussianMGF_of_mem_Icc`, `Real.sInf`/`iInf`, `Measurable.of_uncurry_right` |
+| `McDiarmid.lean`: `mgf_step`, `mcdiarmid_hasSubgaussianMGF`, `mcdiarmid_upper/lower/two_sided` | T2, T3 | `HasSubgaussianMGF.of_map`, `.measure_ge_le`, `.neg`, `integral_prod_symm`, `integral_mono`, `measureReal_union_le` |
+| `EfronStein.lean`: `variance_eq_half` (E1), `variance_prod_split` (E2), `ES_zero_eq` (E3), `sq_integral_le` (E4), `ES_g_le`, `efronStein` | T4 | `variance_eq_integral`, `variance_eq_sub`, `variance_map_equiv`, `MeasurePreserving.variance_fun_comp`, `Fin.sum_univ_succ` |
+| `EfronStein.lean`: `efronStein_comparison` (T5), `efronStein_oneSided` (T6), `variance_le_of_BD` (T7), T8 Bernoulli sanity | as above | `variance_le_expectation_sq`, `variance_sub_const`, `variance_le_sq_of_bounded`, `Measure.prod_swap` |
 
 | `EfronStein.lean`: E5 bridge, `efronStein` (T4'), `efronStein'` (T5') via truncation | `integral_map`, `Measure.pi_map_eval`-type marginal, `tendsto_integral_of_dominated_convergence`, `le_of_tendsto` | 150 |
 
-Total ≈ 950 lines (McDiarmid ≈ 300 incl. shared Basic/Peel/Slice, Efron-Stein ≈ 400 more). Estimates are judgment, not measured.
 Suggested order: Basic → Peel → Slice → McDiarmid (self-contained, matches scout route A), in parallel EfronStein E1, E2, E4 (pure 1D/product lemmas with no Fin plumbing) → induction.
 Dependency for BHH: only T5' (via T5, T4, truncation) is on the critical path; T2/T3 are independent deliverables.
 

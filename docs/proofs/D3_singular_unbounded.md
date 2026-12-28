@@ -90,24 +90,23 @@ NOTE: Efron-Stein plus Chebyshev along `n = k^2` does NOT work directly here: pa
 | T_N | (conclusion) `E|X|^2 < infty` necessary | |
 `bhh_existence` provides the constant; all hypotheses of the existing `bhh_density` family stay as they are (those theorems are not edited).
 
-## 5. Lean effort per step (lines of Lean; new files, no edits)
-| Step | Content | Reuse | Lines | Risk |
-|---|---|---|---|---|
-| A0 | Lebesgue split: `acDens mu`, null set `N`, `mu = f vol + mu|_N`, `IsDens`-style facts, `sqrtIntAC` (use lintegral, 7.1) | `haveLebesgueDecomposition`, `rnDeriv`, `MutuallySingular` | 250 | low-med (junk of `toReal`) |
-| A1 | C1 null cover by cells | `exists_isOpen_lt_of_lt`, continuity from below | 300 | med (half-open cells, boundary atoms) |
-| A2 | C2 deterministic few-cells bound | `euclidTourLength_cells_le`, strip, scaling, C-S | 350 | med (indexing by subtypes, `euclidTourLengthOn`) |
-| A3 | coupling `kappa`, marginals, `g`, `IsDens g` | `stepMeasure_eq_dens`, `Measure.map` | 600 | med-high (measurability of `phi`, law of `Y`) |
-| A4 | C3 `int sqrt g <= int sqrt f + sqrt(eps s) + sqrt eps` | `sqrt_add_le`, C-S | 250 | low-med |
-| A5 | C4 D-TV-null (pi measure, set bookkeeping, binomial tails of `|D2|`) | clone of `TVCoupling.lean` (187 lines) | 500 | med-high |
-| A6 | assembly T_A, a.s./L2 | `*_gen` lemmas | 200 | low |
-| A7 | T_A' scaling + translation, `rnDeriv` of affine pushforward | `euclidTourLength_smul` | 400 | med (translation invariance of `L` is new; check) |
-| B1 | T_B^- lower bound (truncation, free duplicates) | G1, G2, A7 | 500 | med |
-| B2 | shell lemma W | strip, G3 induction over shells, C-S | 700 | high (dyadic bookkeeping, nonempty-shell chain) |
-| B3 | a.s. assembly (SLLN, `M_n/sqrt n -> 0`, countable intersection) | `strong_law_ae` | 500 | med |
-| B4 | `int sqrt f < infty` | `integrable_one_add_norm` | 150 | low |
-| B5 | L2 assembly | `AlmostSureGen` style | 600 | med-high |
-| B6 | T_N necessity | Borel-Cantelli 2 | 250 | low (optional) |
-Total: T_A about 2900 lines (about two work sessions, plausible), T_B^- plus T_B a.s. about 1900 more, T_B L2 about 600 more, T_N optional.
+## 5. Lean steps (new files, no edits)
+| Step | Content | Reuse | Risk |
+|---|---|---|---|
+| A0 | Lebesgue split: `acDens mu`, null set `N`, `mu = f vol + mu|_N`, `IsDens`-style facts, `sqrtIntAC` (use lintegral, 7.1) | 250 | low-med (junk of `toReal`) |
+| A1 | C1 null cover by cells | `exists_isOpen_lt_of_lt`, continuity from below | med (half-open cells, boundary atoms) |
+| A2 | C2 deterministic few-cells bound | `euclidTourLength_cells_le`, strip, scaling, C-S | med (indexing by subtypes, `euclidTourLengthOn`) |
+| A3 | coupling `kappa`, marginals, `g`, `IsDens g` | `stepMeasure_eq_dens`, `Measure.map` | med-high (measurability of `phi`, law of `Y`) |
+| A4 | C3 `int sqrt g <= int sqrt f + sqrt(eps s) + sqrt eps` | `sqrt_add_le`, C-S | low-med |
+| A5 | C4 D-TV-null (pi measure, set bookkeeping, binomial tails of `|D2| clone of `TVCoupling.lean` | 500 | med-high |
+| A6 | assembly T_A, a.s./L2 | `*_gen` lemmas | low |
+| A7 | T_A' scaling + translation, `rnDeriv` of affine pushforward | `euclidTourLength_smul` | med (translation invariance of `L` is new; check) |
+| B1 | T_B^- lower bound (truncation, free duplicates) | G1, G2, A7 | med |
+| B2 | shell lemma W | strip, G3 induction over shells, C-S | high (dyadic bookkeeping, nonempty-shell chain) |
+| B3 | a.s. assembly (SLLN, `M_n/sqrt n -> 0`, countable intersection) | `strong_law_ae` | med |
+| B4 | `int sqrt f < infty` | `integrable_one_add_norm` | low |
+| B5 | L2 assembly | `AlmostSureGen` style | med-high |
+| B6 | T_N necessity | Borel-Cantelli 2 | low (optional) |
 
 ## 6. Skeleton plan (statements in dependency order)
 Stage A (singular, compact): independent of stage B; items 1-3 parallel.
@@ -133,4 +132,4 @@ The first five frozen statements for the proof batch are items 1-5; items 2, 3 (
 7.10 Open recommendation: before A3/A5 start, run a fresh critic on 2.3-2.4 (coupling law of `Y` and the pointwise G3 bookkeeping), the only place where an off-by-one in the bound could hide, and on W (3.2).
 
 ## 8. Verdict
-(a) singular part, compact support: feasible as one batch, about 2900 lines, mostly reusing proven D-TV style machinery; the new ideas are two small deterministic/measure lemmas (null cover by cells, few-cells tour bound). (b) unbounded support: feasible after (a); lower bound T_B^- with no moment hypothesis is cheap once scaling exists; a.s. T_B with `2+delta` moments adds about 1900 lines with the shell lemma as the one hard deterministic piece; L2 adds about 600. Sharp moment condition (`p = 2`) not attempted.
+(a) singular part, compact support: feasible, mostly reusing proven D-TV style machinery; the new ideas are two small deterministic/measure lemmas (null cover by cells, few-cells tour bound). (b) unbounded support: feasible after (a); lower bound T_B^- with no moment hypothesis is cheap once scaling exists; a.s. T_B with `2+delta` moments adds the shell lemma as the one hard deterministic piece; L2 follows. Sharp moment condition (`p = 2`) not attempted.

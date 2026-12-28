@@ -143,11 +143,11 @@ DAG: G1,G2,G3 -> G4; G1,G5 -> P2(iv); P1 -> P2(ii,iii); P2,G4,P3 -> P4 -> ACL ->
 
 Staged fallbacks (all new in Lean, each already a clean theorem):
 - **F1** (smallest): ACL as pure analysis with hypotheses P2/P4 as assumptions. Small-medium, doable in one session. Proof as in 2.6.
-- **F2**: T1 = lim E L_n/sqrt n = beta (needs G1-G4, P1-P4). Hardest parts G4, P3. Large; plausibly 1-3 sessions.
+- **F2**: T1 = lim E L_n/sqrt n = beta (needs G1-G4, P1-P4). Hardest parts G4, P3. Large.
 - **F3**: ES alone (M1). Independent of everything; also mathematically useful as a Mathlib contribution.
 - **F4**: T2 + L^2 convergence in probability: needs F2 + F3.
 - **F5**: full a.s. T. After F4 the extra work (2.8) is medium.
-Without M3's G4/P3 nothing above F1/F3 can close. Estimate for one session: F1 and F3 plausible, P1/P2/G5 plausible, G2/G3 plausible, G4/P3 doubtful; the full T is a multi-session project (about 3000-5000 Lean lines).
+Without M3's G4/P3 nothing above F1/F3 can close. The hardest steps are G4 and P3.
 
 ## 4. Pitfalls
 

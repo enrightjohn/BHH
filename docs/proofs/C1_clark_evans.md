@@ -64,17 +64,17 @@ Numerics: `max_{n in [k^2,(k+1)^2)} |N_n - N_{k^2}|` vs `sum D^{(l)}` over the b
 ## 4. Lean plan (new folder `BHH/ClarkEvans/`; one import line `BHH.ClarkEvans.Main` appended to `BHH.lean`)
 Definitions: `nnSum (x : Fin n -> Pt) := ∑ i, ⨅ j : {j // j ≠ i}, euclidDist (x i) (x j)` (bridge to `nnDist` on `Fin (m+1)` via `succAbove`; `n <= 1` junk value 0 is harmless, limits only); `nn2To (z) (y : Fin k -> Pt) := ⨆ i, nnDistTo z (y ∘ i.succAbove)`.
 
-| File | Content | Reuse | Lines |
-|---|---|---|---|
-| `Defs.lean` | `nnSum`, `nn2To`, measurability, `nnSum <= n sqrt2` on `S^n`, `d <= d_2` | `measurable_nnDistTo` | 120 |
-| `Cone.lean` | 8-class lemma; `|Q| <= 8` as a `Finset.card_le` via `Finset.card_le_card_of_injOn` into the 8 classes | none | 150 |
-| `Delete.lean` | L2: `|nnSum x - nnSum (x ∘ succAbove j)| <= 7 nn2To (x j) (x ∘ succAbove j)`, all `x`, `n >= 3` | `exists_nnDistTo_eq` | 350-450 (hard part: `Finset.min'`/`iInf` case analysis, cases A/B) |
-| `SecondMoment.lean` | L3: halves, marginal law (`measurePreserving_sumPiEquivProdPi` with `finSumFinEquiv`), `integral_peel` (general `h`, same proof as `integral_nnDist_eq`) | `integral_nnDistTo_sq_le` (P1) | 180 |
-| `Var.lean` | T-V | `variance_le_sum_integral_sq_sub`, copy shape of `variance_euclidTourLength_le` | 120 |
-| `Expect.lean` | tail equality `P(d>r) = ∫_S (1-A)^k`, layer cake (`Integrable.integral_eq_integral_meas_lt`), rescale, interior disc area (`Complex.volume_closedBall` via the bridge used in `unitSquareMeasure_sqDist_lt_le`), two dominated convergences (`tendsto_integral_of_dominated_convergence`), Gaussian | `jointB_tail`, `unitSquarePi_real_tail`, `integral_nnDist_eq`, `Real.tendsto_one_add_div_pow_exp`, `integral_gaussian_Ioi` | 450-600 |
-| `Sandwich.lean` | deterministic: `|ℓ n - ℓ m| <= ∑_{l∈[m,n)} w_l`, `ℓ(k²)/k -> β`, `W_k/k -> 0` => `ℓ n/√n -> β` | style of `tendsto_div_sqrt_of_monotone_sq` | 120 |
-| `AS.lean` | abstract Chebyshev-along-`k²` for any `f_n` with `Var <= V` (generalise `ae_tendsto_div_k_sq`, ~150, copy); `W_k` Borel-Cantelli; law of `(X_l, X_{<l})`; L² | `map_firstN_eq`, `measure_limsup_atTop_eq_zero`, `meas_ge_le_variance_div_sq` | 350-450 |
-| `Main.lean` | `clarkEvans_ae`, `clarkEvans_L2` with the `IsBHHConstantL2` hypotheses (`Ω : Type`, `iIndepFun`, `P.map (X i) = volume.restrict unitSquare`) | | 60 |
+| File | Content | Reuse |
+|---|---|---|
+| `Defs.lean` | `nnSum`, `nn2To`, measurability, `nnSum <= n sqrt2` on `S^n`, `d <= d_2` | `measurable_nnDistTo` |
+| `Cone.lean` | 8-class lemma; `|Q| none | 150 |
+| `Delete.lean` | L2: `|nnSum x - nnSum (x ∘ succAbove j)| `exists_nnDistTo_eq` | 350-450 (hard part: `Finset.min'`/`iInf` case analysis, cases A/B) |
+| `SecondMoment.lean` | L3: halves, marginal law (`measurePreserving_sumPiEquivProdPi` with `finSumFinEquiv`), `integral_peel` (general `h`, same proof as `integral_nnDist_eq`) | `integral_nnDistTo_sq_le` (P1) |
+| `Var.lean` | T-V | `variance_le_sum_integral_sq_sub`, copy shape of `variance_euclidTourLength_le` |
+| `Expect.lean` | tail equality `P(d>r) = ∫_S (1-A)^k`, layer cake (`Integrable.integral_eq_integral_meas_lt`), rescale, interior disc area (`Complex.volume_closedBall` via the bridge used in `unitSquareMeasure_sqDist_lt_le`), two dominated convergences (`tendsto_integral_of_dominated_convergence`), Gaussian | `jointB_tail`, `unitSquarePi_real_tail`, `integral_nnDist_eq`, `Real.tendsto_one_add_div_pow_exp`, `integral_gaussian_Ioi` |
+| `Sandwich.lean` | deterministic: `|ℓ n - ℓ m| style of `tendsto_div_sqrt_of_monotone_sq` | 120 |
+| `AS.lean` | abstract Chebyshev-along-`k²` for any `f_n` with `Var <= V` (generalise `ae_tendsto_div_k_sq`, ~150, copy); `W_k` Borel-Cantelli; law of `(X_l, X_{<l})`; L² | `map_firstN_eq`, `measure_limsup_atTop_eq_zero`, `meas_ge_le_variance_div_sq` |
+| `Main.lean` | `clarkEvans_ae`, `clarkEvans_L2` with the `IsBHHConstantL2` hypotheses (`Ω : Type`, `iIndepFun`, `P.map (X i) = volume.restrict unitSquare`) | |
 
 Total about 1.9-2.4k lines, almost all independent of the TSP files (`TourGeom` only for `nnDistTo`, `AlmostSure`/`Variance` for the proofs to imitate). Reused as-is: NNTail/P1, `integral_nnDist_eq`, Efron-Stein comparison form, `map_firstN_eq`.
 
@@ -93,4 +93,4 @@ Total about 1.9-2.4k lines, almost all independent of the TSP files (`TourGeom` 
 12. The constant `1/2` is for the uniform square in 2D, nearest neighbour `k=1`, Euclidean metric, `N = sum` (not mean).
 
 ## 6. Verdict
-Mathematically sound after the correction; every inequality checked numerically including ties and duplicates. Medium difficulty: the only new Lean content is L2 (`Delete.lean`, case analysis) and the limit of expectations (`Expect.lean`); the rest is reuse of P1, Efron-Stein and the k^2 Borel-Cantelli pattern. Estimate 1.9-2.4k lines (scout said 1.5-2k; the second-neighbour correction adds ~200). Extensions: k-th nearest neighbour same shape (`d_{k+1}` replaces `D_j`, limit `int_0^inf P(Poisson(pi s^2) < k) ds = Gamma(k+1/2)/((k-1)! sqrt pi)`, equal to 1/2 at k=1); dimension `d` and densities via Dim/Dens templates (cone count becomes a packing constant, limit `Gamma(1+1/d)/omega_d^{1/d}`, densities `int f^{1-1/d}` form). Not done: rates (`~0.21/sqrt n` bias observed).
+Mathematically sound after the correction; every inequality checked numerically including ties and duplicates. Medium difficulty: the only new Lean content is L2 (`Delete.lean`, case analysis) and the limit of expectations (`Expect.lean`); the rest is reuse of P1, Efron-Stein and the k^2 Borel-Cantelli pattern. Extensions: k-th nearest neighbour same shape (`d_{k+1}` replaces `D_j`, limit `int_0^inf P(Poisson(pi s^2) < k) ds = Gamma(k+1/2)/((k-1)! sqrt pi)`, equal to 1/2 at k=1); dimension `d` and densities via Dim/Dens templates (cone count becomes a packing constant, limit `Gamma(1+1/d)/omega_d^{1/d}`, densities `int f^{1-1/d}` form). Not done: rates (`~0.21/sqrt n` bias observed).

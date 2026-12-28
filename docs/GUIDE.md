@@ -36,7 +36,7 @@ Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance
 ## 3. Audit docs (`docs/audit/`)
 | File | Content |
 |---|---|
-| `proofs/INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
+| `proofs/INDEX.md` | original proof index and corrections (written before proving; status line updated) |
 | `audit/KERNEL_REPLAY.md` | core-only kernel replay of all `BHH` constants; toolchain `leanchecker` run |
 | `audit/HYGIENE.md`, `audit/AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
 | `audit/FAITHFULNESS.md`, `audit/FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |

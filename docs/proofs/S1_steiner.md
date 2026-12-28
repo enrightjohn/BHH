@@ -2,7 +2,7 @@
 
 Steiner tree track. The numerics used a throwaway numpy script (about a minute) that is not included.
 
-**Verdict.** Everything is a thin variant of the proved TSP route; no new analysis or probability. All heavy lemmas (ACL, binomial inequality, Efron-Stein, NN tail, coupling, Chebyshev/Borel-Cantelli, monotone sandwich, snake geometry) are already functional-agnostic and are imported unchanged. New: a tree-gluing lemma for MST, the Steiner definition with its 7 elementary properties, and ~600 lines of copy-modified glue. Estimate ~1.4k Lean lines (1.2-1.8k), risk low; the only fiddly part is graph/index plumbing (Fintype-indexed MST, reindexing).
+**Verdict.** Everything is a thin variant of the proved TSP route; no new analysis or probability. All heavy lemmas (ACL, binomial inequality, Efron-Stein, NN tail, coupling, Chebyshev/Borel-Cantelli, monotone sandwich, snake geometry) are already functional-agnostic and are imported unchanged. New: a tree-gluing lemma for MST, the Steiner definition with its 7 elementary properties, and copy-modified glue. Risk low; the only fiddly part is graph/index plumbing (Fintype-indexed MST, reindexing).
 
 Corrections to the scout: (1) the lower bound is `S >= OPT/2` (not `OPT/4`), see L5. (2) The variance step is `0 <= S(x)-S(x_{-j}) <= d_j` (constant 1, not 2); the cell constant is `(1+sqrt2) m` (not `2(1+sqrt2) m`). (3) `beta_S <= beta_MST` is NOT provable here (no MST limit theorem in the repo); provable: `beta_TSP/2 <= beta_S <= beta_TSP`.
 
@@ -105,18 +105,18 @@ Proof: same induction as `cells_induction`, over the nonempty cells in snake ord
 
 ## 7. Lean plan: copy-modify into `BHH/Steiner/` (do NOT refactor)
 
-Reason: the functional-agnostic parts are already abstract (ACL, Binomial, ES, NNTail, coupling, AS generic lemma, monotone sandwich); what remains TSP-specific is ~600 lines of glue whose statements mention `euclidTourLength`, so a `Functional` structure would only be worth it for a second monotone functional (none planned: MST and NN-sums are not monotone and need the quasi-monotone sandwich). Do not touch proved files; append one `import BHH.Steiner.Main` line to `BHH.lean`.
+Reason: the functional-agnostic parts are already abstract (ACL, Binomial, ES, NNTail, coupling, AS generic lemma, monotone sandwich); what remains TSP-specific is glue whose statements mention `euclidTourLength`, so a `Functional` structure would only be worth it for a second monotone functional (none planned: MST and NN-sums are not monotone and need the quasi-monotone sandwich). Do not touch proved files; append one `import BHH.Steiner.Main` line to `BHH.lean`.
 
-| Module | Content | Lines |
-|---|---|---|
-| `Steiner/Mst.lean` | `T` on any `Fintype` index (`mstOn w := mstWeight (toE o w o equivFin.symm)`), LR, LN, LM, LG, scaling of `T` | 250 |
-| `Steiner/Defs.lean` | `steinerOn`, `steinerLen` (Fin), L0, S1, S2, S3, S4, S5 | 300 |
-| `Steiner/Cont.lean` | S6, `measurable_steinerLen`, `memLp_steinerLen`, bound `<= n sqrt2` | 120 |
-| `Steiner/Cells.lean` | S7 (`cells_induction`, `cells_le` copy; imports `CellSubadd` snake lemmas) | 150 |
-| `Steiner/Strat.lean` | `integral_steinerOn_pi`, stratum marginal, measurability/integrability, `stratified_identity`, `<= m E a(N) + (1+sqrt2) m` | 220 |
-| `Steiner/Growth.lean` | `a`, P2(i)-(v) | 150 |
-| `Steiner/Variance.lean` | T2 for S | 70 |
-| `Steiner/Main.lean` | cell ineq glue, `beta_S` via ACL, a.s., L^2, `IsSteinerConstant`, canonical-space corollary, comparison with `beta_TSP` | 200 |
+| Module | Content |
+|---|---|
+| `Steiner/Mst.lean` | `T` on any `Fintype` index (`mstOn w := mstWeight (toE o w o equivFin.symm)`), LR, LN, LM, LG, scaling of `T` |
+| `Steiner/Defs.lean` | `steinerOn`, `steinerLen` (Fin), L0, S1, S2, S3, S4, S5 |
+| `Steiner/Cont.lean` | S6, `measurable_steinerLen`, `memLp_steinerLen`, bound `<= n sqrt2` |
+| `Steiner/Cells.lean` | S7 (`cells_induction`, `cells_le` copy; imports `CellSubadd` snake lemmas) |
+| `Steiner/Strat.lean` | `integral_steinerOn_pi`, stratum marginal, measurability/integrability, `stratified_identity`, `<= m E a(N) + (1+sqrt2) m` |
+| `Steiner/Growth.lean` | `a`, P2(i)-(v) |
+| `Steiner/Variance.lean` | T2 for S |
+| `Steiner/Main.lean` | cell ineq glue, `beta_S` via ACL, a.s., L^2, `IsSteinerConstant`, canonical-space corollary, comparison with `beta_TSP` |
 
 Total ~1.4k. Order of risk (low to medium): Mst (graph API), Strat (dependent subtype indices, copy of the proved pattern), the rest are routine.
 
@@ -129,4 +129,4 @@ Total ~1.4k. Order of risk (low to medium): Mst (graph API), Strat (dependent su
 5. **Boundedness is a.e.**: `S <= n sqrt2` only on `[0,1]^2`; use `MemLp.of_bound` with `ae_mem_unitSquare_pi` as in `Variance`.
 6. **Name clash**: `S` is used for finsets in `Stratify`/`CellSubadd`; call the functional `steinerLen`.
 7. Do not claim `beta_S <= beta_MST` or `S >= (sqrt3/2) MST` (not available). Do not prove "at most `n-2` Steiner points of degree 3".
-8. Optional faithfulness lemma (not on the critical path, ~150 lines): `steinerLen x = inf` over connected planar networks (graphs on `Pt`) containing `x`, of total edge length. Without it the definition is the standard textbook one (Steiner points as extra MST vertices) and the doc above justifies it.
+8. Optional faithfulness lemma (not on the critical path): `steinerLen x = inf` over connected planar networks (graphs on `Pt`) containing `x`, of total edge length. Without it the definition is the standard textbook one (Steiner points as extra MST vertices) and the doc above justifies it.

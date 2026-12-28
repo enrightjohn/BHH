@@ -90,25 +90,25 @@ All `B_i ⊂ (-1/2, 3/2)^2`, area 4. So `sum r_i^2 / 2 <= 4`, `sum r_i^2 <= 8`.
 
 Architecture decision. The skeleton uses `Fin n`-families and `orderEmbOfFin`; shortcuts, merges and cells are all painful with `Equiv.Perm (Fin n)`. Recommended: add one **index-set tour** `tourOn (x : ι -> Pt) (s : Finset ι) : ℝ` defined as `inf` over `l : List ι` with `l.Nodup ∧ l.toFinset = s` of `cycCost x l` (`cycCost x l = (zip l (rotate l 1)).map (euclidDist ∘ x)).sum`, empty and singleton give 0). One bridge lemma `euclidTourLength x = tourOn x univ`, and `subTourLength x T = tourOn x T`. Then G1, G2, G3, G5 are statements on `Finset ι` with disjoint unions and need no re-indexing. Everything else (G4, G7) works on `Fin n -> Pt` directly.
 
-| lemma | Lean sketch | Mathlib / prior art | size |
-|---|---|---|---|
-| bridge | `tourOn_univ : tourOn x univ = euclidTourLength x`; `exists_cycCost_eq`, `tourOn_le_cycCost` | `Defs` `exists_optimal_tour`; `List.Perm`, `List.finRange`; finiteness of `{l \| Nodup ∧ toFinset = s}` (lists of length `card s` over finite type: `List.finite_length_eq`/`Finite` lemma) | 100-150 |
-| `cycCost_sublist` | `l' <+ l -> cycCost x l' <= cycCost x l` (rotate so same head; path cost shortcut by triangle) | prior art `cycleLen_sublist_le` (O'Keefe, MIT), `walkCost_le_of_sublist` (Mahdi, Apache-2.0); port to Lean 4.38 | 100 |
-| G1 `tourOn_mono` | `s ⊆ t -> tourOn x s <= tourOn x t` (filter optimal list of `t` to `s`) ; corollary `euclidTourLength_removal_le` | `List.filter`, `List.Sublist` | 40 |
-| G2 `tourOn_insert_le` | `i ∉ s, j ∈ s -> tourOn x (insert i s) <= tourOn x s + 2 d(x i, x j)` (rotate list to start at `j`; insert `i` after head) | `List.rotate`, `List.cons` calculus | 80 |
-| G2' `nnDist` form | `euclidTourLength_insertion_nn_le` (existing skeleton stmt); `0 <= Delta <= 2 nnDist` | `Finset.exists_min_image`; unfold `nnDist` (`ciInf` on finite type) | 40 |
-| G3 `tourOn_union_le` | `Disjoint s t -> a ∈ s -> b ∈ t -> tourOn x (s ∪ t) <= tourOn x s + tourOn x t + 2 d(x a, x b)` (list `la ++ lb` after rotations; triangle at both seams) | `List.rotate`, `List.Nodup` of append | 120 |
-| G0 scaling/translation | `euclidTourLength_smul` (statement in skeleton needs `lam in R` or `0<=s`; keep `0<=s`), `_translate` | `tourLength_map_le` (Defs) twice with `s` and `s⁻¹`; `lam=0` separate | 60 |
-| chain merge | `L(⋃ G_u) <= Σ L(G_u) + 2 Σ d(a_u, a_{u+1})` for disjoint `G_u` along a `List`/`Fin q` | induction on `q` from `tourOn_union_le`; `Finset.biUnion` | 80 |
-| G5 cells | `tourLength_le_cellTourSum_add` with `C = 2(1+√2)`; snake enumeration of `range m ×ˢ range m`, cell distances, `Σ(i_{u+1}-i_u) <= m^2-1` | `Nat.floor` bounds (`Nat.floor_le`, `Nat.lt_floor_add_one`), `Finset.sum` telescoping | 250-350 |
-| G5' | scaled version via G0 | | 40 |
-| G6 | `euclidTourLength_union_sub_le` | G1, G3, G4 | 40 |
-| G4, Route B (recommended) | reuse prior art `tourLength_unitSquare_le : <= 4√n+4` (MIT, `Asymptotics.lean` l.204, uses `euclidDist_le_l1`, `fin_sum_telescope`) | copy with licence header, port from v4.31 | 30-150 port cost |
-| G4, Route A (optional sharpening) | `2√n + 7/2` via sorted strips + boustrophedon potential argument | `List.mergeSort`, `List.pairwise_mergeSort'`, `List.Pairwise` telescoping for sorted `x`; potential induction `X_u <= u-1+p_u` over the list of nonempty strips | 400-600 |
-| G7 packing | `sum_nnDist_sq_le` with `C=8`: open sup-boxes `Set.pi univ (fun i => Ioo (a i) (b i))` in `Fin 2 -> R` or `Ioo ×ˢ Ioo` in `R×R` (`Pt` already has product volume); disjointness; `measure_biUnion_finset` + `measure_mono` | `MeasureTheory.volume_pi_Ioo`, `Real.volume_Ioo`, `Measure.prod_prod`, `measure_biUnion_finset` | 150-200 |
-| G8 | `sum_sq_delta_le_32 : Σ (L x - L (x∘i.succAbove))^2 <= 32` | G2', G7 | 40 |
+| lemma | Lean sketch | Mathlib / prior art |
+|---|---|---|
+| bridge | `tourOn_univ : tourOn x univ = euclidTourLength x`; `exists_cycCost_eq`, `tourOn_le_cycCost` | `Defs` `exists_optimal_tour`; `List.Perm`, `List.finRange`; finiteness of `{l \| Nodup ∧ toFinset = s}` (lists of length `card s` over finite type: `List.finite_length_eq`/`Finite` lemma) |
+| `cycCost_sublist` | `l' <+ l -> cycCost x l' <= cycCost x l` (rotate so same head; path cost shortcut by triangle) | prior art `cycleLen_sublist_le` (O'Keefe, MIT), `walkCost_le_of_sublist` (Mahdi, Apache-2.0); port to Lean 4.38 |
+| G1 `tourOn_mono` | `s ⊆ t -> tourOn x s <= tourOn x t` (filter optimal list of `t` to `s`) ; corollary `euclidTourLength_removal_le` | `List.filter`, `List.Sublist` |
+| G2 `tourOn_insert_le` | `i ∉ s, j ∈ s -> tourOn x (insert i s) <= tourOn x s + 2 d(x i, x j)` (rotate list to start at `j`; insert `i` after head) | `List.rotate`, `List.cons` calculus |
+| G2' `nnDist` form | `euclidTourLength_insertion_nn_le` (existing skeleton stmt); `0 <= Delta <= 2 nnDist` | `Finset.exists_min_image`; unfold `nnDist` (`ciInf` on finite type) |
+| G3 `tourOn_union_le` | `Disjoint s t -> a ∈ s -> b ∈ t -> tourOn x (s ∪ t) <= tourOn x s + tourOn x t + 2 d(x a, x b)` (list `la ++ lb` after rotations; triangle at both seams) | `List.rotate`, `List.Nodup` of append |
+| G0 scaling/translation | `euclidTourLength_smul` (statement in skeleton needs `lam in R` or `0<=s`; keep `0<=s`), `_translate` | `tourLength_map_le` (Defs) twice with `s` and `s⁻¹`; `lam=0` separate |
+| chain merge | `L(⋃ G_u) <= Σ L(G_u) + 2 Σ d(a_u, a_{u+1})` for disjoint `G_u` along a `List`/`Fin q` | induction on `q` from `tourOn_union_le`; `Finset.biUnion` |
+| G5 cells | `tourLength_le_cellTourSum_add` with `C = 2(1+√2)`; snake enumeration of `range m ×ˢ range m`, cell distances, `Σ(i_{u+1}-i_u) <= m^2-1` | `Nat.floor` bounds (`Nat.floor_le`, `Nat.lt_floor_add_one`), `Finset.sum` telescoping |
+| G5' | scaled version via G0 | |
+| G6 | `euclidTourLength_union_sub_le` | G1, G3, G4 |
+| G4, Route B (recommended) | reuse prior art `tourLength_unitSquare_le : <= 4√n+4` (MIT, `Asymptotics.lean` l.204, uses `euclidDist_le_l1`, `fin_sum_telescope`) | copy with licence header, port from v4.31 |
+| G4, Route A (optional sharpening) | `2√n + 7/2` via sorted strips + boustrophedon potential argument | `List.mergeSort`, `List.pairwise_mergeSort'`, `List.Pairwise` telescoping for sorted `x`; potential induction `X_u <= u-1+p_u` over the list of nonempty strips |
+| G7 packing | `sum_nnDist_sq_le` with `C=8`: open sup-boxes `Set.pi univ (fun i => Ioo (a i) (b i))` in `Fin 2 -> R` or `Ioo ×ˢ Ioo` in `R×R` (`Pt` already has product volume); disjointness; `measure_biUnion_finset` + `measure_mono` | `MeasureTheory.volume_pi_Ioo`, `Real.volume_Ioo`, `Measure.prod_prod`, `measure_biUnion_finset` |
+| G8 | `sum_sq_delta_le_32 : Σ (L x - L (x∘i.succAbove))^2 <= 32` | G2', G7 |
 
-Totals: Route B about 800-1000 lines; adding Route A about 1300-1600. Critical path for BHH: bridge, G1, G2', G3, G0, G5, G6, G7, G8, plus the prior-art `4√n+4`.
+Critical path for BHH: bridge, G1, G2', G3, G0, G5, G6, G7, G8, plus the prior-art `4√n+4`.
 
 Statement changes to make in the existing skeleton `Geometry.lean`:
 1. `strip_bound` states `sqrt(2n)+C`: **not provable by this method** (the naive strip tour has worst case `~2 sqrt n`); replace with `<= 2*sqrt n + 7/2` (Route A) or `<= 4*sqrt n + 4` (Route B, already stated as `euclidTourLength_unitSquare_le`).

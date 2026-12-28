@@ -49,11 +49,11 @@ Order the nonempty cells by `snakeIdx`; induct (as `cells_induction`) adding the
 **Increments.** `|a(k+1) - a(k)| <= E|M(x) - M(x o castSucc)| <= K E d_k <= 3K/sqrt k` (L-del with `j = last`, `unitSquarePi_map_comp`, `integral_nnDist_eq`, `integral_nnDistTo_le`).
 **Global Lipschitz (replaces P2(i) monotone and P2(ii)).** `kappa >= 2`. `N >= kappa`: `|a(N)-a(kappa)| <= sum_{i=kappa}^{N-1} C_1/sqrt i <= C_1 (N-kappa)/sqrt kappa`. `1 <= N < kappa`: `1/sqrt i <= 2(sqrt i - sqrt(i-1))` telescopes, `sum_{i=N}^{kappa-1} 1/sqrt i <= 2(sqrt(kappa-1) - sqrt(N-1)) <= 2(kappa-N)/sqrt(kappa-1) <= 2 sqrt2 (kappa-N)/sqrt kappa`. `N = 0`: `a(0) = a(1)`. So `|a(N)-a(kappa)| <= C_L |N-kappa|/sqrt kappa`, `C_L = 2 sqrt2 C_1`.
 **Binomial (replaces P4a).** `N ~ Bin(n, m^{-2})`, `(kappa-1) m^2 < n <= kappa m^2`: `mu = EN in (kappa-1, kappa]`, `Var N <= mu <= kappa`. `|y| <= (sqrt kappa + y^2/sqrt kappa)/2` and `E(N-kappa)^2 = Var N + (mu-kappa)^2 <= kappa + 1` give `E|N-kappa| <= sqrt kappa + 1/2`, so `E a(N) <= a(kappa) + 2 C_L`, and
-`a(n) <= m a(kappa) + (2C_L + 1 + sqrt2) m <= m a(kappa) + C_3 m kappa^{1/4}` (as `kappa^{1/4} >= 1`): exactly the `hcell` of `tendsto_of_cell_ineq`. No bad event, no Chebyshev, no "`a(N) <= C_2 sqrt N` on the tail". The scout's "+150 two-sided version of P4" is a rewrite, ~120 lines.
+`a(n) <= m a(kappa) + (2C_L + 1 + sqrt2) m <= m a(kappa) + C_3 m kappa^{1/4}` (as `kappa^{1/4} >= 1`): exactly the `hcell` of `tendsto_of_cell_ineq`. No bad event, no Chebyshev, no "`a(N) <= C_2 sqrt N` on the tail". The scout's "two-sided version of P4" is a rewrite.
 
 ### 2.7 ACL and positivity (e)
 `hup`: `a(n) <= E OPT_n <= C_2 sqrt n` (`mstWeight_le_tourLength`, `expectedTourLength_le_sqrt`). `hlow`: `MST >= OPT/2` (`euclidTourLength_le_two_mul_mstWeight`) so `a(n) >= (1/2) expectedTourLength n >= (c_0/2) sqrt n`, `n >= 2` (`expectedTourLength_ge`). `tendsto_of_cell_ineq` (with `c_0/2`) gives `beta in [c_0/2, C_2]`, `a(n)/sqrt n -> beta`.
-Better, optional (+~80 lines, uses the proved Clark-Evans constant): `MST >= N/2` with `N = sum_i d_i` (each vertex has an incident tree edge `>= d_i`, each edge serves `<= 2` vertices; checked, min ratio `MST/N = 0.5`), so `beta >= 1/4`. Also `beta_TSP/2 <= beta <= beta_TSP` from `MST <= OPT <= 2 MST` a.s. along one sequence and `bhh_existence`.
+Better, optional (uses the proved Clark-Evans constant): `MST >= N/2` with `N = sum_i d_i` (each vertex has an incident tree edge `>= d_i`, each edge serves `<= 2` vertices; checked, min ratio `MST/N = 0.5`), so `beta >= 1/4`. Also `beta_TSP/2 <= beta <= beta_TSP` from `MST <= OPT <= 2 MST` a.s. along one sequence and `bhh_existence`.
 
 ### 2.8 Almost sure and L^2 (d)
 Exactly Clark-Evans 2.5 with `D^l = d(X_l; X_{<l})` in place of the second-neighbour distance.
@@ -66,7 +66,7 @@ Exactly Clark-Evans 2.5 with `D^l = d(X_l; X_{<l})` in place of the second-neigh
 ## 3. Corrections to the scout
 1. "`MST(x) <= MST(x,z) + sum_{u~z}|zu|`, `sum <= 6 * (max cone-NN distance)`" is replaced by `(|N|) d_j` with the plain NN distance (hub = nearest point). So no cone-NN tail (+300 saved), and the Clark-Evans second-neighbour correction does not arise: the MST drop is local to the NN distance because ONE tree is repaired, not many NN-terms.
 2. "P4 needs a two-sided version for `N < kappa` (+150)": a single global Lipschitz bound handles both sides and removes the `kappa^{1/4}` loss.
-3. "Cone lemma with tree edge exchange in `IsTree` (400-600)": exchange is done on connected edge sets (M0), no `IsTree` API. Effort moves to the reindex/`Sym2` plumbing.
+3. "Cone lemma with tree edge exchange in `IsTree`": exchange is done on connected edge sets (M0), no `IsTree` API. The work moves to the reindex/`Sym2` plumbing.
 
 ## 4. Numerical checks (all pass)
 | Check | Result |
@@ -85,19 +85,19 @@ Exactly Clark-Evans 2.5 with `D^l = d(X_l; X_{<l})` in place of the second-neigh
 ## 5. Lean plan (new folder `BHH/RandMST/`; one import line `BHH.RandMST.Main` appended to `BHH.lean`)
 Index types: all functionals on a `Fintype iota` (as `euclidTourLengthOn`), because cells are subtypes.
 
-| File | Content | Reuse | Lines |
-|---|---|---|---|
-| `Defs.lean` | `Conn F`, `mstOn x := ⨅ F : {F // Conn F}, ∑ e ∈ F, edgeLen x e` (edge length via `Sym2.lift` of `euclidDist`); M0 bridge `mstOn (x : Fin n -> Pt) = mstWeight (toE ∘ x)`; nonneg; `<= tour <= n sqrt2`; `mstOn (x ∘ e) = mstOn x` for `e : kappa ≃ iota` (map edges by `Sym2.map`); smul/translate; measurability (finite `iInf` of finite sums of continuous); `mstE` on `Fin n` | `MST.lean` (`mstWeight_le_tourLength`, `euclidTourLength_le_two_mul_mstWeight`, `exists_isTree_le`), `Measurable.iInf`, `euclidDist_smul/add_right` | 300 |
-| `Link.lean` | L-merge for `Sum.elim`, singleton `= 0`, insertion | `Defs` | 150 |
-| `Cone.lean` | `card_le_eight_of_pair`: finset `N`, `a_u>0`, pairwise `2<p,q> <= |p||q|` => `|N| <= 8` | `cone_same_class`, `coneClass` (import `ClarkEvans.Cone`) | 80 |
-| `Delete.lean` | L-deg (exchange on edge sets), `F'` construction on `Fin (m+1)` with `succAbove`, L-del two-sided `|mstE x - mstE (x ∘ succAbove j)| <= 8 nnDist x j` | `nnDist`, `exists_nnDistTo_eq`, `Cone` | 400-500 (HARD) |
-| `Var.lean` | `memLp`, `variance_mst_le` | `variance_le_sum_integral_sq_sub`, `integral_nnDist_eq`, `integral_nnDistTo_sq_le`; copy of `ClarkEvans/Var.lean` | 100 |
-| `Cells.lean` | L-cell by induction on cells | `snakeIdx`, `cellCentre_dist_le`, `insertCellEquiv`, copy shape of `cells_induction` | 250 |
-| `Strat.lean` | P3 for `mstOn` (`integral_stratum_marginal`, `measurable_stratumTour`, `integrable_stratumTour`, `stratified_identity`, consequence) | copy-modify `Stratify.lean` (functional rename; uses `cellMap_pi_map`, `cellMap_map`, `binomial`, `cellProb`, public helpers import as-is) | 400-450 |
-| `Growth.lean` | `a n`, nonneg, `a 0 = a 1 = 0`, bounds via tours, increments, global Lipschitz | `expectedTourLength_ge/_le_sqrt`, `unitSquarePi_map_comp`, `integral_nnDistTo_le` | 250 |
-| `Binom.lean` | `E a(N) <= a(kappa) + 2 C_L`; `hcell` for ACL | weights part of `integral_binomial_le_of_growth` (`binW_*`, `map_card_pi_eq_binomial`) | 200 |
-| `AS.lean` | a.s. and `L^2` glue | `ae_tendsto_div_k_sq_of_variance`, `ae_tendsto_block_sum_div`, `map_second_eq`, `tendsto_div_sqrt_of_quasi_monotone`, `map_firstN_eq` (all import as-is; only the glue is new) | 200 |
-| `Main.lean` | `IsRandMSTConstant`, `..L2`, `randMST`, `beta` bounds, `beta_TSP/2 <= beta <= beta_TSP` | `tendsto_of_cell_ineq`, `bhh_existence` | 120 |
+| File | Content | Reuse |
+|---|---|---|
+| `Defs.lean` | `Conn F`, `mstOn x := ⨅ F : {F // Conn F}, ∑ e ∈ F, edgeLen x e` (edge length via `Sym2.lift` of `euclidDist`); M0 bridge `mstOn (x : Fin n -> Pt) = mstWeight (toE ∘ x)`; nonneg; `<= tour <= n sqrt2`; `mstOn (x ∘ e) = mstOn x` for `e : kappa ≃ iota` (map edges by `Sym2.map`); smul/translate; measurability (finite `iInf` of finite sums of continuous); `mstE` on `Fin n` | `MST.lean` (`mstWeight_le_tourLength`, `euclidTourLength_le_two_mul_mstWeight`, `exists_isTree_le`), `Measurable.iInf`, `euclidDist_smul/add_right` |
+| `Link.lean` | L-merge for `Sum.elim`, singleton `= 0`, insertion | `Defs` |
+| `Cone.lean` | `card_le_eight_of_pair`: finset `N`, `a_u>0`, pairwise `2<p,q> <= |p|q|` => `|N| <= 8` | `cone_same_class`, `coneClass` (import `ClarkEvans.Cone`) | 80 |
+| `Delete.lean` | L-deg (exchange on edge sets), `F'` construction on `Fin (m+1)` with `succAbove`, L-del two-sided `|mstE x - mstE (x ∘ succAbove j)| `nnDist`, `exists_nnDistTo_eq`, `Cone` | 400-500 (HARD) |
+| `Var.lean` | `memLp`, `variance_mst_le` | `variance_le_sum_integral_sq_sub`, `integral_nnDist_eq`, `integral_nnDistTo_sq_le`; copy of `ClarkEvans/Var.lean` |
+| `Cells.lean` | L-cell by induction on cells | `snakeIdx`, `cellCentre_dist_le`, `insertCellEquiv`, copy shape of `cells_induction` |
+| `Strat.lean` | P3 for `mstOn` (`integral_stratum_marginal`, `measurable_stratumTour`, `integrable_stratumTour`, `stratified_identity`, consequence) | copy-modify `Stratify.lean` (functional rename; uses `cellMap_pi_map`, `cellMap_map`, `binomial`, `cellProb`, public helpers import as-is) |
+| `Growth.lean` | `a n`, nonneg, `a 0 = a 1 = 0`, bounds via tours, increments, global Lipschitz | `expectedTourLength_ge/_le_sqrt`, `unitSquarePi_map_comp`, `integral_nnDistTo_le` |
+| `Binom.lean` | `E a(N) <= a(kappa) + 2 C_L`; `hcell` for ACL | weights part of `integral_binomial_le_of_growth` (`binW_*`, `map_card_pi_eq_binomial`) |
+| `AS.lean` | a.s. and `L^2` glue | `ae_tendsto_div_k_sq_of_variance`, `ae_tendsto_block_sum_div`, `map_second_eq`, `tendsto_div_sqrt_of_quasi_monotone`, `map_firstN_eq` (all import as-is; only the glue is new) |
+| `Main.lean` | `IsRandMSTConstant`, `..L2`, `randMST`, `beta` bounds, `beta_TSP/2 <= beta <= beta_TSP` | `tendsto_of_cell_ineq`, `bhh_existence` |
 Total ~2.5-2.9k (+80 optional `MST >= N/2`). `Delete`, `Strat`, `Defs` are 60% of it. If the owner prefers an abstract `Functional` interface (scout item 1), `Strat`, `Cells`, `Binom`, `AS` are the parametrised part (~1k of the above).
 
 ## 6. Pitfalls
