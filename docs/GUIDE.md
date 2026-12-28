@@ -33,16 +33,13 @@ Paper proofs are in [`docs/proofs/`](proofs/) (M1 concentration, M2 nearest neig
 D1 dimension d, D2 density). Lean modules follow them: see the module table in `README.md`.
 Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance.lean` -> `ACL.lean` -> `CellSubadd.lean`.
 
-## 3. Audit and review docs (`docs/audit/`, `docs/reviews/`; numeric checks in `docs/checks/`)
+## 3. Audit docs (`docs/audit/`)
 | File | Content |
 |---|---|
 | `proofs/INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
 | `audit/KERNEL_REPLAY.md` | core-only kernel replay of all `BHH` constants; toolchain `leanchecker` run |
 | `audit/HYGIENE.md`, `audit/AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
 | `audit/FAITHFULNESS.md`, `audit/FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |
-| `audit/DRIFT_AUDIT.md`, `audit/DRIFT_AUDIT_2.md` | frozen statements unchanged between skeleton and proof |
-| `reviews/REVIEW_D.md`, `reviews/REVIEW_F.md`, `reviews/REVIEW_F2.md`, `reviews/SKELETON_*.md` | reviews of the Dim/Dens skeletons before proving |
-| `audit/MATHLIB_PR_NOTES.md` | which pieces could go upstream (McDiarmid, Efron-Stein) |
 
 ## 4. Re-checking yourself
 ```

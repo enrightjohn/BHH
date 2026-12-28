@@ -1,6 +1,6 @@
 # C1: Clark-Evans exact constant, `N_n/sqrt n -> 1/2` (paper proof + Lean plan)
 
-Track C, item 2 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Python checks: `/tmp/c1/chk1..5.py` (run with `python3 -I`; numpy only).
+Clark-Evans track. Numerics used throwaway numpy scripts that are not included.
 
 **Correction to the scout.** The lemma `|N(x)-N(x_{-j})| <= 7 d(x_j;x_{-j})` is FALSE: `a,b` at distance `eps`, `c` at distance 1; deleting `b` moves `N` from `1+eps` to `2`, while `7 d_b = 7 eps`. It breaks for mutual nearest-neighbour pairs (deleting one makes the other jump to its second neighbour). Counterexamples in 647 of 3000 random 3..25-point configurations. Correct version (L2 below): `|Delta_j| <= 4 d_j + D_j <= 5 D_j`, with `D_j` the SECOND-nearest-neighbour distance of `x_j`. Consequence: the variance step needs `E D_2^2 = O(1/k)`, which I get from the existing P1 by splitting the sample in two halves (no new tail analysis).
 
@@ -93,4 +93,4 @@ Total about 1.9-2.4k lines, almost all independent of the TSP files (`TourGeom` 
 12. The constant `1/2` is for the uniform square in 2D, nearest neighbour `k=1`, Euclidean metric, `N = sum` (not mean).
 
 ## 6. Verdict
-Mathematically sound after the correction; every inequality checked numerically including ties and duplicates. Medium difficulty: the only genuinely new Lean content is L2 (`Delete.lean`, case analysis) and the limit of expectations (`Expect.lean`); the rest is reuse of P1, Efron-Stein and the k^2 Borel-Cantelli pattern. Estimate 1.9-2.4k lines (scout said 1.5-2k; the second-neighbour correction adds ~200). Extensions: k-th nearest neighbour same shape (`d_{k+1}` replaces `D_j`, limit `int_0^inf P(Poisson(pi s^2) < k) ds = Gamma(k+1/2)/((k-1)! sqrt pi)`, equal to 1/2 at k=1); dimension `d` and densities via Dim/Dens templates (cone count becomes a packing constant, limit `Gamma(1+1/d)/omega_d^{1/d}`, densities `int f^{1-1/d}` form). Not done: rates (`~0.21/sqrt n` bias observed).
+Mathematically sound after the correction; every inequality checked numerically including ties and duplicates. Medium difficulty: the only new Lean content is L2 (`Delete.lean`, case analysis) and the limit of expectations (`Expect.lean`); the rest is reuse of P1, Efron-Stein and the k^2 Borel-Cantelli pattern. Estimate 1.9-2.4k lines (scout said 1.5-2k; the second-neighbour correction adds ~200). Extensions: k-th nearest neighbour same shape (`d_{k+1}` replaces `D_j`, limit `int_0^inf P(Poisson(pi s^2) < k) ds = Gamma(k+1/2)/((k-1)! sqrt pi)`, equal to 1/2 at k=1); dimension `d` and densities via Dim/Dens templates (cone count becomes a packing constant, limit `Gamma(1+1/d)/omega_d^{1/d}`, densities `int f^{1-1/d}` form). Not done: rates (`~0.21/sqrt n` bias observed).

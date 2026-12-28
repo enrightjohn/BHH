@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# BetaHat, module 1: hat/ramp machinery (F5 strip-expectation route, `docs/reviews/SKELETON_BH.md`)
+# BetaHat, module 1: hat/ramp machinery (F5 strip-expectation route)
 
 Independent route (`B3_exact_strip.md`, `B3_REVIEW.md`).  NOTHING in `BHH/BetaHat` may use the
 ported strip lemma (see `docs/audit/strip_independence_check.lean` for the forbidden constants).

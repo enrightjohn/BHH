@@ -1,14 +1,14 @@
 # BETA scout: improving the rigorous range of the 2D TSP constant (scouting note, no Lean written)
 
 Notation: `a_n = E L_n` (`expectedTourLength`), `β = lim a_n/√n`, `N(x) = Σ_i d_i` (`nnSum`, first-neighbour distances), `d_i^{(2)}` second-neighbour distance (with multiplicity).
-Python scratch: `/tmp/beta_scout/sim.py`, `strip.py` (`python3 -I`, numpy only; scipy is not installed here).
+Numerics used throwaway numpy scripts that are not included.
 Literature numbers below are recalled from memory, UNCHECKED, sanity targets only. `PriorArt.lean` states `0.6509 <= β <= 0.8549` as a hypothesis; none of that is used here.
 Note: `TourGeomAux_strip.lean` (the `4√n+4` strip bound) is a PORT of an external repo (header says so), so the current `β <= 4` is not an independent derivation. U0 below gives an independent `β <= 2` that does not touch it.
 
 ## 1. Where the current bounds come from
 
 **Lower `c0 = 1/(2√(2π)) ≈ 0.1995`** (`expectedTourLength_ge`, `integral_nnDistTo_ge`).
-1. `Σ_i d_i <= L` (`sum_nnDist_le_euclidTourLength`, G5): each vertex's outgoing tour edge has length `>= d_i`. Factor is honestly 1 (not 1/2): `L = Σ_i e_out(i)`.
+1. `Σ_i d_i <= L` (`sum_nnDist_le_euclidTourLength`, G5): each vertex's outgoing tour edge has length `>= d_i`. The factor is 1 (not 1/2): `L = Σ_i e_out(i)`.
 2. Exchangeability: `E Σ d_i = n E d(z; y_1..y_{n-1})`.
 3. Union bound `P(d < r) <= k π r²` (disc area `<= π r²`), so `E d >= r(1 - kπr²)`. At `r = 1/√(2π n)`, `k = n-1`: `E d >= r/2 = 1/(2√(2π n))`. The constant is lossy only through this union bound; the exact limit is 1/2 (the factor `1/√(2π)` is the loss).
 
@@ -71,5 +71,5 @@ Uniform square, `n` points, averaged over reps (boundary bias makes all finite-`
 | 7 | exact strip | `β <= 0.9213` | 2000+ | borderline |
 | beyond | matching literature (lower `~0.7`, upper `~0.8`) | | | yes: Held-Karp/lattice packing lower bounds, refined space-filling/matching-based upper bounds |
 
-Worth a swarm now: ranks 1-4 in one batch (together `[5/8, 2]` for TSP, `[1/2, 1]` for MST, ~1000-1500 lines; ranks 1-3 are small and can go to a single agent). Rank 5 is a separate, riskier swarm (gains `2 -> 1.155`). Steiner lower bound beyond `1/4` needs new mathematics (Steiner ratio).
+Worth doing now: ranks 1-4 in one batch (together `[5/8, 2]` for TSP, `[1/2, 1]` for MST, ~1000-1500 lines; ranks 1-3 are small and can be done as one unit). Rank 5 is a separate, riskier batch (gains `2 -> 1.155`). Steiner lower bound beyond `1/4` needs new mathematics (Steiner ratio).
 Best provable improvement with moderate effort: **range `[1/2, 2]` from ranks 1-2 (about 250 lines), `[5/8, 2]` with rank 4**, versus the current `[0.1995, 4]`.

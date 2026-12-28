@@ -77,7 +77,7 @@ It is a metric (ring distance is one, and for distinct u,v,w: d(u,w) <= max(1,rd
  Distance to layer-i node at p >= b: p-a >= b-a, and the wrap-around way is N+1-(p-a) >= a+1 > b-a. To a lower-layer node at p ∉ (2a-b,b): if p >= b same as before; if p <= 2a-b = a-(b-a): a-p >= b-a and wrap N+1-(a-p) >= N+1-a >= b-a since b<=N. So all unvisited nodes are >= b-a away. ∎ (Checked by program for m<=8, k<=4.)
 - Count: |V| <= (N+1) + sum_{i<=k} (m+2)^i <= N+1 + k(m+2)^k. For fixed k, ratio >= (k+1)(N+1)/(N+1+k(m+2)^k) -> k+1 (T2a). Exact count (Pritchard App. A): n = 2^m + k + 1 + 2k + sum_{i=1}^k (2k-2i+1) C(m-1,i) (checked numerically); with k=floor(m/4), sum_{i<=k} C(m-1,i) <= 2^{0.82 m}, so n = 2^m(1+o(1)), ratio ≥ (k+1)(1-o(1)) = (1/4-o(1)) log2 n (T2b).
 
-## 3. Numerical verification (Python, /tmp/m2_scripts)
+## 3. Numerical verification (Python)
 
 - Exhaustive-over-ties NN (all starts, all tie-breaks) vs exact OPT: random shortest-path metrics n=2..8, hill-climbing adversary n=4..10. Max ratios found: n=4: 1.333, 5: 1.5, 6: 1.576, 7: 1.632, 8: 1.75, 9: 1.857, 10: 1.833. RSL bounds: 1.5, 2, 2, 2, 2, 2.5, 2.5. Never violated; the gap suggests the leading constant is only reached for much larger n.
 - Lemma K (all subsets S of I, ceil(k/2) smallest ℓ vs OPT/2): max ratio exactly 1.0 for n<=6 on random instances (tight), never above.

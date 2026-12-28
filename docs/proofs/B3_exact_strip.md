@@ -1,6 +1,6 @@
 # B3: from `(4/3)^(1/4)` toward the exact strip constant 0.9212 (paper proof stage, no Lean)
 
-Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md`) by reusing the proved BetaStrip machinery (sorted augmented walk `walk_le`, edge sums `edgeSum k f`, generic product-weight expectations `expect_pairSum/startSum/endSum/emptySum`, `Ystrip_*`, `Ycen_*`, `kSeq`, `tendsto_kr`, final glue). Scratch code: `docs/checks/B3_checks/` (numpy only, `/tmp/b3` originals; `lp.py` is my own barrier LP solver since scipy is absent). Independence: nothing uses the ported strip lemma. No `.lean` file touched, no `lake build` run.
+Scope: improve `β <= (4/3)^(1/4) = 1.0746` (BetaStrip, `B2_strip_expectation.md`) by reusing the proved BetaStrip machinery (sorted augmented walk `walk_le`, edge sums `edgeSum k f`, generic product-weight expectations `expect_pairSum/startSum/endSum/emptySum`, `Ystrip_*`, `Ycen_*`, `kSeq`, `tendsto_kr`, final glue). Numerics used throwaway numpy scripts that are not included, including a small barrier LP solver written because scipy was absent. Independence: nothing uses the ported strip lemma. No `.lean` file touched, no `lake build` run.
 
 ## 0. Verdict (numbers)
 
@@ -36,7 +36,7 @@ Limit. Put `t = s/(nw)`. Then `(1-wt)^{n-2} -> e^{-s}`, `n(n-1) w/(nw) ~ n`, `sq
 
 Every connector/virtual/boundary item is `O(1)`: connectors `1-w`, wrap `<= √2`, boundary edges `S + S_E`. The `n+k` edge count is irrelevant at first order (the `k` boundary edges are `O(√n)` edges of length `O(n^{-1/2})`).
 
-Numerics (`B3_checks/lim2.py`, composite Gauss, three refinements agree to 1e-10):
+Numerics (composite Gauss, three refinements agree to 1e-10):
 
 | `c^2` | 2.5 | 3.0 | 3.0078 (opt) | 3.5 | 4.0 |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Alternative bases tested: exponentials `x + Σ_j (α_j + β_j y + γ_j y^2) e^{-
 `min_c f(c) = 0.921159` is the true limit of this scheme. Two ways to state it:
 * As a symbolic bound `β <= min_c f(c)` with `f` the 2-D integral: needs (a) a non-product pair formula `∫∫_{same strip, τ<τ'} F(τ'-τ, y'-y)` for `F = sqrt(t^2+u^2)` (new joint change of variables, +150) and (b) `R/√n -> f(c)` by dominated convergence (`(1-s/n)^{n-2} -> e^{-s}`, domination `e^{-s/2}`-type, substitution `t = s/(nw)`), +400-600, plus boundary terms (already `O(1)`), plus `limsup` glue. About 700-1000 lines on top of BetaStrip, and the result has no numerical content without (c).
 * As a number `<= 0.922`: needs bounding `f(c)` numerically by `0.922`. With hats this needs an x-grid of mesh `~0.1` up to 6 and a T majorant of degree `>= 6` or ~20 T nodes (cells table: 56x8 gives 0.9237, 225 nodes 0.9257 with uniform grids). At least hundreds of node/coefficient numerals and a heavy numeric `norm_num`; the earlier "2000+ lines" guess is about right.
-Honest verdict: (a) the exact constant is out of reach as a numeric theorem; reaching `0.93` (cubic/quartic T, 8+ nodes) is possible at +300-500 lines on top of F5 but with a growing numeric-lemma risk; (b) best intermediate F5, 0.9451 (state as `β <= 0.946`), ~1250 lines; (c) recommended plan: skeleton F5 on top of BetaStrip with node-generic pointwise lemma, independent statement review, then a prove swarm; keep the L1 and Jensen theorems as they are.
+Verdict: (a) the exact constant is out of reach as a numeric theorem; reaching `0.93` (cubic/quartic T, 8+ nodes) is possible at +300-500 lines on top of F5 but with a growing numeric-lemma risk; (b) best intermediate F5, 0.9451 (state as `β <= 0.946`), ~1250 lines; (c) recommended plan: skeleton F5 on top of BetaStrip with node-generic pointwise lemma, independent statement review, then a prove swarm; keep the L1 and Jensen theorems as they are.
 
 ## 7. Adversarial re-read of my own claims
 
@@ -148,4 +148,4 @@ Honest verdict: (a) the exact constant is out of reach as a numeric theorem; rea
 * A7 "fine x-grid floor / degree-4 numbers" come from my barrier LP with 801 y-grid points and finite x-nodes; the degree-4 rows were not independently certified (rounding not done); treat 0.931 as indicative.
 * A8 the LP "free signs" `0.9617` and the high-degree rows (`degG = 8`: 56.7) show numerical breakdown of the moment-polynomial LP; not used in any claim above except as a labelled indicative number.
 * A9 `E T = 1/3`, `E T^2 = 1/6` for `T = |U-V|` and `E y = c_n/4`, `E y^2 = c_n^2/12` for the centre offsets: agree with proved `Ystrip_abs/sq` (`1/(3k^2)`, `1/(6k^3)`) and `Ycen_abs/sq` (`1/(4k)`, `1/(12k^2)`) after the factor `w` of the strip sum.
-* A10 No mathematical gap found in F5. Honest uncertainties: the size of items 4 and 6 of section 4.
+* A10 No mathematical gap found in F5. Uncertainties: the size of items 4 and 6 of section 4.

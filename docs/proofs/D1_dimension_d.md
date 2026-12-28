@@ -2,7 +2,7 @@
 
 Adaptation of M4 (Poisson-free route) to iid UNIFORM points on [0,1]^d, Euclidean norm. Uniform cube only; no densities, no rates.
 Notation: alpha = (d-1)/d, theta = 1/(2d), L_n = L(X_1..X_n), a(n) = E L_n, g(n) = a(n)/n^alpha, Q = [0,1]^d.
-All numbers in the "Checks" column/section were computed with `python3 -I` / a C 2-opt program in `/tmp/d1num` (scratch, not shipped).
+All numbers in the "Checks" column/section were computed with `python3 -I` / a C 2-opt program in `a scratch directory (not included)`.
 
 ## 0. Result
 
@@ -27,7 +27,7 @@ L(x) <= sum_j L(x^j) + C'_d m^(d-1), **C'_d = 2(1+sqrt d)**.
 Proof (as M4). Snake order s on the m^d cells: s(a, r) = a m^(d-1) + (r's snake index, reversed if a is odd), by recursion on d; consecutive cells differ by one unit step, so centre distance = 1/m, hence by the triangle inequality `|c_j - c_j'| <= |s j - s j'|/m` (induction on d; case a = a', a' = a+1, a' >= a+2; uses m^(d-1) >= 1+(d-1)(m-1)). Merge nonempty cells in snake order by G3: cost 2 sum_k |x^(k) - x^(k+1)| <= 2[(m^d - 1)/m + (r-1) sqrt d/m] <= 2(1+sqrt d) m^(d-1), r <= m^d.
 Checks: snake has unit steps and `l1 <= |index diff|` (d = 2,3,4, m <= 5, exhaustive); adversarial corner placement of all representatives gives sums 3.24/4.91/6.97 (d = 2, m = 2,3,4) and 8.15/18.1/33.5 (d = 3), all below (1+sqrt d)(m^d-1)/m; exact-tour (Held-Karp) test of G4, d = 2,3, n <= 10: slack >= 4.8 over 120 random cases.
 **Lean-friendlier variant (no parity bookkeeping).** Only the Lipschitz property of the index is used, and `cells_induction` never uses injectivity of `s`. Take a real index psi(j) = sum_i w_i j_i with last coordinate fastest: w_d = 1/m, w_i = 1/m + (d-i)(m-1)/m + (m-1) sum_{l>i} w_l. First differing coordinate i gives psi' - psi >= w_i - (m-1)W_i >= 1/m + (d-i)(m-1)/m >= dist (l1 >= l2); proof is a 10-line sum estimate, no casework. Range psi_max <= 2 m^(d-1) (closed form r_3 = 2 - 3/m^2 + 1/m^3; checked d <= 8, m < 200; a crude induction gives <= 7), so C'_d = 2(2+sqrt d) in place of 2(1+sqrt d). Constants are irrelevant for existence. Exhaustively verified (d = 2,3,4, m = 2,3,4).
-- Lean: `cells_induction` is already abstract in `s` and `hs`; change `Fin m × Fin m` -> `Fin d → Fin m`, `sqrt 2` -> `sqrt d`, `s : cells → ℕ` -> `ℝ` (or keep ℕ with the snake), `m` -> `m^(d-1)`. The only genuinely new piece is the d-dimensional index lemma replacing `snake_lip_le` (~120 lines). **Generalise in place: yes, ~150 new + ~100 edited.**
+- Lean: `cells_induction` is already abstract in `s` and `hs`; change `Fin m × Fin m` -> `Fin d → Fin m`, `sqrt 2` -> `sqrt d`, `s : cells → ℕ` -> `ℝ` (or keep ℕ with the snake), `m` -> `m^(d-1)`. The only new piece is the d-dimensional index lemma replacing `snake_lip_le` (~120 lines). **Generalise in place: yes, ~150 new + ~100 edited.**
 
 ### 1.3 NNTail (P1, P1')
 **P1_d.** k >= 1, z in Q, X_1..X_k iid U: E d(z;X)^2 <= C_d^2 k^(-2/d), C_d^2 = d(4d+2); hence E d <= C_d k^(-1/d).
@@ -69,7 +69,7 @@ Check (2-opt tours as proxy for L, 60-400 trials): measured variance 0.09-0.16 (
 ### 1.9 AlmostSure (T3_d), the k^2 vs k^d question
 Chebyshev: P(|L_n - a(n)| > eps n^alpha) <= V n^((d-2)/d) / (eps^2 n^(2-2/d)) = **V/(eps^2 n)** for every d: the exponents cancel exactly. Along n = k^2 this is V/(eps^2 k^2), summable; Borel-Cantelli over eps = 1/j gives L_{k^2}/k^(2 alpha) -> beta a.s.
 Sandwich for k^2 <= n < (k+1)^2 (L monotone by G1): L_{k^2}/(k+1)^(2alpha) <= L_n/n^alpha <= L_{(k+1)^2}/k^(2alpha); both ends -> beta because ((k+1)/k)^(2 alpha) -> 1. L^2: E(L_n/n^alpha - beta)^2 <= 2V/n + 2(g(n)-beta)^2 -> 0.
-**Conclusion: k^2 works unchanged for all d >= 2; n = k^d also works (sum k^(-d) < infinity, ratio ((k+1)/k)^d -> 1) but is not needed.** Any n_k with sum 1/n_k < infinity and n_{k+1}/n_k -> 1 suffices. Honest note: the d >= 3 variance is NOT bounded, yet the Chebyshev tail is still O(1/n) because the normalisation n^alpha grows faster than the standard deviation n^((d-2)/(2d)); nothing is lost.
+**Conclusion: k^2 works unchanged for all d >= 2; n = k^d also works (sum k^(-d) < infinity, ratio ((k+1)/k)^d -> 1) but is not needed.** Any n_k with sum 1/n_k < infinity and n_{k+1}/n_k -> 1 suffices. Note: the d >= 3 variance is NOT bounded, yet the Chebyshev tail is still O(1/n) because the normalisation n^alpha grows faster than the standard deviation n^((d-2)/(2d)); nothing is lost.
 - Lean: `tendsto_div_sqrt_of_monotone_sq` generalises to `n^alpha` (pure analysis; `((k+1:ℝ)/k)^(2α) -> 1`); `ae_tendsto_div_k_sq` and `tendsto_L2_of_expectation_limit` change only exponents and the variance hypothesis. **In place: yes; ~100 lines.**
 
 ### 1.10 Main
@@ -97,15 +97,15 @@ Carrier: `Pt d := Fin d → ℝ` with explicit `euclidDist` (sqrt of sum), measu
 | Variance | `variance_le_sum_integral_sq_sub` | ~60 |
 | AlmostSure, Main | sandwich, law transfer | ~160 |
 
-Total about 2300 lines touched, 600-700 genuinely new. Order: Defs/TourGeom -> (CellSubadd, NNTail) in parallel -> Growth, Stratify -> Binomial -> ACL -> Variance -> AlmostSure -> Main. Freeze statements first: P1_d, G4_d, P2 (ii),(iii), P3 consequence, P4_d, ACL' normal form; the analysis layer (ACL', P4 given growth hypotheses, sandwich) can be done and tested with `d` abstract before any geometry.
+Total about 2300 lines touched, 600-700 new. Order: Defs/TourGeom -> (CellSubadd, NNTail) in parallel -> Growth, Stratify -> Binomial -> ACL -> Variance -> AlmostSure -> Main. Freeze statements first: P1_d, G4_d, P2 (ii),(iii), P3 consequence, P4_d, ACL' normal form; the analysis layer (ACL', P4 given growth hypotheses, sandwich) can be done and tested with `d` abstract before any geometry.
 Staged fallbacks: F1_d ACL' + algebra (small); F2_d P4_d with growth as hypotheses (medium); F3_d TourGeom port; F4_d full T1_d; F5_d T_d.
 
 ## 4. Pitfalls
 - ℕ-division in exponents: write `((d:ℝ)-1)/d`, `(d:ℝ)^(-1)`; `d - 1` in `m^(d-1)` is fine as ℕ since d >= 2.
-- `Fin d → ℝ` has the sup norm: never use `dist`; only `euclidDist` (as `Pt` today). `toE` bridge needed for the statement's honesty (FAITHFULNESS.md pattern).
+- `Fin d → ℝ` has the sup norm: never use `dist`; only `euclidDist` (as `Pt` today). `toE` bridge needed for statement faithfulness (FAITHFULNESS.md pattern).
 - Exponent bookkeeping: the error exponent is alpha - theta (not 1/4); check d >= 2 inequalities `3/4 - 1/d <= alpha - theta` and `alpha - theta >= 0`. Use one `rpow` normal form; prove monotonicity/comparison lemmas once.
 - m = 1: `Bin(n, 1)` degenerate (p = m^(-d) = 1); P4 is then trivial (n = kappa). `cellProb` clamps; keep the m = 1 case separate.
-- The Holder step is the one place where M4's argument genuinely changes for d >= 3; do not try to salvage with N^alpha <= N.
+- The Holder step is the one place where M4's argument changes for d >= 3; do not try to salvage with N^alpha <= N.
 - Coverage threshold is kappa (d kappa)^d, not 4 kappa^3.
 - Constants: nothing depends on their size; do not optimise (lex index 2(2+sqrt d) vs snake 2(1+sqrt d); box vs ball).
 - Variance grows for d >= 3: keep the hypothesis as `V * n^((d-2)/d)`, not `V`; summability of Borel-Cantelli depends on the exact cancellation `n^((d-2)/d - 2 alpha) = n^(-1)`.

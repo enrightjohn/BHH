@@ -1,6 +1,6 @@
 # S1: Steiner tree length, `S_n/sqrt n -> beta_S` a.s. and in L^2 (paper proof + Lean plan)
 
-Track S, item 1 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Numerics: `docs/checks/S1_check.py` (`python3 -I`, numpy only, ~1 min).
+Steiner tree track. The numerics used a throwaway numpy script (about a minute) that is not included.
 
 **Verdict.** Everything is a thin variant of the proved TSP route; no new analysis or probability. All heavy lemmas (ACL, binomial inequality, Efron-Stein, NN tail, coupling, Chebyshev/Borel-Cantelli, monotone sandwich, snake geometry) are already functional-agnostic and are imported unchanged. New: a tree-gluing lemma for MST, the Steiner definition with its 7 elementary properties, and ~600 lines of copy-modified glue. Estimate ~1.4k Lean lines (1.2-1.8k), risk low; the only fiddly part is graph/index plumbing (Fintype-indexed MST, reindexing).
 

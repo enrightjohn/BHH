@@ -16,7 +16,7 @@ All existing machinery gives `L <= (sum of cell tours) + const*m` (upper bound o
 An UPPER bound `a_n <= beta sqrt n + err` does not follow, and cannot: any non-increasing `g` with limit `beta` (e.g.
 `g(n) = beta + 1/log log n`) satisfies `g(n) <= g(kappa)` for `n >= kappa`, hence every inequality of the above form
 (and the monotone/growth inputs, which are also compatible with slowly decreasing `g`). So rates for `limsup g - beta`
-need a genuinely new ingredient: a reverse (superadditive) inequality, i.e. a boundary functional
+need a new ingredient: a reverse (superadditive) inequality, i.e. a boundary functional
 `L_B` with `L_B(square) >= sum_cells L_B(cell)` and `L_B <= L <= L_B + O(boundary)` (Rhee, Steele, Alexander, Yukich).
 Not in the repo; I estimate 1500-3000 Lean lines (new tour-with-contracted-boundary definition, measurability,
 Efron-Stein-compatible, coupling). Do not start.

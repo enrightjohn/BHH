@@ -100,7 +100,7 @@ Total about 4000 lines (day-1 block 2200, day-2 block 1800).
 
 ## 5. Verdict
 - Upper half is light: the false reverse inequality is not needed at all (D-TV makes limsup monotone in TV distance, and step densities reuse P3/G4). Variance is easier than uniform (packing), contrary to the worry.
-- One swarm-day: D-Var, AlmostSureGen, D-TV, StratifyW, D-step^+, D-grid, D-up. Result: a.s. limsup L_n/sqrt n <= beta int sqrt f, new in Lean. Risk moderate (TV coupling construction, StratifyW refactor, D-grid). About 2200 lines.
-- Second swarm-day (plausible, not certain): D-PS, D-SA, D-step^-, final assembly. About 1800 lines. D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou (about 600 lines), non-sharp.
-- Honest total: 2 swarm-days for the full a.c. theorem, 3 if SA fights back. Poissonisation avoided throughout.
+- First batch: D-Var, AlmostSureGen, D-TV, StratifyW, D-step^+, D-grid, D-up. Result: a.s. limsup L_n/sqrt n <= beta int sqrt f, new in Lean. Risk moderate (TV coupling construction, StratifyW refactor, D-grid). About 2200 lines.
+- Second batch (plausible, not certain): D-PS, D-SA, D-step^-, final assembly. About 1800 lines. D-PS is clean (lists, pigeonhole); D-SA bookkeeping is the one real risk. If it fails, fallback with no loss of the upper theorem: nearest-neighbour lower bound liminf >= (1/(2 sqrt(2 pi))) int sqrt f needs Lebesgue differentiation + Fatou (about 600 lines), non-sharp.
+- Total: 2 work sessions for the full a.c. theorem, 3 if D-SA is harder than expected. Poissonisation avoided throughout.
 - Cleanest intermediate theorems, each new: D-Var (law-free Var L_n <= 32), D-TV (sqrt-TV Lipschitz), D-PS, D-SA, D-step, D-up.

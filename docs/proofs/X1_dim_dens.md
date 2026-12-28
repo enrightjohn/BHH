@@ -1,7 +1,7 @@
 # X1: BHH for densities in dimension d >= 2 (Dim x Dens): paper proof + Lean plan
 
 Combines `BHH/Dim` (cube `[0,1]^d`, exponent `alpha = (d-1)/d`) with `BHH/Dens` (densities via TV coupling, step densities, path closing PS, separated superadditivity SA). Nothing here is typechecked; statements are candidates for a skeleton + review pass.
-Notation: `Q = [0,1]^d`, `L` = `Dim.euclidTourLength`, `a(n) = Dim.expectedTourLength d n`, `c_S = stripConst d`, `lawTour mu n = E_{mu^n} L`, `S_m = (1/m) sum_j w_j^alpha`. Numerics: `/tmp/x1num/t1..t4.py` (`python3 -I`, scratch, not shipped).
+Notation: `Q = [0,1]^d`, `L` = `Dim.euclidTourLength`, `a(n) = Dim.expectedTourLength d n`, `c_S = stripConst d`, `lawTour mu n = E_{mu^n} L`, `S_m = (1/m) sum_j w_j^alpha`. Numerics: throwaway scripts (not included).
 
 ## 0. Result
 
@@ -71,7 +71,7 @@ General `f`: reverse roles in 2.3 (`S_m >= powInt f - (2TV)^alpha`).
 | `StepLower` | pointwise ring lemma, expectation, `integral_pow_binomial_ge`, `liminf_step_ge` | Dens.FutureAux_F2LS, SB, Future | 700 |
 | `Future`, `Final` | `liminf_density_ge`, glue, `bhh_density_dim`, unconditional, non-vacuity | Dens.Future/Final | 350 |
 
-Total about 4900 to 5500 lines. Upper half (through `UpperDensity`) about 3000 and needs neither PS nor SA: it gives a.s. `limsup L_n/n^alpha <= beta powInt f` alone, the fallback if the lower half stalls. Calibration: `Dens` (about 4.5k lines) was produced in the D+F swarm window of the logbook (03:10-04:30 with Dim); X1 is a fork of the same shape, so expect a comparable window, plus critic rounds. Not a promise.
+Total about 4900 to 5500 lines. Upper half (through `UpperDensity`) about 3000 and needs neither PS nor SA: it gives a.s. `limsup L_n/n^alpha <= beta powInt f` alone, the fallback if the lower half stalls. Calibration: `Dens` (about 4.5k lines) was produced in a comparable single working window; X1 is a fork of the same shape, plus critic rounds. Not a promise.
 
 ## 4. Pitfalls
 - `Pt d = Fin d -> R` has the sup metric: use `euclidDist` only; cube cell index `Fin d -> Fin m`, half-open cells (`Ico`) for the partition, boundaries are null.
@@ -81,7 +81,7 @@ Total about 4900 to 5500 lines. Upper half (through `UpperDensity`) about 3000 a
 - PS/SA statements at universe 0 as in `Future` (`SepSuper` hypothesis trick) to avoid universe trouble in the expectation wrapper.
 - Constants (`c_PS = 2d/(d-1)`, `C_d`, `16 d`) are self-derived; critic should re-derive the PS cost sum and the SA optimization, not trust the numerics.
 
-## 5. Honest status and open items
+## 5. Status and open items
 - Paper proofs above are complete at the level of D1/D2, but only one independent derivation exists (mine); all numerics are random small instances or exact sums and test for violations, not sharpness. No Lean typechecking was done.
 - Real new risk: PS counting (replaced `floor sqrt` by integer `g^d < k`, no real roots) and SA bookkeeping in `Fin d` types (cyclic blocks, empty/singleton classes, duplicate points); the d-specific parts are small, the port of 392+544 lines is the cost.
 - Open (outside X1): singular part of `mu` (limit uses only the a.c. density), unbounded support, rates, value of `beta_d`, the `d = 2` bridge, kernel replay.

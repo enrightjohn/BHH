@@ -55,7 +55,7 @@ Obtained from T4 + E5 for bounded f, then truncation (Section 2.9). `Measurable 
 
 **T8 (non-vacuity / constant sanity, Bernoulli).** Ω = Bool, `μ i = (1/2)(δ_true + δ_false)`, `f x = #{i | x i = true}` (as ℝ), c ≡ 1. Then BD f c, `Var f = n/4` (so T7 is an equality), `E exp(t(f − n/2)) = cosh(t/2)^n ≤ exp(n t²/8)` (T2 with `Σ c²/4 = n/4`), ES_i f = 1/4 for each i (T4 equality). Guards constants and the 1/2 factor.
 
-Remark (honest scope). T2/T3 give an O(1) tail for L_n/√n in BHH (c_i = 2√2, S = 8n, tail exp(−δ²/4) at ε = δ√n), so they do NOT give a.s. convergence; T5/T5' is the BHH-facing API (Var L_n ≤ C). T2/T3 are an independent deliverable (Mathlib lacks McDiarmid; auto-res/lean-rademacher has one, Lean ~4.32, usable as a cross-check). Not in M1: a.e.-measurable variants, Poisson/Poincaré, Bousquet/Kutin refinements.
+Remark (scope). T2/T3 give an O(1) tail for L_n/√n in BHH (c_i = 2√2, S = 8n, tail exp(−δ²/4) at ε = δ√n), so they do NOT give a.s. convergence; T5/T5' is the BHH-facing API (Var L_n ≤ C). T2/T3 are an independent deliverable (Mathlib lacks McDiarmid; auto-res/lean-rademacher has one, Lean ~4.32, usable as a cross-check). Not in M1: a.e.-measurable variants, Poisson/Poincaré, Bousquet/Kutin refinements.
 
 ## 2. Proofs
 

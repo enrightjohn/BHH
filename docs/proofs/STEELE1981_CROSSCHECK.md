@@ -1,6 +1,6 @@
 # Cross-check against Steele (1981)
 
-Source: J. M. Steele, *Subadditive Euclidean functionals and nonlinear growth in geometric probability*, Ann. Probab. 9 (1981) 365–376 (`docs/refs/Steele.1981.pdf`, local only). I read all 12 pages and compared its theorems with our Lean statements and the swarm's proof docs.
+Source: J. M. Steele, *Subadditive Euclidean functionals and nonlinear growth in geometric probability*, Ann. Probab. 9 (1981) 365–376 (the PDF is not in the repository). This note compares its theorems with our Lean statements and the proof docs.
 
 ## Statement match
 | Steele | Content | Ours | Verdict |

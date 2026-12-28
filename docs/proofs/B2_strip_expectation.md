@@ -1,6 +1,6 @@
 # B2: strip expectation route, `β <= 2/sqrt 3` (1.1547) and `β <= (4/3)^(1/4)` (1.0746)
 
-Status: paper proof, no Lean written. Scratch checks: `docs/checks/B2_checks/{check,bounds}.py` (`python3 -I`, numpy only; copies of `/tmp/b2`).
+Status: paper proof, no Lean written. Numerical checks were done with throwaway numpy scripts that are not included.
 Independence: nothing here uses `TourGeomAux_strip.lean`, `euclidTourLength_unitSquare_le`, `expectedTourLength_le_strip`. The only external input is the existing limit `a_n/sqrt n -> β` (`Beta.tendsto_expectedTourLength_of_isBHHConstant`, itself strip-free).
 
 ## 0. Verdict
@@ -119,7 +119,7 @@ Every simulated value is below its bound; sim `E Σ Δτ^2 = 0.57-0.58`, `E Σ �
 * NOT reused: `TourGeomAux_strip`, `expectedTourLength_le_strip`, `euclidTourLength_unitSquare_le`, `CellSubadd` snake (grid-cell machinery, different tour; could serve as a style guide only), `Stratify` (2D cells; not needed).
 * Add the new theorem to `docs/audit/strip_independence_check.lean` (axiom/dependency check that nothing imports the ported lemma).
 
-## 9. Step list in dependency order (honest Lean-line estimates)
+## 9. Step list in dependency order (Lean-line estimates)
 
 Common core:
 1. `strip`, `τ`, augmented family, key type `ℕ ×ₗ ℝ`, `D` event, a.e. distinctness. (200)
@@ -148,7 +148,7 @@ Reduce risk by proving steps 2-3 and F1 first against a toy statement (e.g. `E |
 
 ## 11. Adversarial re-read (findings)
 
-* G1: the real tour is `<=` the augmented walk requires every virtual point be an honest point of the plane: yes (all in the unit square), so the wrap edge `<= sqrt 2` is justified; `(c_j)` lies strictly inside the strip even for the clipped top strip.
+* G1: the real tour is `<=` the augmented walk requires every virtual point be an actual point of the plane: yes (all in the unit square), so the wrap edge `<= sqrt 2` is justified; `(c_j)` lies strictly inside the strip even for the clipped top strip.
 * G2: `|P| = n + k` needs distinct keys within a strip (else a point can have several successors): `D` is a genuine a.e. event; the Cauchy-Schwarz constant `n+k` is deterministic only on `D`. OK since the bound is integrated over `D` a.e.
 * G3: pair labelled sum has `n(n-1)` ordered pairs but the region `τ_a < τ_b` keeps one orientation, so each unordered adjacent pair counted once; the integral `∫_0^1 (1-t)(...)` carries the `(1-t)` factor from `{τ < τ'}`. Verified against simulation (`A`, `H` agree), so no factor-2 slip.
 * G4: `E Σ Δτ^2` is `O(1)` (about 0.577), not `O(n)`; the full-tour scale comes from `M = n + k` in Cauchy-Schwarz. Not a gap, but easy to misread: the bound is `sqrt(M · (A+H))`, `A + H = O(1)`.

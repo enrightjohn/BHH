@@ -4,7 +4,7 @@ import BHH.Steiner.Main
 import BHH.ClarkEvans.Main
 
 /-!
-# Beta bounds, step 0: strip-free limit statements (B-batch, `docs/reviews/SKELETON_B.md`)
+# Beta bounds, step 0: strip-free limit statements (B-batch)
 
 `exists_tendsto_expectedTourLength_div_sqrt`, `Dens.tendsto_expectedTourLength_of_isBHHConstant`,
 `steiner_existence`, ... all depend (as proof terms) on the ported strip lemma

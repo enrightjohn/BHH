@@ -50,7 +50,7 @@ The bounds in `Beta*`, `BetaStrip`, `BetaHat` are our own derivations and do not
 ## Open items
 - The value of `beta`. The exact strip scheme gives `0.9212`; the proved upper bound is `0.946`; the lower bound `5/8` is limited by the second-neighbour argument.
 - Two-sided rates (only the one-sided bias and lower tail are proved); the sharp borderline moment condition.
-- Upstreaming McDiarmid and Efron-Stein to Mathlib (`docs/audit/MATHLIB_PR_NOTES.md`).
+- Upstreaming McDiarmid and Efron-Stein to Mathlib ([MathlibConcentration](https://github.com/enrightjohn/MathlibConcentration)).
 - Statement faithfulness was checked by review (`docs/audit/FAITHFULNESS*.md`), not by a formal spec.
 
 ## Credits and license

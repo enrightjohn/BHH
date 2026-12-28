@@ -1,6 +1,6 @@
 # Axiom / replay audit (2026-12-27)
 
-Toolchain `leanprover/lean4:v4.38.0-rc2`. Scratch files: `/tmp/bhh_verify/audit.lean`, `audit2.lean`.
+Toolchain `leanprover/lean4:v4.38.0-rc2`. The audit scripts were throwaway files and are not included.
 
 **Build:** `lake build BHH` succeeds (18529 jobs), no "declaration uses sorry" warnings.
 

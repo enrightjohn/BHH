@@ -1,6 +1,6 @@
 # Hygiene / axiom audit (2026-12-27)
 
-`lake build BHH` OK (18593 jobs); `lake build BHH.Dens.Final` OK. Script: `/tmp/bhh_verify/audit2.lean`.
+`lake build BHH` OK (18593 jobs); `lake build BHH.Dens.Final` OK. 
 
 **Axioms.** `#print axioms` on 26 headline theorems (Main, Dim, Dens incl. `bhh_density`,
 `bhh_density_unconditional`, MST, NNLower, `nnCost_le`, McDiarmid, Efron-Stein): all only

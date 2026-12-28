@@ -1,6 +1,6 @@
 # T1: moment ladder, complete convergence, sub-exponential tail of L_n (paper proof + Lean plan)
 
-Route A of `ThesisNotes/projects/BHH/scout_F1_tail.md`: Efron-Stein (comparison form, already proved) applied to powers of Z-m. No new probability theory. Self-derived; every constant below is explicit and was checked numerically (`T1_pointwise_check.py`, see Section 5).
+Route A: Efron-Stein (comparison form, already proved) applied to powers of Z-m. No new probability theory. Self-derived; every constant below is explicit and was checked numerically (`T1_pointwise_check.py`, see Section 5).
 
 ## 0. Notation
 
@@ -79,25 +79,25 @@ Reused: `variance_le_sum_integral_sq_sub`, `variance_euclidTourLength_le_gen`, `
  `theorem summable_prob_dev (μ) (hμ) (β) (hβ : Tendsto (fun n => (∫ x, euclidTourLength x ∂Measure.pi (fun _ : Fin n => μ)) / √n) atTop (𝓝 β)) (ε : ℝ) (hε : 0 < ε) : Summable fun n => (Measure.pi fun _ : Fin n => μ).real {x | ε < |euclidTourLength x / √n - β|}`
  `theorem ae_tendsto_array (…) {Ω} (P) [IsProbabilityMeasure P] (X : ∀ n, Ω → (Fin n → Pt)) (hX : ∀ n, Measurable (X n)) (hlaw : ∀ n, P.map (X n) = Measure.pi fun _ => μ) : ∀ᵐ ω ∂P, Tendsto (fun n => euclidTourLength (X n ω) / √n) atTop (𝓝 β)`
  Instances: `μ = unitSquareMeasure` with `bhh_existence`; `μ = dens f` with `bhh_density_unconditional` (hbeta from D-main).
-Size: S0 + S0' about 250-300 lines; S1 adds about 250. One swarm-day total, as in the scout.
+Size: S0 + S0' about 250-300 lines; S1 adds about 250. One work session in total, as in the scout.
 
-## 5. Numerical check (`docs/checks/T1_pointwise_check.py`, exact TSP by brute force, n <= 8)
+## 5. Numerical check (exact TSP by brute force, n <= 8)
 - 1500 point sets (uniform, 2-cluster, 4 corners with ties, close pairs): (D1) 0 <= delta_i <= 2 d_i, delta_i <= b, packing sum d_i^2 <= 8 all hold; max sum delta_i^2 observed = 16 (bound 32).
 - (P): 90000 (point set, a in [-30,30], k <= 12) checks plus 300000 adversarial (delta_i in [0,b], sum <= 32, including four delta_i = b where sum = 32 exactly): 0 violations.
 - (K) exact rational arithmetic for k = 2..2000: 0 violations; max (1-1/k)^(2k) = 0.135 <= 1/4. Iterating the recursion (*) with equality from N_1 = 4 sqrt 2: N_k/k <= 5.657 for k <= 400 (so 7 has slack); E a^4 bound 10240.
 - Tail rounding (4 * 2^(-t/7) vs (7k/t)^(2k), k = floor(t/14)): 0 violations on t in (0,1000).
 - Monte Carlo n = 7 uniform: E a^2 = 0.13, E a^4 = 0.05, so C_4 is far from sharp (only the form matters).
 
-## 6. Pitfalls and honesty
+## 6. Pitfalls
 - Use the SAME m for Z and Z_i (g_i = (Z_i - m)^k); centring Z_i at E Z_i breaks (D4).
 - n >= 2 guard (G2 and packing need n-1 >= 1); n <= 1 trivial.
 - k odd: E a^k can be negative; use |E a^k| <= E|a|^k before Lyapunov.
 - Lyapunov step k -> 2k-2 needs k >= 2; k = 2 is equality-type (E a^2 = N_1^2). The base k = 1 must come from D-Var, not from (*).
 - Minkowski with the constant b needs a PROBABILITY measure (||b||_p = b).
-- The ladder loses a factor k per step (ES on a^k gives k^2 where a Gaussian would need k): the honest ceiling is exp(-t/C), NOT exp(-t^2/C). Gaussian upper tail needs the entropy method (scout Route B, 2-4 days); two-sided Gaussian is Rhee-Talagrand (multi-week). If the thesis cites a Gaussian tail, S1 is a weaker substitute and needs approval (no-deviation rule).
+- The ladder loses a factor k per step (ES on a^k gives k^2 where a Gaussian would need k): the ceiling is exp(-t/C), NOT exp(-t^2/C). Gaussian upper tail needs the entropy method (scout Route B, 2-4 days); two-sided Gaussian is Rhee-Talagrand (multi-week). If the thesis cites a Gaussian tail, S1 is a weaker substitute and needs approval (no-deviation rule).
 - S0'/S1 are for the sample alone; the array statement uses only Borel-Cantelli, hence no coupling between n's. For nested samples the existing a.s. theorem already holds.
 - hbeta is a hypothesis of S0' (and of the corollary of S1): the tail concerns L_n - E L_n; centring at beta*sqrt n needs |E L_n - beta sqrt n| = o(sqrt n) only, no rate.
 - Dimension d (not proved here): delta_i <= 2d_i, sum delta_i^2 <= 4 (sum d_i^d)^(2/d) n^(1-2/d) <= C n^(1-2/d) =: v_n (Holder + packing); same ladder with 32 -> v_n gives E a^4 <~ v_n^2 (b is lower order for v_n >= 1), P(|L_n/n^((d-1)/d) - beta| > eps) <~ n^(-2): summable. Needs the Dim packing lemma (`sum d_i^d <= C`), check before relying on it.
 
 ## 7. Verdict
-Paper proofs complete with explicit constants: S0 (C_4 = 10240, any law on S), complete convergence (needs only hbeta), S1 (||Z-m||_{2k} <= 7k, P(|Z-m| >= t) <= 4*2^(-t/7)). All reduce to the proved `variance_le_sum_integral_sq_sub`, the proved deterministic inputs D1-D3, and elementary real inequalities. No Mathlib gap. Feasible in one swarm-day (about 500 Lean lines); main risk is `eLpNorm`/`rpow` bookkeeping, not mathematics. Not a path to Gaussian concentration.
+Paper proofs complete with explicit constants: S0 (C_4 = 10240, any law on S), complete convergence (needs only hbeta), S1 (||Z-m||_{2k} <= 7k, P(|Z-m| >= t) <= 4*2^(-t/7)). All reduce to the proved `variance_le_sum_integral_sq_sub`, the proved deterministic inputs D1-D3, and elementary real inequalities. No Mathlib gap. Feasible in one work session (about 500 Lean lines); main risk is `eLpNorm`/`rpow` bookkeeping, not mathematics. Not a path to Gaussian concentration.

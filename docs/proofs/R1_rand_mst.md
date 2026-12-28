@@ -1,6 +1,6 @@
 # R1: random Euclidean MST, `MST_n/sqrt n -> beta_MST` a.s. and in L^2 (paper proof + Lean plan)
 
-Track M, item 3 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Python checks: `docs/checks/R1_checks/chk1..8.py` (`python3 -I`, numpy only).
+Random MST track. The numerical checks used throwaway numpy scripts that are not included.
 
 **Verdict.** Mathematically sound, and SIMPLER than the scout thought: the deletion bound is `|MST(x) - MST(x_{-j})| <= 6 d_j` with `d_j` the plain nearest-neighbour distance (no cone-NN distance, no second neighbour as in Clark-Evans). The binomial step is also easier than for TSP (a global Lipschitz bound replaces monotonicity, no `kappa^{1/4}`). Medium difficulty; ~2.8-3.3k Lean lines, hard part `Delete.lean` (~450). Proof is exact for ties and duplicates.
 
@@ -68,7 +68,7 @@ Exactly Clark-Evans 2.5 with `D^l = d(X_l; X_{<l})` in place of the second-neigh
 2. "P4 needs a two-sided version for `N < kappa` (+150)": a single global Lipschitz bound handles both sides and removes the `kappa^{1/4}` loss.
 3. "Cone lemma with tree edge exchange in `IsTree` (400-600)": exchange is done on connected edge sets (M0), no `IsTree` API. Effort moves to the reindex/`Sym2` plumbing.
 
-## 4. Numerical checks (all pass; `R1_checks/`)
+## 4. Numerical checks (all pass)
 | Check | Result |
 |---|---|
 | L-merge `M(x) <= M(x_{-j}) + d_j` (chk1; unif, grid ties, duplicates, hex patches, clusters, star of 5-8 points; 9000 cases) | 0 violations |
