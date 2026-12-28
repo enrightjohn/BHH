@@ -2,7 +2,23 @@
 
 Lean 4 + Mathlib (`leanprover/lean4:v4.38.0-rc2`) formalization of the Beardwood-Halton-Hammersley (BHH)
 theorem for the random Euclidean TSP, with the concentration and tour-geometry results it needs.
-Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). New here? Start with the plain-English explainer with figures, [docs/bhh/README.md](docs/bhh/README.md), then the reading guide, [docs/GUIDE.md](docs/GUIDE.md).
+Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). New here? The explainer below has the picture; the reading guide is [docs/GUIDE.md](docs/GUIDE.md).
+
+## The theorem in one picture
+
+Drop `n` points uniformly at random in a unit square, and let `L_n` be the length of the shortest closed tour through all of them (the travelling salesman problem). More points means a longer tour, but the points also get closer together, and `L_n` grows like `√n`. The Beardwood–Halton–Hammersley theorem (1959) says there is a constant `β` with
+
+    L_n / √n  →  β      (almost surely, and in mean square)
+
+Nobody knows the exact value of `β`. This repository proves in Lean that the limit exists, and brackets `β` between `5/8` and `0.946`.
+
+![tours growing with n](docs/bhh/tours_grow.gif)
+
+Each frame is a fresh random instance. The orange band is the range for `β` proved here. The tours come from nearest-neighbour plus 2-opt, a heuristic, so they are somewhat longer than the shortest tour, and small `n` has boundary effects. The plots illustrate the theorem and do not estimate `β`.
+
+![convergence of L_n/√n and the spread of L_n](docs/bhh/convergence.png)
+
+Left: `L_n/√n` falls inside the band and flattens (mean of 30 instances per `n`). Right: the standard deviation of `L_n` itself stays roughly constant as `n` grows; the proof uses the Efron–Stein inequality for this. More: [docs/bhh/](docs/bhh/README.md).
 
 ## Headline
 - The limit exists. For `n` iid uniform points in the unit square, `L_n/sqrt n -> beta` almost surely and in `L^2`.
