@@ -1,7 +1,7 @@
-# REVIEW T: adversarial statement review of Track T (`SKELETON_T.md`, `T1_tail.md`, `BHHLean/Tail/*`)
+# REVIEW T: adversarial statement review of Track T (`SKELETON_T.md`, `T1_tail.md`, `BHH/Tail/*`)
 
 Verdict: **no required fixes.** All 16 sorry-statements are TRUE as stated; the DAG closes; nothing is vacuous.
-`lake build BHHLean.Tail.Instances` succeeds; exactly 16 `sorry` warnings (5+6+1+4), as the skeleton says.
+`lake build BHH.Tail.Instances` succeeds; exactly 16 `sorry` warnings (5+6+1+4), as the skeleton says.
 
 ## Per statement (edge cases n=0,1,2, ties, casts, junk, a.e., quantifier order)
 - `abs_pow_sub_pow_le`, `sum_sq_pow_sub_le` (P): true for all real `a`, `b >= 0`, `k >= 1` (`2k-2` is not truncated; `k=1` gives exponent 0). `max(|a|,|a-d|) <= |a|+b` uses `0 <= d <= b`. Any finite `ι`, incl. empty.

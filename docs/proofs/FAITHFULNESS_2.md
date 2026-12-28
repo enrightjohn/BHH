@@ -36,6 +36,6 @@ Verdict: faithful, no trivialising feature found. Checked 2026-12-27 against `Di
 - Dim `β_d` at `d = 2` is not formally identified with the 2D `β` (both are the same limit, not proved as such).
 
 ## Concerns
-1. `Dens/Final.lean` is not imported by `BHHLean.lean` (so `lake build` skips it) and ends with `#print axioms` lines.
+1. `Dens/Final.lean` is not imported by `BHH.lean` (so `lake build` skips it) and ends with `#print axioms` lines.
 2. `Dens/Future.lean` header still says "`sorry`-ed STATEMENT": stale, the file is fully proved. Fix the docstring.
 3. `IsBHHConstant` quantifies `Ω : Type` (not `Type*`); harmless since the canonical space lies in `Type`.

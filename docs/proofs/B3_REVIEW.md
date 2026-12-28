@@ -1,6 +1,6 @@
 # B3 adversarial review (exact-strip F5 route)
 
-Reviewed: `B3_exact_strip.md` (all), `B3_checks/{cert,finF,optF3,lim2}.py` (read, not reused), `B2_REVIEW.md`, `SKELETON_BS.md`, `BHHLean/BetaStrip/{Pairs,Moments,Walk,Count,Jensen,Main}.lean` (statements). No Lean edited, no build. Own code in `/tmp/b3rev/` (`python3 -I`, numpy + `fractions` only): `lim.py` (limit), `cert.py cert2.py cert3.py nodes.py` (exact rational certificates), `fin.py grid.py` (finite n, simulation, 2-D grid).
+Reviewed: `B3_exact_strip.md` (all), `B3_checks/{cert,finF,optF3,lim2}.py` (read, not reused), `B2_REVIEW.md`, `SKELETON_BS.md`, `BHH/BetaStrip/{Pairs,Moments,Walk,Count,Jensen,Main}.lean` (statements). No Lean edited, no build. Own code in `/tmp/b3rev/` (`python3 -I`, numpy + `fractions` only): `lim.py` (limit), `cert.py cert2.py cert3.py nodes.py` (exact rational certificates), `fin.py grid.py` (finite n, simulation, 2-D grid).
 
 ## Verdict: the mathematics is correct. No FALSE claim. Four FIXABLE points (one numeric inconsistency in the doc, three Lean-plan gaps), and a cheaper formulation (3 product terms instead of 16) is recommended.
 

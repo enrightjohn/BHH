@@ -1,6 +1,6 @@
 # REVIEW F: adversarial statement review, Track F (BHH upper bound, density)
 
-Scope: all sorry statements in `BHHLean/Dens/*` (build re-run: `lake build BHHLean.Dens.Future` OK; sorry warnings only in Packing, TVPath, Coupling, TVCoupling, StratifyW x3, StratifyWId, GridApprox, Future x6, i.e. exactly the 9 + 6 listed). Python scratch: `/tmp/revF/t{1,2,3}.py`.
+Scope: all sorry statements in `BHH/Dens/*` (build re-run: `lake build BHH.Dens.Future` OK; sorry warnings only in Packing, TVPath, Coupling, TVCoupling, StratifyW x3, StratifyWId, GridApprox, Future x6, i.e. exactly the 9 + 6 listed). Python scratch: `/tmp/revF/t{1,2,3}.py`.
 
 ## Verdict: no required fixes. All 15 sorry-statements are true as stated; the DAG closes.
 
@@ -25,6 +25,6 @@ Scope: all sorry statements in `BHHLean/Dens/*` (build re-run: `lake build BHHLe
 `isDens_one`/`dens_one`, `exists_iid_dens_sequence` (canonical `infinitePi`), `IsBHHConstant β` is inhabited (`exists_tendsto_expectedTourLength_div_sqrt`). Hypotheses are satisfiable; no `False`-implying combination found. `LimsupLE` is junk-free; `limsup` form uses 0<=L/sqrt n<=8 (n=0 handled).
 
 ## Notes (non-blocking)
-1. `BHHLean.lean` imports `Dens.Future`, so the top-level build carries sorry warnings and `#print axioms` of any Dens theorem shows `sorryAx` until the 9 are closed; keep Future out of the root import if a sorry-free root is wanted.
+1. `BHH.lean` imports `Dens.Future`, so the top-level build carries sorry warnings and `#print axioms` of any Dens theorem shows `sorryAx` until the 9 are closed; keep Future out of the root import if a sorry-free root is wanted.
 2. Singular part of mu is not covered (statement is about `dens f`); documented, correct.
 3. Hardest to formalize: TVPath (subtype indexing), Coupling (withDensity), StratifyW density; statements themselves need no change.

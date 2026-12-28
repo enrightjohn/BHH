@@ -116,7 +116,7 @@ T4 plus: ES_i f = ∫ Var_i-slice; each slice takes values in an interval of len
 E5: see statement in §1; the pair map `(x,x') ↦ (x, x' i)` pushes `P⊗P` to `P⊗μ_i` (marginal of P at coordinate i is μ_i).
 Truncation, for T5' (T4' is the case g_i := f's resampling form via E5; or argue identically): let `cl_M(t) = max(−M, min(t, M))`, 1-Lipschitz, `|cl_M| ≤ M`. Then `f_M = cl_M∘f`, `g_i^M = cl_M∘g_i` are measurable, bounded, and `g_i^M` is still i-free. T5 gives `Var f_M ≤ Σ∫(f_M − g_i^M)² ≤ Σ∫(f − g_i)²` (1-Lipschitz; RHS finite as f − g_i ∈ L²). As M → ∞, `f_M → f` pointwise with `|f_M| ≤ |f|` ∈ L², so `∫f_M → ∫f`, `∫f_M² → ∫f²` (dominated convergence), hence `Var f_M → Var f` (`variance_eq_sub`/`variance_def'`); pass to the limit (`le_of_tendsto`). For T4': for f ∈ L², f_M bounded, `ES_i f_M ≤ ES_i f` (1-Lipschitz), nested integrals for f ∈ L² are finite since (a−b)² ≤ 2a²+2b² and resampling preserves P (E5 marginal); T4 for f_M + limit as above. About 100 lines.
 
-## 3. Lean plan (new dir `BHHLean/Concentration/`)
+## 3. Lean plan (new dir `BHH/Concentration/`)
 
 | file / lemma | statement sketch | Mathlib deps | size |
 |---|---|---|---|

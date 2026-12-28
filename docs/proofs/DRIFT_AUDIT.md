@@ -4,7 +4,7 @@ Method: scripted extraction of every top-level decl in the 9 target files at bot
 Whitespace-normalized signatures (name, binders, hypotheses, conclusion: all text before `:=`)
 compared exactly; def bodies compared in full; header lines (`open`, `variable`, `namespace`,
 `section`, `instance`, `notation`, `attribute`) diffed. `lake build` passes; no `sorry` or
-`axiom` remains in `BHHLean/*.lean`.
+`axiom` remains in `BHH/*.lean`.
 
 ## Result: NO statement drift in the 9 files
 

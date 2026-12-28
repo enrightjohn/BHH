@@ -1,6 +1,6 @@
-# SKELETON X: BHH for densities in dimension d >= 2 (Track X, namespace `BHHLean.DimDens`)
+# SKELETON X: BHH for densities in dimension d >= 2 (Track X, namespace `BHH.DimDens`)
 
-Folder `BHHLean/DimDens/`, plan `X1_dim_dens.md`. No existing file edited; `import BHHLean.DimDens.Final` appended to `BHHLean.lean`. Every module builds (`lake build BHHLean.DimDens.<M>`); 51 `sorry` remain, all in the leaves below. Names of `Dim` are written `Dim.*` (root `BHHLean` has 2D `Pt`, so no `open Dim`).
+Folder `BHH/DimDens/`, plan `X1_dim_dens.md`. No existing file edited; `import BHH.DimDens.Final` appended to `BHH.lean`. Every module builds (`lake build BHH.DimDens.<M>`); 51 `sorry` remain, all in the leaves below. Names of `Dim` are written `Dim.*` (root `BHH` has 2D `Pt`, so no `open Dim`).
 Headline (`Final.bhh_density_dim`, `Future.bhh_density_dim_of_beta`): `d >= 2`, `IsDensD d f`, iid `X` with law `densD d f`: `L_n/n^((d-1)/d) -> beta * powInt d f` a.s. and in L2; `BetaLim d beta` is the hypothesis form, discharged by `Dim.exists_tendsto_expectedTourLength_div_pow`; same beta as `Dim.IsBHHConstant`, `powInt d 1 = 1`. Glue from the leaves is proved: `Final`, `Future` (liminf, equality, a.s./L2), `UpperDensity` (limsup, a.s., canonical sequence).
 
 | Module | Content | State |

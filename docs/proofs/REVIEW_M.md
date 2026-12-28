@@ -1,7 +1,7 @@
 # REVIEW_M: adversarial statement review, Track M (random Euclidean MST)
 
-Scope: `SKELETON_M.md`, `R1_rand_mst.md`, `BHHLean/RandMST/*.lean` (12 modules, 20 sorries in 8 files,
-counted: Defs 5, Link 2, Delete 2, Cells 1, Growth 2, Strat 6, Binom 1, Half 1). `lake build BHHLean.RandMST.Main`
+Scope: `SKELETON_M.md`, `R1_rand_mst.md`, `BHH/RandMST/*.lean` (12 modules, 20 sorries in 8 files,
+counted: Defs 5, Link 2, Delete 2, Cells 1, Growth 2, Strat 6, Binom 1, Half 1). `lake build BHH.RandMST.Main`
 passes (only `declaration uses sorry` warnings). Python checks: `/tmp/revM/chk.py`, `chk2.py` (`python3 -I`).
 
 **Verdict: all 20 sorry-statements are TRUE as stated; DAG closes; no required fixes.**

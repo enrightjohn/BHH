@@ -1,8 +1,8 @@
-BHHLean
-Copyright 2026 John Enright and Claude (Anthropic)
+BHH
+Copyright 2026 John Enright and Claude
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-BHHLean/TourGeomAux_strip.lean is adapted from `tourLength_unitSquare_le` in
+BHH/TourGeomAux_strip.lean is adapted from `tourLength_unitSquare_le` in
 devinokeefe/travelling-salesman-constant-bounds (MIT License, Copyright (c) 2026 Devin O'Keefe);
 the MIT notice is kept in that file's header.

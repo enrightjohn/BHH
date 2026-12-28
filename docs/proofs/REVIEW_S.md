@@ -1,8 +1,8 @@
 # REVIEW_S: adversarial statement review, Track S (Steiner tree, `S_n/sqrt n -> beta_S`)
 
-Scope: `S1_steiner.md`, `S1_check.py`, `BHHLean/Steiner/*.lean` (10 modules, 35 sorries in 5 files, counted:
+Scope: `S1_steiner.md`, `S1_check.py`, `BHH/Steiner/*.lean` (10 modules, 35 sorries in 5 files, counted:
 Mst 11, Defs 13, Cont 2, Cells 2, Strat 7; Growth, Limit, Variance, AlmostSure, Main have none).
-`lake build BHHLean.Steiner.Main` passes (only `declaration uses sorry` / unused-variable warnings).
+`lake build BHH.Steiner.Main` passes (only `declaration uses sorry` / unused-variable warnings).
 `S1_check.py` rerun (`python3 -I`, 65 s): all checks pass as in the doc (smallest margin `OPT/2 - S`: 0.005, tight at n=2).
 
 **Verdict: all 35 sorry-statements are TRUE as stated; main theorems faithful and non-vacuous; no fixes needed.**

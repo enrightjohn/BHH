@@ -1,6 +1,6 @@
 # S1: Steiner tree length, `S_n/sqrt n -> beta_S` a.s. and in L^2 (paper proof + Lean plan)
 
-Track S, item 1 of `ThesisNotes/projects/BHHLean/scout_F2_functionals.md`. Numerics: `docs/proofs/S1_check.py` (`python3 -I`, numpy only, ~1 min).
+Track S, item 1 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Numerics: `docs/proofs/S1_check.py` (`python3 -I`, numpy only, ~1 min).
 
 **Verdict.** Everything is a thin variant of the proved TSP route; no new analysis or probability. All heavy lemmas (ACL, binomial inequality, Efron-Stein, NN tail, coupling, Chebyshev/Borel-Cantelli, monotone sandwich, snake geometry) are already functional-agnostic and are imported unchanged. New: a tree-gluing lemma for MST, the Steiner definition with its 7 elementary properties, and ~600 lines of copy-modified glue. Estimate ~1.4k Lean lines (1.2-1.8k), risk low; the only fiddly part is graph/index plumbing (Fintype-indexed MST, reindexing).
 
@@ -103,9 +103,9 @@ Proof: same induction as `cells_induction`, over the nonempty cells in snake ord
 | S3 merge with min cross distance (20) | max violation `4e-14` |
 | S7 cell inequality, snake-link form and `(1+sqrt2) m` form (24 configs, m=2,3, n=6..9) | holds (snake-link margin `0.12`, constant form margin `3.3`) |
 
-## 7. Lean plan: copy-modify into `BHHLean/Steiner/` (do NOT refactor)
+## 7. Lean plan: copy-modify into `BHH/Steiner/` (do NOT refactor)
 
-Reason: the functional-agnostic parts are already abstract (ACL, Binomial, ES, NNTail, coupling, AS generic lemma, monotone sandwich); what remains TSP-specific is ~600 lines of glue whose statements mention `euclidTourLength`, so a `Functional` structure would only be worth it for a second monotone functional (none planned: MST and NN-sums are not monotone and need the quasi-monotone sandwich). Do not touch proved files; append one `import BHHLean.Steiner.Main` line to `BHHLean.lean`.
+Reason: the functional-agnostic parts are already abstract (ACL, Binomial, ES, NNTail, coupling, AS generic lemma, monotone sandwich); what remains TSP-specific is ~600 lines of glue whose statements mention `euclidTourLength`, so a `Functional` structure would only be worth it for a second monotone functional (none planned: MST and NN-sums are not monotone and need the quasi-monotone sandwich). Do not touch proved files; append one `import BHH.Steiner.Main` line to `BHH.lean`.
 
 | Module | Content | Lines |
 |---|---|---|

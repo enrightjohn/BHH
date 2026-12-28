@@ -1,4 +1,4 @@
-# SKELETON v2 (BHHLean): module DAG, frozen targets, critique of M4
+# SKELETON v2 (BHH): module DAG, frozen targets, critique of M4
 
 Points are `Pt = ℝ×ℝ` + `euclidDist` (Defs), not `EuclideanSpace`; `Ω : Type*`. All modules compile (`lake build`), sorries only at targets below.
 `Concentration`, `EfronSteinAux`, `Defs`, `NearestNeighbor`: untouched. Old `Geometry.lean`, `BHH.lean` deleted (`strip_bound ~ sqrt(2n)` was unprovable by M3's own remark).

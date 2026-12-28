@@ -1,6 +1,6 @@
 # SKELETON_BS: strip-expectation route, `β ≤ 2/√3` and `β ≤ (4/3)^(1/4)`
 
-Source: `B2_strip_expectation.md`, `B2_REVIEW.md` (all section-7 fixes applied). Files `BHHLean/BetaStrip/*.lean`, imported from `BHHLean.lean`; `lake build` passes (52 `sorry`, all in the lists below). Not committed.
+Source: `B2_strip_expectation.md`, `B2_REVIEW.md` (all section-7 fixes applied). Files `BHH/BetaStrip/*.lean`, imported from `BHH.lean`; `lake build` passes (52 `sorry`, all in the lists below). Not committed.
 
 ## Verdict
 No mathematical gap found; every statement was re-checked (list at the end). Final theorems, glue and both finite-n theorems (`expectedTourLength_le_L1`, `expectedTourLength_le_J`), Lemma D assembly (`walk_le`), pointwise bounds, AM-GM (`integral_sqrt_mul_le`), `const_J` are PROVED modulo the sorries. Independence check (`strip_independence_check.lean`, extended) reports `false` for all new finals. It must be re-run after the provers finish, since `sorry` bodies hide dependencies. The `import` chain still reaches `TourGeomAux_strip` through `TourGeom` (where `euclidTourLength_comp_le` lives); the requirement is met at proof-term level, not textually.

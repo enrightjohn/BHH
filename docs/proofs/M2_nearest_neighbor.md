@@ -86,7 +86,7 @@ It is a metric (ring distance is one, and for distinct u,v,w: d(u,w) <= max(1,rd
 
 ## 4. Lean plan
 
-Files: `BHHLean/NN/Basic.lean` (defs), `Shortcut.lean` (L1,L2), `Charge.lean` (L3), `Main.lean` (L4,L5,T1,T0), `LayeredRing.lean` (T2, optional).
+Files: `BHH/NN/Basic.lean` (defs), `Shortcut.lean` (L1,L2), `Charge.lean` (L3), `Main.lean` (L4,L5,T1,T0), `LayeredRing.lean` (T2, optional).
 Defs: `cycLen (d) (l : List V) : ℝ := ((l.zip (l.rotate 1)).map fun p => d p.1 p.2).sum`; `tourLen d (t : Fin n ≃ V) := cycLen d (List.ofFn t)`;
 `IsNN d (c : Fin n ≃ V) : Prop := ∀ i j : ℕ, (hi : i < j) (hj : j < n), d (c ⟨i,_⟩) (c ⟨i+1,_⟩) ≤ d (c ⟨i,_⟩) (c ⟨j,_⟩)`;
 `nnLen`. Better to work with `c : ℕ → V` plus `n` for the arithmetic and convert once.

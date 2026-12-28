@@ -1,7 +1,7 @@
-# REVIEW_BH: adversarial statement review, strip-expectation hat batch (`BHHLean/BetaHat/`)
+# REVIEW_BH: adversarial statement review, strip-expectation hat batch (`BHH/BetaHat/`)
 
 Scope: `BetaHat/{Hats,Majorant,Pointwise,Integrals,Assembly,Limit,Numeric,Main}.lean`, `B3_exact_strip.md`, `B3_REVIEW.md`, `SKELETON_BH.md`, formats of `REVIEW_BS.md`, `REVIEW_B.md`.
-`lake build BHHLean.BetaHat.Main` passes (log `/tmp/bh_build.log`, only `declaration uses sorry`). Sorry count by file: Hats 4, Majorant 8, Pointwise 7, Integrals 8, Assembly 4, Limit 5, Numeric 2, Main 0 = 38 (matches the skeleton).
+`lake build BHH.BetaHat.Main` passes (log `/tmp/bh_build.log`, only `declaration uses sorry`). Sorry count by file: Hats 4, Majorant 8, Pointwise 7, Integrals 8, Assembly 4, Limit 5, Numeric 2, Main 0 = 38 (matches the skeleton).
 Scratch (independent python, `python3 -I`, numpy + `fractions` only): `docs/proofs/BH_checks/{nodes,kc,num,quad,lim,mc}.py`.
 
 **Verdict: all 38 sorry-statements are TRUE as stated, well-typed, and usable by the proved glue. No statement was changed.** The only edit is a wording fix in a docstring and in `SKELETON_BH.md` (Taylor degree for `exp(7/16)`, see doubts). The glued top-level theorems follow from the sorry statements as written; the statements are mutually consistent (each is true on its own, so nothing makes the final theorem vacuous).
@@ -62,7 +62,7 @@ Scratch (independent python, `python3 -I`, numpy + `fractions` only): `docs/proo
 | `exp_neg_seven_sixteenths_lt` | `0.645648526 < 0.6457`; Taylor degree 5 needed | true |
 
 ## Fixes made
-None to any statement. Docstring in `Numeric.lean` and the corresponding line in `SKELETON_BH.md` corrected ("3 terms enough" -> degree 5 needed). `lake build BHHLean.BetaHat.Main` still builds (comment only edit).
+None to any statement. Docstring in `Numeric.lean` and the corresponding line in `SKELETON_BH.md` corrected ("3 terms enough" -> degree 5 needed). `lake build BHH.BetaHat.Main` still builds (comment only edit).
 
 ## Glue (proved theorems) follow from the sorries
 `pointwise_H`: `walk_le`, `succSum_eq_edgeSum`, `edgeSum_mono_on` and `dEdge_le_fH` (which uses `dist_le_hat`) exactly as typed; `integral_edgeSum_fH_le`: `integral_edgeSum_split` and the four `E_*_le` and `edgeSum_finsetSum`; `expectedTourLength_le_H`: `pointwise_H`, `integral_edgeSum_fH_le`; `tendsto_bH`: the five Limit sorries; `Kc_lt`: `Kc_eq_poly`, `exp_neg_seven_sixteenths_lt`, proved `Pt8_lt`; `beta_le_Kc`: `expectedTourLength_le_H` for `n >= 4`, `one_le_kSeq`, `sqrt_le_kSeq`, `tendsto_bH`; `beta_le_0_946`, `bhh_bounds_hat`: `beta_le_Kc`, `Kc_lt`. All hypotheses the glue passes are of the form (and strength) the sorry statements require (`4 <= n`, `1 <= k`, `sqrt n <= 7/4 k`, points in the unit square).

@@ -1,5 +1,5 @@
 /-
-Independent kernel replay of all BHHLean.* declarations.
+Independent kernel replay of all BHH.* declarations.
 Imports ONLY Lean core (`Lean`, `Lean.Replay`); Mathlib is loaded as .olean data at runtime.
 Run from repo root:  lake env lean --run docs/proofs/replay/Replay.lean
 -/
@@ -7,14 +7,14 @@ import Lean
 import Lean.Replay
 open Lean
 
-def roots : List Name := [`BHHLean, `BHHLean.Main, `BHHLean.Dim.Main, `BHHLean.Dens.Final,
-  `BHHLean.RandMST.Main, `BHHLean.Steiner.Main, `BHHLean.Concentration, `BHHLean.NearestNeighbor,
-  `BHHLean.DimDens.Final, `BHHLean.ClarkEvans.Main]
+def roots : List Name := [`BHH, `BHH.Main, `BHH.Dim.Main, `BHH.Dens.Final,
+  `BHH.RandMST.Main, `BHH.Steiner.Main, `BHH.Concentration, `BHH.NearestNeighbor,
+  `BHH.DimDens.Final, `BHH.ClarkEvans.Main]
 
-def headline : List Name := [`BHHLean.bhh_existence, `BHHLean.Dim.bhh_existence_dim,
-  `BHHLean.Dens.bhh_density_unconditional, `BHHLean.randMST, `BHHLean.Steiner.steiner_existence]
+def headline : List Name := [`BHH.bhh_existence, `BHH.Dim.bhh_existence_dim,
+  `BHH.Dens.bhh_density_unconditional, `BHH.randMST, `BHH.Steiner.steiner_existence]
 
-def isBHH (n : Name) : Bool := n.getRoot == `BHHLean
+def isBHH (n : Name) : Bool := n.getRoot == `BHH
 
 /-- Own transitive axiom collector over the replayed environment. -/
 def axiomsOf (env : Environment) (c : Name) : Array Name := Id.run do
@@ -48,8 +48,8 @@ def main : IO UInt32 := do
       for ci in data[i]!.constants do
         newConsts := newConsts.insert ci.name ci
     else baseMods := baseMods.push mods[i]!
-  IO.println s!"modules total {mods.size}, BHHLean modules {nMods}, base modules {baseMods.size}"
-  IO.println s!"BHHLean constants to replay: {newConsts.size}"
+  IO.println s!"modules total {mods.size}, BHH modules {nMods}, base modules {baseMods.size}"
+  IO.println s!"BHH constants to replay: {newConsts.size}"
   let base ← importModules (baseMods.map ({ module := · })) {} (loadExts := false)
   IO.println s!"base env loaded ({(← IO.monoMsNow) - t0} ms); replaying..."
   let kenv ← try base.toKernelEnv.replay newConsts catch e =>

@@ -1,6 +1,6 @@
-# SKELETON_B: beta bounds batch (`BHHLean/Beta/`)
+# SKELETON_B: beta bounds batch (`BHH/Beta/`)
 
-Verdict: the scout's route (`BETA_scout.md` items 1-4) is correct; no factor errors found. All constants re-derived by hand and numerically (`beta_sanity_check.py`, `python3 -I`, numpy only). `lake build BHHLean` passes; 14 declarations are `sorry`, all in `Insert.lean` (1) and `Second.lean` (13).
+Verdict: the scout's route (`BETA_scout.md` items 1-4) is correct; no factor errors found. All constants re-derived by hand and numerically (`beta_sanity_check.py`, `python3 -I`, numpy only). `lake build BHH` passes; 14 declarations are `sorry`, all in `Insert.lean` (1) and `Second.lean` (13).
 
 Results (all strip-free, see below): `5/8 <= beta <= 2` (every `IsBHHConstant`), `1/2 <= beta_M <= 1` (every `IsMSTConstant`), `5/16 <= beta_S <= 1` (every `IsSteinerConstant`), up from `[0.1995, 4]`, `[1/4, 4]`, `[0.0997, 4]`. Existence forms: `bhh_existence_improved`, `randMST_improved`, `steiner_improved`.
 

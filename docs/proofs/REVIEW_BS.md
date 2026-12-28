@@ -1,7 +1,7 @@
-# REVIEW_BS: adversarial statement review, strip-expectation batch (`BHHLean/BetaStrip/`)
+# REVIEW_BS: adversarial statement review, strip-expectation batch (`BHH/BetaStrip/`)
 
 Scope: `BetaStrip/{Index,Walk,Count,Pairs,Region,Moments,L1,Jensen,Main}.lean`, `B2_strip_expectation.md`, `B2_REVIEW.md`, `SKELETON_BS.md`.
-`lake build BHHLean.BetaStrip.Main` passes (log `/tmp/bs_build.log`, only `declaration uses sorry`). 52 sorries counted by file: Index 4, Walk 11, Count 3, Pairs 5, Region 7, Moments 12, L1 4, Jensen 4, Main 2 (matches the skeleton).
+`lake build BHH.BetaStrip.Main` passes (log `/tmp/bs_build.log`, only `declaration uses sorry`). 52 sorries counted by file: Index 4, Walk 11, Count 3, Pairs 5, Region 7, Moments 12, L1 4, Jensen 4, Main 2 (matches the skeleton).
 Scratch (independent python, `python3 -I`, numpy only): `docs/proofs/B2_checks/revBS_{walk,moments,bridge}_check.py` (copies of `/tmp/revBS`).
 Pretty-printed with `pp.coercions`: every `n - 1`, `n - 2` outside an exponent is `(↑n - 1)`, `(↑n - 2)` in ℝ; ℕ subtraction occurs only as exponents `n-1`, `n-2` under `1 ≤ n` / `2 ≤ n`.
 
@@ -72,9 +72,9 @@ Yes. Chain: `walk_le` (Lemma D) and the bridge give the pointwise bounds a.e.; `
 ## Strip independence
 
 * Nothing under `BetaStrip` names the strip lemma: `grep` for `TourGeomAux_strip`, `euclidTourLength_unitSquare_le`, `expectedTourLength_le_strip` finds only docstring mentions (Index, Main).
-* Textual caveat (honest): `Index.lean` imports `BHHLean.TourGeom`, which `import`s `BHHLean.TourGeomAux_strip` and hosts `euclidTourLength_comp_le`, so the strip file is compiled as a dependency of every `BetaStrip` module. Independence is a proof-term property, not an import property.
+* Textual caveat (honest): `Index.lean` imports `BHH.TourGeom`, which `import`s `BHH.TourGeomAux_strip` and hosts `euclidTourLength_comp_le`, so the strip file is compiled as a dependency of every `BetaStrip` module. Independence is a proof-term property, not an import property.
 * `docs/proofs/strip_independence_check.lean` (re-run, ~35 s): DFS over `getUsedConstants` of type AND value (`allowOpaque := true`) with a visited set, so full transitive closure through Mathlib/core; tests the three strip names. Result `false` for the existing Beta finals and for `beta_le_two_div_sqrt_three`, `beta_le_four_thirds_pow_quarter`, `bhh_bounds_strip_L/J`, `expectedTourLength_le_L1/J`, `walk_le`. Positive control (my `/tmp/revBS/ctl.lean`, same walker): `true` for `expectedTourLength_le_strip` and `bhh_existence`, `false` for `euclidTourLength_comp_le`, `euclidTourLength_le_aug`, `Beta.exists_tendsto_expectedTourLength_div_sqrt_free`. Sound and discriminating.
-* Weakness I closed: it only tests three marker names. I added `docs/proofs/strip_independence_modcheck.lean`, which flags ANY constant in the closure whose defining module is `BHHLean.TourGeomAux_strip` (`Environment.getModuleIdxFor?`). Result: empty for `beta_le_two_div_sqrt_three`, `beta_le_four_thirds_pow_quarter`, `walk_le`, `euclidTourLength_comp_le`, `Beta.bhh_bounds`; non-empty (full lemma chain, positive control) for `expectedTourLength_le_strip`. So no auxiliary strip lemma leaks in either.
+* Weakness I closed: it only tests three marker names. I added `docs/proofs/strip_independence_modcheck.lean`, which flags ANY constant in the closure whose defining module is `BHH.TourGeomAux_strip` (`Environment.getModuleIdxFor?`). Result: empty for `beta_le_two_div_sqrt_three`, `beta_le_four_thirds_pow_quarter`, `walk_le`, `euclidTourLength_comp_le`, `Beta.bhh_bounds`; non-empty (full lemma chain, positive control) for `expectedTourLength_le_strip`. So no auxiliary strip lemma leaks in either.
 * Limits of the check: `sorry` bodies hide dependencies, so it must be re-run after the provers finish (a prover could, in principle, `exact`-reach the strip lemma; the statements give no reason to). Optional cleanup for a real import-level guarantee: move `euclidTourLength_comp_le` to a file that does not import `TourGeomAux_strip`; not done (out of scope).
 
 ## Fixes

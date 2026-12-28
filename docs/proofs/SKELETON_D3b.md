@@ -2,7 +2,7 @@
 
 Status 2026-12-27: `lake build` passes (0 errors, 25 sorry warnings repo-wide incl. older skeletons). Builds on proved T_A, T_A' (`Dens/General`, `Dens/GeneralSquare`). Statements follow `D3_singular_unbounded.md` §3 with the corrected list of `D3_REVIEW.md` (items 8-11). Moment `p = 2 + δ`, `δ > 0`; borderline `p = 2` NOT attempted.
 
-## Modules (`BHHLean/Dens/`, imported from `BHHLean.lean`; order = dependency order)
+## Modules (`BHH/Dens/`, imported from `BHH.lean`; order = dependency order)
 | Module | Content | Proved | Sorry |
 |---|---|---|---|
 | `Shell` | `mem_sqR_iff`, `outTour`, `shellCount`, `shellA`, `outFn`, `outSum`, `shellConst`; strip bound in a centred square (`euclidTourLengthOn_le_of_norm_le`); `outTour_le` (W, both halves glued, shell cover `K` constructed) | yes | `outTour_le_shell` (W1), `shellA_le` (W2) |

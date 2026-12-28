@@ -1,8 +1,8 @@
-# SKELETON_C: Clark-Evans `N_n/sqrt n -> 1/2` (namespace `BHHLean`, files `BHHLean/ClarkEvans/*.lean`)
+# SKELETON_C: Clark-Evans `N_n/sqrt n -> 1/2` (namespace `BHH`, files `BHH/ClarkEvans/*.lean`)
 
 Main: `clarkEvans : IsClarkEvansConstant (1/2) ∧ IsClarkEvansConstantL2 (1/2)` (`ClarkEvans/Main.lean`), same
 quantification as `IsBHHConstant`/`IsBHHConstantL2` (all `Ω : Type`, iid uniform `X`). Plan: `C1_clark_evans.md`.
-Everything compiles in order; one line `import BHHLean.ClarkEvans.Main` appended to `BHHLean.lean`. 25 sorries.
+Everything compiles in order; one line `import BHH.ClarkEvans.Main` appended to `BHH.lean`. 25 sorries.
 
 | Module | Content (C1 section) | State |
 |---|---|---|

@@ -1,4 +1,4 @@
-# REVIEW_X: statements of Track X (BHHLean/DimDens, 51 sorry)
+# REVIEW_X: statements of Track X (BHH/DimDens, 51 sorry)
 
 Scope: SKELETON_X, X1, all 17 modules. Numerics: /tmp/xrev/{n,sa}.py (`python3 -I`), Lean check /tmp/xrev/t.lean.
 Sorry count 51 matches the table (7+6+9+3+5+5+6+4+6).

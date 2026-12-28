@@ -3,12 +3,12 @@
 Goal: decide in about an hour whether to trust the results, without reading the ~hundreds of proof files.
 
 ## 1. What to read (statements only)
-1. `BHHLean/Defs.lean`: the definitions everything rests on.
+1. `BHH/Defs.lean`: the definitions everything rests on.
    - `euclidDist` (explicit Euclidean distance on `Pt = R x R`; Mathlib's `dist` there is the sup metric).
    - `euclidTourLength x = inf over permutations of the cycle length` (`tourLengthWith`); `n = 0,1` give 0.
    - `unitSquareMeasure`, `unitSquareInf` (`Measure.infinitePi`), and
    - `IsBHHConstant beta`: for every probability space and iid uniform `X`, `L_n/sqrt n -> beta` a.s.
-2. `BHHLean/Main.lean`: `bhh_existence`, `exists_iid_uniform_sequence` (hypotheses are satisfiable,
+2. `BHH/Main.lean`: `bhh_existence`, `exists_iid_uniform_sequence` (hypotheses are satisfiable,
    so the statement is not vacuous).
 3. Same pattern for the extensions: `Dim/Defs.lean` then `Dim/Main.lean` (`bhh_existence_dim`);
    `Dens/Defs.lean` (`IsDens`, `dens`, `sqrtInt`) then `Dens/Future.lean` (`bhh_density`),
@@ -35,7 +35,7 @@ Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance
 | File | Content |
 |---|---|
 | `INDEX.md` | original proof index and corrections (written before proving; status line updated, size estimates are original) |
-| `KERNEL_REPLAY.md` | core-only kernel replay of all `BHHLean` constants; toolchain `leanchecker` run |
+| `KERNEL_REPLAY.md` | core-only kernel replay of all `BHH` constants; toolchain `leanchecker` run |
 | `HYGIENE.md`, `AXIOM_AUDIT.md` | build, `#print axioms` on headline theorems (standard axioms only), grep for `sorry`/`axiom`/`native_decide` |
 | `FAITHFULNESS.md`, `FAITHFULNESS_2.md` | do the statements mean what they say (uniform square; Dim, Dens) |
 | `DRIFT_AUDIT.md`, `DRIFT_AUDIT_2.md` | frozen statements unchanged between skeleton and proof |
@@ -44,8 +44,8 @@ Suggested order: `Main.lean` (assembly, short) -> `AlmostSure.lean` -> `Variance
 
 ## 4. Re-checking yourself
 ```
-lake build BHHLean
-grep -rn "sorry\|axiom\|native_decide" BHHLean   # expect only comment hits
+lake build BHH
+grep -rn "sorry\|axiom\|native_decide" BHH   # expect only comment hits
 ```
 then `#print axioms` on the headline theorems (see README). For an independent kernel check see
 `docs/proofs/KERNEL_REPLAY.md` (core-only replay: `lake env lean --run docs/proofs/replay/Replay.lean`; and

@@ -1,6 +1,6 @@
 # R1: random Euclidean MST, `MST_n/sqrt n -> beta_MST` a.s. and in L^2 (paper proof + Lean plan)
 
-Track M, item 3 of `ThesisNotes/projects/BHHLean/scout_F2_functionals.md`. Python checks: `docs/proofs/R1_checks/chk1..8.py` (`python3 -I`, numpy only).
+Track M, item 3 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Python checks: `docs/proofs/R1_checks/chk1..8.py` (`python3 -I`, numpy only).
 
 **Verdict.** Mathematically sound, and SIMPLER than the scout thought: the deletion bound is `|MST(x) - MST(x_{-j})| <= 6 d_j` with `d_j` the plain nearest-neighbour distance (no cone-NN distance, no second neighbour as in Clark-Evans). The binomial step is also easier than for TSP (a global Lipschitz bound replaces monotonicity, no `kappa^{1/4}`). Medium difficulty; ~2.8-3.3k Lean lines, hard part `Delete.lean` (~450). Proof is exact for ties and duplicates.
 
@@ -82,7 +82,7 @@ Exactly Clark-Evans 2.5 with `D^l = d(X_l; X_{<l})` in place of the second-neigh
 | `MST >= N/2`, `MST <= OPT <= 2 MST` brute force n<=7 (chk8) | 0 violations |
 | `(n-1) E d^2 = 0.33` (bound 8); `Var M_n` = 0.085, 0.053, 0.041, 0.044, 0.039 for n = 10..1280; `a(n)/sqrt n` = 0.66-0.69 (boundary bias; between `beta_TSP/2` and `beta_TSP ~ 0.7124`) | consistent |
 
-## 5. Lean plan (new folder `BHHLean/RandMST/`; one import line `BHHLean.RandMST.Main` appended to `BHHLean.lean`)
+## 5. Lean plan (new folder `BHH/RandMST/`; one import line `BHH.RandMST.Main` appended to `BHH.lean`)
 Index types: all functionals on a `Fintype iota` (as `euclidTourLengthOn`), because cells are subtypes.
 
 | File | Content | Reuse | Lines |

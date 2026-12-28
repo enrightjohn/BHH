@@ -1,6 +1,6 @@
 # X1: BHH for densities in dimension d >= 2 (Dim x Dens): paper proof + Lean plan
 
-Combines `BHHLean/Dim` (cube `[0,1]^d`, exponent `alpha = (d-1)/d`) with `BHHLean/Dens` (densities via TV coupling, step densities, path closing PS, separated superadditivity SA). Nothing here is typechecked; statements are candidates for a skeleton + review pass.
+Combines `BHH/Dim` (cube `[0,1]^d`, exponent `alpha = (d-1)/d`) with `BHH/Dens` (densities via TV coupling, step densities, path closing PS, separated superadditivity SA). Nothing here is typechecked; statements are candidates for a skeleton + review pass.
 Notation: `Q = [0,1]^d`, `L` = `Dim.euclidTourLength`, `a(n) = Dim.expectedTourLength d n`, `c_S = stripConst d`, `lawTour mu n = E_{mu^n} L`, `S_m = (1/m) sum_j w_j^alpha`. Numerics: `/tmp/x1num/t1..t4.py` (`python3 -I`, scratch, not shipped).
 
 ## 0. Result
@@ -53,7 +53,7 @@ Expectation (S1, `E R^alpha <= (2 d eta n)^alpha`): `a_nu(n) >= (1/m) sum_j E a(
 Binomial lower: `E N^alpha >= (np)^alpha - 1`. Proof: `g(u) = 1+alpha(u-1)-u^alpha <= (u-1)^2` for `u >= 0` (numerically max 0 at `u=1`, all alpha in (0,1)), `u = N/mu`, `Var N <= mu`; trivial if `mu <= 1`. Exact binomial sums, `d=2,3,4,6`, `n<=1000`: min slack 0.73. With `a(N) >= (beta-eps) N^alpha - B`: `liminf g_nu >= (beta-eps) S_m - c_S (2 d eta)^alpha`; let `eps, eta -> 0` (`n -> inf` first, `m^(d-1) eta^(1-d)/n^alpha -> 0` since `alpha > 0`).
 General `f`: reverse roles in 2.3 (`S_m >= powInt f - (2TV)^alpha`).
 
-## 3. Lean plan (new folder `BHHLean/DimDens/`; no existing file edited; append `import BHHLean.DimDens.Final` to `BHHLean.lean` in one atomic edit)
+## 3. Lean plan (new folder `BHH/DimDens/`; no existing file edited; append `import BHH.DimDens.Final` to `BHH.lean` in one atomic edit)
 
 | File | Content | Source to fork | Lines |
 |---|---|---|---|

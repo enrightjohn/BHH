@@ -1,6 +1,6 @@
 # SKELETON T: moment ladder, tail bound, complete convergence (Track T, `T1_tail.md`)
 
-All in `BHHLean/Tail/*.lean`, namespace `BHHLean.Tail`; no existing file edited; 5 import lines appended to `BHHLean.lean`. Each module builds (`lake build BHHLean.Tail.<M>`). 16 `sorry`, 5 independent chunks.
+All in `BHH/Tail/*.lean`, namespace `BHH.Tail`; no existing file edited; 5 import lines appended to `BHH.lean`. Each module builds (`lake build BHH.Tail.<M>`). 16 `sorry`, 5 independent chunks.
 
 | module | targets | status |
 |---|---|---|

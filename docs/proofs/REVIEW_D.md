@@ -1,6 +1,6 @@
 # REVIEW D: adversarial statement review, Track D (BHH in dimension d >= 2)
 
-Scope: `BHHLean/Dim/*` (11 modules + Defs). `grep` finds exactly 3 `sorry` (CellSubadd x2, NNTail x1), no `axiom`/`admit`/`native_decide`.
+Scope: `BHH/Dim/*` (11 modules + Defs). `grep` finds exactly 3 `sorry` (CellSubadd x2, NNTail x1), no `axiom`/`admit`/`native_decide`.
 `#print axioms bhh_existence_dim` = {propext, sorryAx, choice, Quot.sound}; `exists_iid_uniform_sequence` is sorry-free.
 Dens/Dim cross-imports: none (Dens untouched here; see REVIEW_F). Scratch: `/tmp/revD/{psi,p1}.py` (`python3 -I`).
 
@@ -33,5 +33,5 @@ Dens/Dim cross-imports: none (Dens untouched here; see REVIEW_F). Scratch: `/tmp
 
 ## Notes (non-blocking)
 1. `beta <= stripConst d` is weaker than a "C_d" thesis constant; SKELETON_D already flags it. Any later statement of the thesis upper bound needs a separate lemma.
-2. `BHHLean.lean` imports `Dim.CellSubadd`/`Dim.NNTail`, so root build carries sorry warnings until the 3 are closed (same as Dens.Future).
+2. `BHH.lean` imports `Dim.CellSubadd`/`Dim.NNTail`, so root build carries sorry warnings until the 3 are closed (same as Dens.Future).
 3. Lean hints: for `exists_cell_index` define psi by `Fin.cons`-style recursion on d or via `∑ i, w i * j i` with `w` from a `Finset.sum`-over-tail recursion; use the closed form above for the range.

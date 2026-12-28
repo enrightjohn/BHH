@@ -1,4 +1,4 @@
-# BHHLean
+# BHH
 
 Lean 4 + Mathlib (`leanprover/lean4:v4.38.0-rc2`) formalization of the Beardwood-Halton-Hammersley (BHH)
 theorem for the random Euclidean TSP, with the concentration and tour-geometry results it needs.
@@ -10,7 +10,7 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
 (Beardwood-Halton-Hammersley, Steele), so the contribution is the formal proof. The value of `beta` is not determined.
 
 ## Results
-`L_n` = shortest tour of `n` iid points, `S = [0,1]^2`, `X_i` iid. File paths are under `BHHLean/`.
+`L_n` = shortest tour of `n` iid points, `S = [0,1]^2`, `X_i` iid. File paths are under `BHH/`.
 | Theorem | File | Meaning |
 |---|---|---|
 | `bhh_existence` | `Main` | uniform on `S`: `L_n/sqrt n -> beta` a.s. and in `L^2`, `beta` in `[1/(2 sqrt(2 pi)), 4]` |
@@ -32,10 +32,10 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
 | `mstWeight_le_tourLength_le_two_mul` | `MST` | `MST <= OPT <= 2 MST` |
 
 ## Verification
-`lake build BHHLean`, then `#print axioms BHHLean.bhh_existence` (also `randMST`, `Steiner.steiner_existence`,
+`lake build BHH`, then `#print axioms BHH.bhh_existence` (also `randMST`, `Steiner.steiner_existence`,
 `Dens.bhh_density_general_unconditional`): only `propext, Classical.choice, Quot.sound`
 (`docs/proofs/HYGIENE.md`, `AXIOM_AUDIT.md`). Independent kernel checks:
-- core-only replay of all `BHHLean` constants (`docs/proofs/KERNEL_REPLAY.md`);
+- core-only replay of all `BHH` constants (`docs/proofs/KERNEL_REPLAY.md`);
 - toolchain `leanchecker` over the exported root (commit 2f5fffd, all tracks): passed, exit 0.
 
 ## Proof strategy (Poisson-free)
@@ -59,4 +59,4 @@ knowledge this is the first Lean proof that the limit exists; existence on paper
   Pritchard (arXiv cs/0702114).
 
 ## Authors and license
-John Enright and Claude (Anthropic). Apache-2.0 (`LICENSE`, `NOTICE`). How it was made: `docs/HOW_THIS_WAS_MADE.md`.
+John Enright and Claude. Apache-2.0 (`LICENSE`, `NOTICE`). Methods: `docs/METHODS.md`.

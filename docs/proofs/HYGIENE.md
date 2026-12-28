@@ -1,10 +1,10 @@
 # Hygiene / axiom audit (2026-12-27)
 
-`lake build BHHLean` OK (18593 jobs); `lake build BHHLean.Dens.Final` OK. Script: `/tmp/bhh_verify/audit2.lean`.
+`lake build BHH` OK (18593 jobs); `lake build BHH.Dens.Final` OK. Script: `/tmp/bhh_verify/audit2.lean`.
 
 **Axioms.** `#print axioms` on 26 headline theorems (Main, Dim, Dens incl. `bhh_density`,
 `bhh_density_unconditional`, MST, NNLower, `nnCost_le`, McDiarmid, Efron-Stein): all only
-`[propext, Classical.choice, Quot.sound]`. Sweep of all 823 non-internal theorems in `BHHLean.*`
+`[propext, Classical.choice, Quot.sound]`. Sweep of all 823 non-internal theorems in `BHH.*`
 (incl. McDiarmidGeneral, Dens.Final): 0 with `sorryAx` or other axioms.
 
 | Pattern (code, 56 files) | Hits |
@@ -17,5 +17,5 @@
 
 **Smells (minor).**
 - Stale comments: `Dens/Future.lean:12` ("sorry-ed STATEMENT"), `TourGeom.lean:12` ("Every sorry is a FROZEN target"), "SKELETON v2" headers in `Main.lean`, `Dim/Main.lean`, `Variance.lean`.
-- `BHHLean.lean` does not import `BHHLean.Dens.Final`, so `lake build BHHLean` skips it; add the import.
+- `BHH.lean` does not import `BHH.Dens.Final`, so `lake build BHH` skips it; add the import.
 - `lean4checker` unavailable: no independent kernel replay.

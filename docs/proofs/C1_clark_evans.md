@@ -1,6 +1,6 @@
 # C1: Clark-Evans exact constant, `N_n/sqrt n -> 1/2` (paper proof + Lean plan)
 
-Track C, item 2 of `ThesisNotes/projects/BHHLean/scout_F2_functionals.md`. Python checks: `/tmp/c1/chk1..5.py` (run with `python3 -I`; numpy only).
+Track C, item 2 of `ThesisNotes/projects/BHH/scout_F2_functionals.md`. Python checks: `/tmp/c1/chk1..5.py` (run with `python3 -I`; numpy only).
 
 **Correction to the scout.** The lemma `|N(x)-N(x_{-j})| <= 7 d(x_j;x_{-j})` is FALSE: `a,b` at distance `eps`, `c` at distance 1; deleting `b` moves `N` from `1+eps` to `2`, while `7 d_b = 7 eps`. It breaks for mutual nearest-neighbour pairs (deleting one makes the other jump to its second neighbour). Counterexamples in 647 of 3000 random 3..25-point configurations. Correct version (L2 below): `|Delta_j| <= 4 d_j + D_j <= 5 D_j`, with `D_j` the SECOND-nearest-neighbour distance of `x_j`. Consequence: the variance step needs `E D_2^2 = O(1/k)`, which I get from the existing P1 by splitting the sample in two halves (no new tail analysis).
 
@@ -61,7 +61,7 @@ Numerics: `max_{n in [k^2,(k+1)^2)} |N_n - N_{k^2}|` vs `sum D^{(l)}` over the b
 | cone count: 7 directions with pairwise gap `>= 60deg` | never found (max 5 random; 6 for hex) |
 | layer-cake formula vs Monte Carlo `E N_n/sqrt n` | agree to 0.5% |
 
-## 4. Lean plan (new folder `BHHLean/ClarkEvans/`; one import line `BHHLean.ClarkEvans.Main` appended to `BHHLean.lean`)
+## 4. Lean plan (new folder `BHH/ClarkEvans/`; one import line `BHH.ClarkEvans.Main` appended to `BHH.lean`)
 Definitions: `nnSum (x : Fin n -> Pt) := ∑ i, ⨅ j : {j // j ≠ i}, euclidDist (x i) (x j)` (bridge to `nnDist` on `Fin (m+1)` via `succAbove`; `n <= 1` junk value 0 is harmless, limits only); `nn2To (z) (y : Fin k -> Pt) := ⨆ i, nnDistTo z (y ∘ i.succAbove)`.
 
 | File | Content | Reuse | Lines |

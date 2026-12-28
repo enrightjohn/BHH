@@ -1,6 +1,6 @@
 # T1: moment ladder, complete convergence, sub-exponential tail of L_n (paper proof + Lean plan)
 
-Route A of `ThesisNotes/projects/BHHLean/scout_F1_tail.md`: Efron-Stein (comparison form, already proved) applied to powers of Z-m. No new probability theory. Self-derived; every constant below is explicit and was checked numerically (`T1_pointwise_check.py`, see Section 5).
+Route A of `ThesisNotes/projects/BHH/scout_F1_tail.md`: Efron-Stein (comparison form, already proved) applied to powers of Z-m. No new probability theory. Self-derived; every constant below is explicit and was checked numerically (`T1_pointwise_check.py`, see Section 5).
 
 ## 0. Notation
 
@@ -60,7 +60,7 @@ Proof of (K): LHS = 32 k^(2k) (1-1/(2k))^(2k-2) <= 32 k^(2k). For the right: (1-
 (Choosing k = floor(t/(7e)) gives e^2 exp(-2t/(7e)), C = 7e/2 = 9.51, marginally better; not worth the exp in Lean.)
 Remark: the same bound holds for the n=1 and n=0 trivial cases (Z = 0).
 
-## 4. Lean plan (new folder `BHHLean/Tail/`; one import line per top module appended to `BHHLean.lean`)
+## 4. Lean plan (new folder `BHH/Tail/`; one import line per top module appended to `BHH.lean`)
 
 Reused: `variance_le_sum_integral_sq_sub`, `variance_euclidTourLength_le_gen`, `memLp_euclidTourLength_gen`, `ae_mem_unitSquare_pi_gen`, `euclidTourLength_succAbove_le`, `_le_succAbove_add`, `sum_nnDist_sq_le`, `nnDist_nonneg`; Mathlib `eLpNorm_add_le`, `eLpNorm_le_eLpNorm_of_exponent_le`, `mul_meas_ge_le_integral_of_nonneg`, `one_add_mul_le_pow`, `geom_sum₂_mul`, `measure_limsup_atTop_eq_zero`.
 

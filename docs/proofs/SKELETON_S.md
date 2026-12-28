@@ -1,9 +1,9 @@
-# SKELETON_S: Steiner tree length `S_n/sqrt n -> beta_S` (namespace `BHHLean.Steiner`, `BHHLean/Steiner/*.lean`)
+# SKELETON_S: Steiner tree length `S_n/sqrt n -> beta_S` (namespace `BHH.Steiner`, `BHH/Steiner/*.lean`)
 
 Main: `steiner_existence : ∃ β, bhhLower/2 ≤ β ∧ β ≤ 4 ∧ IsSteinerConstant β ∧ IsSteinerConstantL2 β ∧ ∀ βT, IsBHHConstant βT → βT/2 ≤ β ∧ β ≤ βT`
 (`Steiner/Main.lean`). Same quantification as `IsBHHConstant`/`IsBHHConstantL2` (all `Ω : Type`, iid uniform `X`).
 Functional `steinerLen x = ⨅ (m, y : Fin m → Pt), mstOn (x ⊔ y)`, `mstOn w = mstWeight (toE ∘ w ∘ equivFin.symm)`.
-Plan: `S1_steiner.md`. 35 sorries in 5 files; `lake build BHHLean.Steiner.Main` passes. Review: `REVIEW_S.md` (all true, no fixes).
+Plan: `S1_steiner.md`. 35 sorries in 5 files; `lake build BHH.Steiner.Main` passes. Review: `REVIEW_S.md` (all true, no fixes).
 
 | Module | Content (S1 section) | Sorries | Difficulty |
 |---|---|---|---|

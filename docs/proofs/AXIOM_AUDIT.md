@@ -2,7 +2,7 @@
 
 Toolchain `leanprover/lean4:v4.38.0-rc2`. Scratch files: `/tmp/bhh_verify/audit.lean`, `audit2.lean`.
 
-**Build:** `lake build BHHLean` succeeds (18529 jobs), no "declaration uses sorry" warnings.
+**Build:** `lake build BHH` succeeds (18529 jobs), no "declaration uses sorry" warnings.
 
 **`#print axioms`:** every declaration below depends only on `[propext, Classical.choice, Quot.sound]`.
 No `sorryAx`, no other axioms.
@@ -15,7 +15,7 @@ No `sorryAx`, no other axioms.
 | Geometry/ACL | `euclidTourLength_cells_le`, `tendsto_of_cell_ineq` |
 | McDiarmidGeneral | every theorem/lemma in `ProbabilityTheory`, incl. `EfronSteinPi.*` |
 
-**Source grep** (`BHHLean/`, `BHHLean.lean`):
+**Source grep** (`BHH/`, `BHH.lean`):
 | Pattern | Hits |
 |---|---|
 | `sorry` | 3, all in doc comments, none in code |
@@ -24,4 +24,4 @@ No `sorryAx`, no other axioms.
 | "Classical.choice-free" claims | 0 |
 
 **Kernel replay:** `lean4checker` is not installed (not in `.lake/packages/*` or `~/.elan`), so no
-independent replay of `BHHLean.Main` was done. Only the build-time kernel check and the axiom check above apply.
+independent replay of `BHH.Main` was done. Only the build-time kernel check and the axiom check above apply.

@@ -1,8 +1,8 @@
 # SKELETON D3(a): BHH with a singular part, compact support (T_A, T_A', L2)
 
-Status 2026-12-27: skeleton builds (`lake build BHHLean` passes, 0 errors). Statements follow `D3_singular_unbounded.md` section 6 with the `D3_REVIEW.md` corrections F1-F5. Part (b) (unbounded support, T_B, shell lemma) is NOT in this skeleton.
+Status 2026-12-27: skeleton builds (`lake build BHH` passes, 0 errors). Statements follow `D3_singular_unbounded.md` section 6 with the `D3_REVIEW.md` corrections F1-F5. Part (b) (unbounded support, T_B, shell lemma) is NOT in this skeleton.
 
-## Modules (all under `BHHLean/Dens/`, imported from `BHHLean.lean`)
+## Modules (all under `BHH/Dens/`, imported from `BHH.lean`)
 | Module | Content | Sorries |
 |---|---|---|
 | `CellIdx` | `cellIdx` (clamped floor, `[NeZero m]`), `cellSetC` (partition of S, last cells closed), `inCell` (closed square of the cell, sup-norm form); measurability, partition, `inCell_cellIdx`, `inCell_cellMap`, `euclidDist_le_of_inCell` | none (proved) |

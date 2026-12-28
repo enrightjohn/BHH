@@ -1,7 +1,7 @@
-# REVIEW_B: adversarial statement review, Beta batch (`BHHLean/Beta/`)
+# REVIEW_B: adversarial statement review, Beta batch (`BHH/Beta/`)
 
 Scope: `Beta/{Basic,Lower,MstLower,Insert,Second,Main}.lean`, `BETA_scout.md`, `SKELETON_B.md`.
-`lake build BHHLean.Beta.Main` passes (only `declaration uses sorry` warnings; log in `/tmp/beta_build.log`).
+`lake build BHH.Beta.Main` passes (only `declaration uses sorry` warnings; log in `/tmp/beta_build.log`).
 14 sorries: `Insert` 1, `Second` 13 (matches the skeleton). `Basic`, `Lower`, `MstLower`, `Main` have none.
 Python scratch: `/tmp/revB/chk.py` (`python3 -I`, numpy only).
 

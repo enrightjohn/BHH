@@ -1,7 +1,7 @@
 # SKELETON_R: Rates (one-sided bias and lower tail)
 
-File: `BHHLean/Rates.lean` (imports `BHHLean.Main`, `BHHLean.Tail.Tail`; added to `BHHLean.lean`).
-Result: **fully proved, zero `sorry`** (the two "sorry" hits are in a comment). `lake build BHHLean.Rates` passes;
+File: `BHH/Rates.lean` (imports `BHH.Main`, `BHH.Tail.Tail`; added to `BHH.lean`).
+Result: **fully proved, zero `sorry`** (the two "sorry" hits are in a comment). `lake build BHH.Rates` passes;
 `#print axioms` on the three headline theorems: propext, Classical.choice, Quot.sound only. Everything in the scout's
 plan (B), (C) turned out to be short enough to prove outright, so no prove stage is needed.
 

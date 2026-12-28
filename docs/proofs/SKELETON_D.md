@@ -1,7 +1,7 @@
-# SKELETON_D: BHH in dimension d (namespace `BHHLean.Dim`, files `BHHLean/Dim/*.lean`)
+# SKELETON_D: BHH in dimension d (namespace `BHH.Dim`, files `BHH/Dim/*.lean`)
 
 Main: `bhh_existence_dim (hd : 2 ≤ d) : ∃ β, 2^(-2-1/d) ≤ β ∧ β ≤ stripConst d ∧ IsBHHConstant d β ∧ IsBHHConstantL2 d β`.
-Everything compiles (`lake build BHHLean` ok). 3 sorries remain (the main theorem depends on them only).
+Everything compiles (`lake build BHH` ok). 3 sorries remain (the main theorem depends on them only).
 Carrier `Fin d → ℝ` with explicit `euclidDist`; bridge `toE`/`measurePreserving_toE` to `EuclideanSpace`.
 
 | Module | Content (D1 section) | State |
@@ -14,7 +14,7 @@ Carrier `Fin d → ℝ` with explicit `euclidDist`; bridge `toE`/`measurePreserv
 | Stratify | P3a `cellMap_map`, P3 `stratified_identity` (§1.5), reuses `key1D`, `map_card_pi_eq_binomial` | proved |
 | Binomial | P4 `expectedTourLength_cell_ineq` (Hölder-free) | proved |
 | ACL | coverage + normal form, `tendsto_of_cell_ineq` (§1.7) | proved |
-| Variance | `variance_euclidTourLength_le` bound V n^((d-2)/d) (§1.8), reuses `BHHLean.variance_le_sum_integral_sq_sub` | proved |
+| Variance | `variance_euclidTourLength_le` bound V n^((d-2)/d) (§1.8), reuses `BHH.variance_le_sum_integral_sq_sub` | proved |
 | AlmostSure | Chebyshev n=k², monotone sandwich, L² (§1.9) | proved |
 | Main | T1_d, T_d, non-vacuity `exists_iid_uniform_sequence` | proved from above |
 

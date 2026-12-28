@@ -1,7 +1,7 @@
 # Faithfulness review: `bhh_existence`
 
 Verdict: faithful, and I found no trivialising feature. Checked 2026-12-27 against `Defs.lean`, `Main.lean`
-and `AlmostSure.lean`. `lake build BHHLean.Main` succeeds. `#print axioms bhh_existence` and
+and `AlmostSure.lean`. `lake build BHH.Main` succeeds. `#print axioms bhh_existence` and
 `exists_iid_uniform_sequence` give only `propext`, `Classical.choice`, `Quot.sound`. No code contains `sorry`.
 
 Stated: `∃ β, bhhLower ≤ β ∧ β ≤ 4 ∧ IsBHHConstant β ∧ IsBHHConstantL2 β`. For every probability space and

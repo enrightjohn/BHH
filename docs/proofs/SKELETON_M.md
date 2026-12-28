@@ -1,9 +1,9 @@
-# SKELETON_M: random Euclidean MST `M_n/sqrt n -> beta` (namespace `BHHLean`, `BHHLean/RandMST/*.lean`)
+# SKELETON_M: random Euclidean MST `M_n/sqrt n -> beta` (namespace `BHH`, `BHH/RandMST/*.lean`)
 
 Main: `randMST : ∃ β, 1/4 ≤ β ∧ β ≤ 4 ∧ IsMSTConstant β ∧ IsMSTConstantL2 β ∧ ∀ βT, IsBHHConstant βT → βT/2 ≤ β ∧ β ≤ βT`
 (`RandMST/Main.lean`). Same quantification as `IsBHHConstant`/`IsBHHConstantL2` (all `Ω : Type`, iid uniform `X`),
 functional `mstE x = mstWeight (toE ∘ x)` (tree-based `MST.lean`). Plan: `R1_rand_mst.md`. One line
-`import BHHLean.RandMST.Main` appended to `BHHLean.lean`. 20 sorries in 8 files; `lake build BHHLean` passes.
+`import BHH.RandMST.Main` appended to `BHH.lean`. 20 sorries in 8 files; `lake build BHH` passes.
 
 | Module | Content (R1 section) | State |
 |---|---|---|

@@ -1,7 +1,7 @@
 # M3: deterministic Euclidean geometry for TSP in the unit square
 
 Status: paper proofs complete, constants checked numerically (`/tmp/m3_scripts/check.py`, `adv.py`; all assertions passed).
-No Lean written. Conventions below match `BHHLean/Defs.lean` and the skeleton `BHHLean/Geometry.lean`.
+No Lean written. Conventions below match `BHH/Defs.lean` and the skeleton `BHH/Geometry.lean`.
 
 ## 0. Conventions
 

@@ -1,6 +1,6 @@
 # REVIEW_C: independent statement review of Track C (Clark-Evans)
 
-Scope: `SKELETON_C.md`, `C1_clark_evans.md`, `BHHLean/ClarkEvans/*` (25 sorries; `lake build BHHLean.ClarkEvans.Main` passes; import line present). Scratch: `/tmp/revC/*.py` (`python3 -I`).
+Scope: `SKELETON_C.md`, `C1_clark_evans.md`, `BHH/ClarkEvans/*` (25 sorries; `lake build BHH.ClarkEvans.Main` passes; import line present). Scratch: `/tmp/revC/*.py` (`python3 -I`).
 
 **Verdict: no required fixes.** Every sorry-statement is true as stated; the DAG closes.
 

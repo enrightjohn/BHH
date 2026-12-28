@@ -1,6 +1,6 @@
 # SKELETON F: BHH upper bound for a density (Track F, D2 "one swarm-day")
 
-All in `BHHLean/Dens/*.lean`, namespace `BHHLean.Dens`; no existing file edited; one line `import BHHLean.Dens.Future` appended to `BHHLean.lean`. `lake build BHHLean.Dens.Future` passes. Headline: `bhh_density_upper (hβ : IsBHHConstant β) (hf : IsDens f) ... : ∀ᵐ ω, limsup L_n/√n ≤ β * sqrtInt f` (also `hbeta`-form `ae_limsup_density_le`, junk-free `ae_limsupLE_density`).
+All in `BHH/Dens/*.lean`, namespace `BHH.Dens`; no existing file edited; one line `import BHH.Dens.Future` appended to `BHH.lean`. `lake build BHH.Dens.Future` passes. Headline: `bhh_density_upper (hβ : IsBHHConstant β) (hf : IsDens f) ... : ∀ᵐ ω, limsup L_n/√n ≤ β * sqrtInt f` (also `hbeta`-form `ae_limsup_density_le`, junk-free `ae_limsupLE_density`).
 
 | module | targets (sorry = open) | status |
 |---|---|---|
