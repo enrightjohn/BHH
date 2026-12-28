@@ -7,5 +7,5 @@ Written by John Enright with Claude. Process:
 4. Human-run checks after each run: full `lake build`, `#print axioms`, a `sorry` scan.
 5. Independent kernel checks: a core-only replay and the toolchain `leanchecker` (`docs/audit/KERNEL_REPLAY.md`).
 
-Theorem statements are the trust surface: read them, not the proofs. Faithfulness was checked by review, not by a
+To judge the results, read the theorem statements rather than the proofs. Faithfulness was checked by review, not by a
 formal specification (`docs/audit/FAITHFULNESS*.md`). Nearly all proofs were written by the AI and checked by Lean.

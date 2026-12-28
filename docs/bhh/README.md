@@ -1,4 +1,4 @@
-# The Beardwood–Halton–Hammersley theorem, in plain English
+# The Beardwood–Halton–Hammersley theorem: an explainer
 
 ## The question
 
@@ -14,7 +14,7 @@ There is a constant `β` such that
 
     L_n / √n  →  β      (almost surely, and in mean square)
 
-That is: for large `n`, the shortest tour has length about `β√n`, and the randomness washes out. The theorem is from Beardwood, Halton and Hammersley (1959), with later proofs by Steele (1981, 1997). Nobody knows the exact value of `β`.
+So for large `n` the shortest tour has length about `β√n`, with relative fluctuations that vanish. The theorem is from Beardwood, Halton and Hammersley (1959), with later proofs by Steele (1981, 1997). Nobody knows the exact value of `β`.
 
 This repository formalizes the existence of the limit in Lean 4 with Mathlib. To our knowledge it is the first Lean proof that the limit exists. Earlier Lean work found bounds on the constant and assumed the limit.
 
@@ -24,11 +24,11 @@ Each frame is a fresh random instance. The orange band is the range for `β` pro
 
 ![tours growing with n](tours_grow.gif)
 
-Averaging 30 instances per `n`: `L_n/√n` settles inside the band (left). The spread of `L_n` itself stays roughly flat as `n` grows, instead of growing with `n` (right).
+Averaging 30 instances per `n`: `L_n/√n` falls inside the band and flattens (left). The standard deviation of `L_n` itself stays roughly constant as `n` grows (right).
 
 ![convergence](convergence.png)
 
-Caveat: the tours are found with nearest-neighbour plus 2-opt, a heuristic. They are somewhat longer than the true shortest tour, and small `n` has boundary effects. The plots illustrate the theorem. They don't measure `β`.
+The tours come from nearest-neighbour plus 2-opt, a heuristic, so they are somewhat longer than the shortest tour, and small `n` has boundary effects. The plots illustrate the theorem and do not estimate `β`.
 
 ## What is proved (Lean names)
 
@@ -41,13 +41,13 @@ Caveat: the tours are found with nearest-neighbour plus 2-opt, a heuristic. They
 
 `IsBHHConstant β` (in `BHH/Defs.lean`) is the definition of "`β` is the BHH constant". The full results table is in the [top-level README](../../README.md), and a reading guide is in [GUIDE.md](../GUIDE.md).
 
-## Why the proof works, in five steps
+## Proof outline
 
-1. **A tour always exists that isn't too long.** Sweep through `n` points strip by strip, like mowing a lawn: length at most `4√n + 4`.
-2. **Cutting the square into cells** shows `E L_n` is *almost subadditive*: tours of the pieces glue into a tour of the whole, with a small error.
-3. **An almost-subadditive sequence converges.** So `E L_n / √n → β`.
-4. **`L_n` barely fluctuates.** Resampling one point only disturbs the tour near that point, and nearest-neighbour distance bounds control how much. The Efron–Stein inequality then gives `Var L_n ≤ C`, a bound that doesn't grow with `n`. That is the flat curve in the right panel above. (This is where [Efron–Stein and McDiarmid](https://github.com/enrightjohn/MathlibConcentration/tree/main/docs/mcdiarmid) come in.)
-5. **Chebyshev along `n = k²`, plus monotonicity,** upgrades "the mean converges" to "`L_n/√n` converges almost surely".
+1. Strip bound. Sweeping through `n` points strip by strip gives a tour of length at most `4√n + 4`.
+2. Cell inequalities. Cutting the square into cells shows `E L_n` is almost subadditive: tours of the pieces glue into a tour of the whole, with a small error.
+3. An almost-subadditive sequence converges, so `E L_n / √n → β`.
+4. Concentration. Resampling one point only disturbs the tour near that point, and nearest-neighbour distance bounds control how much. The Efron–Stein inequality then gives `Var L_n ≤ C`, a bound that does not grow with `n` (the flat curve in the right panel above). See the [McDiarmid and Efron–Stein explainer](https://github.com/enrightjohn/MathlibConcentration/tree/main/docs/mcdiarmid).
+5. Chebyshev along `n = k²`, plus monotonicity, upgrades convergence of the mean to almost-sure convergence of `L_n/√n`.
 
 Extensions to dimension `d`, to densities, and to unbounded support follow by approximating and splitting. They are described in the top-level README.
 

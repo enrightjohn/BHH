@@ -5,12 +5,12 @@ theorem for the random Euclidean TSP, with the concentration and tour-geometry r
 Full build: 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). New here? Start with the plain-English explainer with figures, [docs/bhh/README.md](docs/bhh/README.md), then the reading guide, [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Headline
-- **The limit exists.** For `n` iid uniform points in the unit square, `L_n/sqrt n -> beta` almost surely and in `L^2`.
+- The limit exists. For `n` iid uniform points in the unit square, `L_n/sqrt n -> beta` almost surely and in `L^2`.
   Extended to dimension `d`, to densities, to laws with a singular part, and to unbounded support under `E|X|^(2+delta) < inf`.
-- **`beta` is bracketed with our own proofs:** `5/8 <= beta <= 0.946` (TSP), `1/2 <= beta_M <= 1` (random MST),
+- `beta` is bracketed with our own proofs: `5/8 <= beta <= 0.946` (TSP), `1/2 <= beta_M <= 1` (random MST),
   `5/16 <= beta_S <= 1` (Steiner tree). The value of `beta` is not determined.
-- **Prior art.** Earlier Lean repos worked on constants and bounds and assumed the limit exists. To our knowledge this is the
-  first Lean proof that it exists. Existence on paper is classical (Beardwood-Halton-Hammersley, Steele); the contribution is the formal proof.
+- Prior art. Earlier Lean repos worked on constants and bounds and assumed the limit exists. To our knowledge this is the
+  first Lean proof that it exists. Existence on paper is classical (Beardwood-Halton-Hammersley, Steele); the formal proof is what is new.
 
 ## Results
 `L_n` = shortest tour of `n` iid points, `S = [0,1]^2`. File paths are under `BHH/`.
