@@ -67,12 +67,12 @@ Definitions: `nnSum (x : Fin n -> Pt) := ∑ i, ⨅ j : {j // j ≠ i}, euclidDi
 | File | Content | Reuse |
 |---|---|---|
 | `Defs.lean` | `nnSum`, `nn2To`, measurability, `nnSum <= n sqrt2` on `S^n`, `d <= d_2` | `measurable_nnDistTo` |
-| `Cone.lean` | 8-class lemma; `|Q| none | 150 |
-| `Delete.lean` | L2: `|nnSum x - nnSum (x ∘ succAbove j)| `exists_nnDistTo_eq` | 350-450 (hard part: `Finset.min'`/`iInf` case analysis, cases A/B) |
+| `Cone.lean` | 8-class lemma; `|Q| <= 8` as a `Finset.card_le` via `Finset.card_le_card_of_injOn` into the 8 classes | none |
+| `Delete.lean` | L2: `|nnSum x - nnSum (x ∘ succAbove j)| <= 7 nn2To (x j) (x ∘ succAbove j)`, all `x`, `n >= 3` | `exists_nnDistTo_eq` |
 | `SecondMoment.lean` | L3: halves, marginal law (`measurePreserving_sumPiEquivProdPi` with `finSumFinEquiv`), `integral_peel` (general `h`, same proof as `integral_nnDist_eq`) | `integral_nnDistTo_sq_le` (P1) |
 | `Var.lean` | T-V | `variance_le_sum_integral_sq_sub`, copy shape of `variance_euclidTourLength_le` |
 | `Expect.lean` | tail equality `P(d>r) = ∫_S (1-A)^k`, layer cake (`Integrable.integral_eq_integral_meas_lt`), rescale, interior disc area (`Complex.volume_closedBall` via the bridge used in `unitSquareMeasure_sqDist_lt_le`), two dominated convergences (`tendsto_integral_of_dominated_convergence`), Gaussian | `jointB_tail`, `unitSquarePi_real_tail`, `integral_nnDist_eq`, `Real.tendsto_one_add_div_pow_exp`, `integral_gaussian_Ioi` |
-| `Sandwich.lean` | deterministic: `|ℓ n - ℓ m| style of `tendsto_div_sqrt_of_monotone_sq` | 120 |
+| `Sandwich.lean` | deterministic: `|ℓ n - ℓ m| <= ∑_{l∈[m,n)} w_l`, `ℓ(k²)/k -> β`, `W_k/k -> 0` => `ℓ n/√n -> β` | style of `tendsto_div_sqrt_of_monotone_sq` |
 | `AS.lean` | abstract Chebyshev-along-`k²` for any `f_n` with `Var <= V` (generalise `ae_tendsto_div_k_sq`, ~150, copy); `W_k` Borel-Cantelli; law of `(X_l, X_{<l})`; L² | `map_firstN_eq`, `measure_limsup_atTop_eq_zero`, `meas_ge_le_variance_div_sq` |
 | `Main.lean` | `clarkEvans_ae`, `clarkEvans_L2` with the `IsBHHConstantL2` hypotheses (`Ω : Type`, `iIndepFun`, `P.map (X i) = volume.restrict unitSquare`) | |
 

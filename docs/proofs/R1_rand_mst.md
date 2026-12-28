@@ -89,8 +89,8 @@ Index types: all functionals on a `Fintype iota` (as `euclidTourLengthOn`), beca
 |---|---|---|
 | `Defs.lean` | `Conn F`, `mstOn x := ⨅ F : {F // Conn F}, ∑ e ∈ F, edgeLen x e` (edge length via `Sym2.lift` of `euclidDist`); M0 bridge `mstOn (x : Fin n -> Pt) = mstWeight (toE ∘ x)`; nonneg; `<= tour <= n sqrt2`; `mstOn (x ∘ e) = mstOn x` for `e : kappa ≃ iota` (map edges by `Sym2.map`); smul/translate; measurability (finite `iInf` of finite sums of continuous); `mstE` on `Fin n` | `MST.lean` (`mstWeight_le_tourLength`, `euclidTourLength_le_two_mul_mstWeight`, `exists_isTree_le`), `Measurable.iInf`, `euclidDist_smul/add_right` |
 | `Link.lean` | L-merge for `Sum.elim`, singleton `= 0`, insertion | `Defs` |
-| `Cone.lean` | `card_le_eight_of_pair`: finset `N`, `a_u>0`, pairwise `2<p,q> <= |p|q|` => `|N| <= 8` | `cone_same_class`, `coneClass` (import `ClarkEvans.Cone`) | 80 |
-| `Delete.lean` | L-deg (exchange on edge sets), `F'` construction on `Fin (m+1)` with `succAbove`, L-del two-sided `|mstE x - mstE (x ∘ succAbove j)| `nnDist`, `exists_nnDistTo_eq`, `Cone` | 400-500 (HARD) |
+| `Cone.lean` | `card_le_eight_of_pair`: finset `N`, `a_u>0`, pairwise `2<p,q> <= |p||q|` => `|N| <= 8` | `cone_same_class`, `coneClass` (import `ClarkEvans.Cone`) |
+| `Delete.lean` | L-deg (exchange on edge sets), `F'` construction on `Fin (m+1)` with `succAbove`, L-del two-sided `|mstE x - mstE (x ∘ succAbove j)| <= 8 nnDist x j` | `nnDist`, `exists_nnDistTo_eq`, `Cone` |
 | `Var.lean` | `memLp`, `variance_mst_le` | `variance_le_sum_integral_sq_sub`, `integral_nnDist_eq`, `integral_nnDistTo_sq_le`; copy of `ClarkEvans/Var.lean` |
 | `Cells.lean` | L-cell by induction on cells | `snakeIdx`, `cellCentre_dist_le`, `insertCellEquiv`, copy shape of `cells_induction` |
 | `Strat.lean` | P3 for `mstOn` (`integral_stratum_marginal`, `measurable_stratumTour`, `integrable_stratumTour`, `stratified_identity`, consequence) | copy-modify `Stratify.lean` (functional rename; uses `cellMap_pi_map`, `cellMap_map`, `binomial`, `cellProb`, public helpers import as-is) |

@@ -93,12 +93,12 @@ NOTE: Efron-Stein plus Chebyshev along `n = k^2` does NOT work directly here: pa
 ## 5. Lean steps (new files, no edits)
 | Step | Content | Reuse | Risk |
 |---|---|---|---|
-| A0 | Lebesgue split: `acDens mu`, null set `N`, `mu = f vol + mu|_N`, `IsDens`-style facts, `sqrtIntAC` (use lintegral, 7.1) | 250 | low-med (junk of `toReal`) |
+| A0 | Lebesgue split: `acDens mu`, null set `N`, `mu = f vol + mu|_N`, `IsDens`-style facts, `sqrtIntAC` (use lintegral, 7.1) | `haveLebesgueDecomposition`, `rnDeriv`, `MutuallySingular` | low-med (junk of `toReal`) |
 | A1 | C1 null cover by cells | `exists_isOpen_lt_of_lt`, continuity from below | med (half-open cells, boundary atoms) |
 | A2 | C2 deterministic few-cells bound | `euclidTourLength_cells_le`, strip, scaling, C-S | med (indexing by subtypes, `euclidTourLengthOn`) |
 | A3 | coupling `kappa`, marginals, `g`, `IsDens g` | `stepMeasure_eq_dens`, `Measure.map` | med-high (measurability of `phi`, law of `Y`) |
 | A4 | C3 `int sqrt g <= int sqrt f + sqrt(eps s) + sqrt eps` | `sqrt_add_le`, C-S | low-med |
-| A5 | C4 D-TV-null (pi measure, set bookkeeping, binomial tails of `|D2| clone of `TVCoupling.lean` | 500 | med-high |
+| A5 | C4 D-TV-null (pi measure, set bookkeeping, binomial tails of `|D2|`) | clone of `TVCoupling.lean` (187 lines) | med-high |
 | A6 | assembly T_A, a.s./L2 | `*_gen` lemmas | low |
 | A7 | T_A' scaling + translation, `rnDeriv` of affine pushforward | `euclidTourLength_smul` | med (translation invariance of `L` is new; check) |
 | B1 | T_B^- lower bound (truncation, free duplicates) | G1, G2, A7 | med |
