@@ -4,7 +4,6 @@ title: "BHH: a Lean 4 formalization of the Beardwood-Halton-Hammersley theorem"
 authors:
   - family-names: Enright
     given-names: John
-  - name: "Claude"
 license: Apache-2.0
 repository-code: "https://github.com/enrightjohn/BHH"
 version: 0.1.0

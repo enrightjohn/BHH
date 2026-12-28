@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Authors. All rights reserved.
+Copyright (c) 2026 John Enright. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: TODO
+Authors: John Enright
 -/
 import Mathlib
 import BHH.Concentration

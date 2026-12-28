@@ -57,4 +57,4 @@ The bounds in `Beta*`, `BetaStrip`, `BetaHat` are our own derivations and do not
 - `devinokeefe/travelling-salesman-constant-bounds` (MIT, (c) 2026 Devin O'Keefe): definitions match theirs; `TourGeomAux_strip.lean`
   is ported from their `tourLength_unitSquare_le` (MIT notice kept in the header). McNelly and `mahdi-jfri` were surveyed; no code copied.
 - Mathematics: Beardwood-Halton-Hammersley (1959), Steele (1981/1997), Rosenkrantz-Stearns-Lewis (1977), Pritchard (arXiv cs/0702114).
-- John Enright and Claude. Apache-2.0 (`LICENSE`, `NOTICE`). Methods: `docs/METHODS.md`.
+- John Enright. Apache-2.0 (`LICENSE`, `NOTICE`). Methods: `docs/METHODS.md`.
